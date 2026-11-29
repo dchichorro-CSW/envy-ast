@@ -1,0 +1,15 @@
+/* R018 non-compliant (Rule 17.4): the exception for main covers reaching the end of its body
+   from C99 on and nothing else -- a return with no value in main is non-compliant in every
+   edition. */
+#include <stdint.h>
+
+extern int32_t work(void);           //@ R088
+
+int main(void)                       //@ R018
+{
+    if (work() != 0)
+    {
+        return;
+    }
+    return 0;
+}

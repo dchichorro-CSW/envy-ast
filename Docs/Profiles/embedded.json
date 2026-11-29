@@ -1,0 +1,119 @@
+{
+  "$schema": "schema/profile-1.schema.json",
+  "name": "embedded",
+  "standard": "",
+  "agreed": {
+    "supplier": "",
+    "acquirer": "",
+    "date": ""
+  },
+
+  "recategorize": [
+    {
+      "guideline": "Rule 15.5",
+      "to": "Required",
+      "rationale": "MISRA C. The standard ships this guideline Disapplied and this plan re-applies it — the one entry here that argues with the standard's own current judgement rather than following it, so the reasoning is owed in full. A single exit at the end of a function is what makes a release path provable by inspection: where a function takes a lock, a buffer or a peripheral, every early return is a path on which the release must be repeated, and a repeated release is one somebody eventually forgets. The same shape is what a structural-coverage obligation is measured against, so a project answering to IEC 61508 or DO-178C is already being asked for this by its process, whatever the standard has decided. Required rather than Advisory because an Advisory finding never fails a build, and a discipline that never fails a build is not a discipline — and because the volume permits it: across the five embedded reference builds the guideline reports 86 findings (44, 25, 15, 2 and 0), not the four figures the same guideline reaches on hosted code. Where a function genuinely reads better with a guard clause and holds no resource, that is what a deviation record is for, argued case by case, which is precisely the judgement this category forces someone to make."
+    },
+    {
+      "guideline": "Rule 11.5",
+      "to": "Disapplied",
+      "rationale": "MISRA C. A hand-written block-copy or comparison routine takes its operands as pointers to void and must convert them back to an object type to do any work; the guideline's exceptions cover a null pointer constant and the immediate result of an allocation, neither of which applies to a project that supplies its own routines instead of the library's. Advisory, so it is disapplied outright rather than deviated site by site: there is no compliant alternative to record an exception against. Note that MISRA C++ states the same requirement as Rule 8.2.6 and classifies it Required, so on the C++ side of a mixed project it is deviated instead."
+    },
+    {
+      "guideline": "Rule 8.2.7",
+      "to": "Disapplied",
+      "rationale": "MISRA C++. Casting a pointer to an integral type is how an address is logged, compared against a linker-script boundary, or written into a descriptor a peripheral reads. Advisory, so it is disapplied rather than deviated site by site. Rule 8.2.8, which requires such a cast to name a standard pointer-sized integer type, is deliberately left enabled: it is the part of the requirement that still catches a real defect."
+    },
+    {
+      "guideline": "Rule 11.8",
+      "to": "Mandatory",
+      "rationale": "MISRA C. Reviewed on bare-metal firmware, this guideline was the one pointer rule whose findings were never a consequence of addressing hardware: it caught a const qualifier being discarded when a read-only buffer was passed to a function that writes. Raised so that no deviation may be recorded against it, and so it fails a build outright."
+    },
+    {
+      "guideline": "Rule 8.2.3",
+      "to": "Mandatory",
+      "rationale": "MISRA C++. The C++ statement of the same requirement as Rule 11.8, raised for the same reason: stripping const or volatile through a pointer or reference is a defect rather than a consequence of addressing hardware, and dropping volatile in particular can let a compiler cache a register read."
+    },
+    {
+      "guideline": "Rule 19.2",
+      "to": "Disapplied",
+      "rationale": "MISRA C. A register block, a protocol frame and a message descriptor are each one piece of storage that has to be read two ways, and on a freestanding target the union is the only construct the language offers for saying so inside the type system. The alternative is a cast between pointer types at every access, which trades this guideline for Rule 11.3 at every site and gives up the compiler's own field offsets and alignment into the bargain. The hazard the guideline names is real and this plan does not pretend otherwise: it is answered by the project's own rule that a member is read back only through the member last written, which is a review obligation because no tool can see it. Advisory, so it is disapplied outright rather than deviated site by site - there is no compliant alternative to record an exception against, and a codebase that maps hardware meets the construct in every driver. Note the halves are not symmetric: MISRA C++ states the requirement as Rule 12.3.1 and classifies it Required, so on the C++ side of a mixed project it is deviated rather than disapplied, and this plan already carries that record."
+    }
+  ],
+
+  "deviations": [
+    {
+      "guideline": "Rule 5.10",
+      "scope": "",
+      "rationale": "MISRA C. A linker script defines the symbols that say where the image was laid out, and C reaches one only by declaring an object of the same name. Several of those names are fixed by the toolchain rather than chosen by the project: the ARM start-up conventions and CMSIS spell the stack bounds, the section boundaries and the copy and zero tables with leading underscores, and a C library's own start-up code resolves some of them by name. Renaming those is not a compliant alternative but a divergence that breaks the next start-up file or library component linked in. This argument reaches only the names the toolchain fixes — a linker symbol the project invented has a compliant spelling available and is renamed, not deviated.",
+      "precautions": "Every such declaration is confined to the single header that mirrors the linker script, and each name in it is one the toolchain or its start-up convention defines. Rename the project's own linker symbols first, so that the header holds the fixed names and nothing else: the scope of a deviation is a path, so a header mixing the two kinds covers names this rationale does not argue for. Narrow this scope to that header and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 5.10.1",
+      "scope": "",
+      "rationale": "MISRA C++. The C++ statement of the same requirement as Rule 5.10, and it arrives in C++ for the same reason a device header's unions do: a linker-symbol header shared between the C and C++ halves of a project declares the names the linker script defines, and the toolchain fixes how several of them are spelled. The same limit applies — a linker symbol the project invented is renamed rather than deviated.",
+      "precautions": "Every such declaration is confined to the single header that mirrors the linker script, and each name in it is one the toolchain or its start-up convention defines. Rename the project's own linker symbols first, so that the header holds the fixed names and nothing else: the scope of a deviation is a path, so a header mixing the two kinds covers names this rationale does not argue for. Narrow this scope to that header and record the approval before claiming compliance."
+    },
+
+    {
+      "guideline": "Rule 11.3",
+      "scope": "",
+      "rationale": "MISRA C. Programming on-chip flash proceeds a word at a time, so a byte-addressed buffer is accessed through a pointer to a wider object type. The alignment the guideline protects is guaranteed by the flash controller's own granularity rather than by the type system, and the language offers no conversion-free way to express the access.",
+      "precautions": "Every such conversion is confined to the flash and memory-access layer, and the source pointer is checked against the controller's alignment requirement before the access. Narrow this scope to that layer's directory and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 11.4",
+      "scope": "",
+      "rationale": "MISRA C. Addressing a memory-mapped peripheral means converting a fixed integer address into a pointer; there is no alternative in the language. The compliant form the guideline points at needs an integer type wide enough to hold a pointer, which a project's own fixed-width type header frequently does not define.",
+      "precautions": "Every such conversion targets a volatile-qualified type and is confined to the register-access layer, whose addresses come from the device header rather than from computation. Narrow this scope to that layer's directory and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 11.1",
+      "scope": "",
+      "rationale": "MISRA C. A bootloader hands control to the application image by converting an address into a pointer to function and calling through it. Nothing in the language expresses that, and the conversion is the entire operation rather than an incidental part of it.",
+      "precautions": "Confined to the start-up and image-transfer code, where the destination address comes from the image header and is validated before the call. Narrow this scope to those files and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 8.2.6",
+      "scope": "",
+      "rationale": "MISRA C++. The C++ statement of what Rules 11.4 and 11.5 cover between them: an integer, an enumeration or a pointer to void cast to a pointer type. Addressing a memory-mapped peripheral from C++ requires it exactly as it does from C, and unlike the C form it is Required here, so it is deviated rather than disapplied.",
+      "precautions": "Every such conversion targets a volatile-qualified type and is confined to the register-access layer. Narrow this scope to that layer's directory and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 8.2.5",
+      "scope": "",
+      "rationale": "MISRA C++. reinterpret_cast is the only cast the language offers for turning a fixed address into a pointer to a register type, so a C++ register-access layer cannot be written without it. Nothing weaker expresses the operation: static_cast will not perform the conversion at all.",
+      "precautions": "Confined to the register-access layer and to the flash and memory routines, where each destination type is volatile-qualified and its address comes from the device header. Narrow this scope to those files and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 8.2.4",
+      "scope": "",
+      "rationale": "MISRA C++. The C++ statement of Rule 11.1: handing control to another image means converting an address into a pointer to function and calling through it.",
+      "precautions": "Confined to the start-up and image-transfer code, where the destination address comes from the image header and is validated before the call. Narrow this scope to those files and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Dir 4.3",
+      "scope": "",
+      "rationale": "MISRA C. Assembly is reached inline for the operations C cannot express at all: disabling interrupts, a barrier instruction, handing control to another image. The directive asks that such code be isolated, and where the sequence is a single instruction interleaved with the surrounding logic, isolating it changes what the compiler may reorder around it.",
+      "precautions": "Every inline sequence is a single instruction with no operands taken from C expressions, and each is reviewed against the compiler's own reordering rules. Narrow this scope to the start-up and interrupt-control files, and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 10.4.1",
+      "scope": "",
+      "rationale": "MISRA C++. The C++ statement of Dir 4.3's subject: the asm declaration. The same operations are unreachable from C++ as from C, and the C++ guideline prohibits the construct outright rather than asking that it be isolated.",
+      "precautions": "Every inline sequence is a single instruction with no operands taken from C++ expressions, and each is reviewed against the compiler's own reordering rules. Narrow this scope to the start-up and interrupt-control files, and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 19.3",
+      "scope": "",
+      "rationale": "MISRA C. A register is described as a union of a whole-word value and a bit-field view of the same word, so that a driver can compose a value field by field and then write it in one access. Reading one member after writing another is exactly what the union exists for; removing the overlap would mean giving up the single-access write the hardware requires.",
+      "precautions": "Confined to the device description headers and the drivers that write through them, where every such union maps one hardware register and its layout is fixed by the device documentation. Narrow this scope to those files and record the approval before claiming compliance."
+    },
+    {
+      "guideline": "Rule 12.3.1",
+      "scope": "",
+      "rationale": "MISRA C++. The C++ guideline prohibits the union keyword outright, which is stricter than the C rule it corresponds to. A device description header shared between the C and C++ halves of a project declares its registers as unions, so the construct arrives in C++ whether or not any C++ code declares one.",
+      "precautions": "Confined to the device description headers and the drivers that write through them, where every such union maps one hardware register and its layout is fixed by the device documentation. Narrow this scope to those files and record the approval before claiming compliance."
+    }
+  ]
+}

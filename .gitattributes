@@ -1,0 +1,8 @@
+# Text is stored with LF in the repository; a checkout takes the platform's ending.
+* text=auto
+
+# Binary, never converted.
+*.png binary
+*.zip binary
+*.ttf binary
+*.icc binary

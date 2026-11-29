@@ -1,0 +1,9 @@
+/* Support file for nc_dir_duplicate_guard.c: reuses the guard identifier of
+   pp_dup_first.h, so whichever is included second is skipped in full — SecondType
+   never reaches the translation unit at all. */
+#ifndef MIND_THE_AST_CORPUS_PP_SHARED_GUARD
+#define MIND_THE_AST_CORPUS_PP_SHARED_GUARD
+
+typedef int SecondType;
+
+#endif

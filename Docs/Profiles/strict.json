@@ -1,0 +1,12 @@
+{
+  "$schema": "schema/profile-1.schema.json",
+  "name": "strict",
+  "standard": "",
+  "agreed": {
+    "supplier": "",
+    "acquirer": "",
+    "date": ""
+  },
+  "recategorize": [],
+  "deviations": []
+}

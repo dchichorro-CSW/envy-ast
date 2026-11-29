@@ -1,0 +1,11 @@
+#include "shared.hpp"
+
+namespace corpus
+{
+    std::int64_t use_two()
+    {
+        const Slot<std::int64_t> slot{ 5 };
+
+        return larger(slot.twice(), static_cast<std::int64_t>(7));
+    }
+} // namespace corpus

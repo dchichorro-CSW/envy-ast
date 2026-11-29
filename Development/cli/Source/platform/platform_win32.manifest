@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: platform_win32.manifest
+* Description: The application manifest merged into mind-the-ast.exe on Windows.
+*
+* Comment: It declares one thing: the process's ANSI code page is UTF-8
+*          (activeCodePage, honoured from Windows 10 version 1903). Without it
+*          Windows fills the narrow argv in the machine's legacy code page and
+*          MSVC's std::filesystem::path(std::string) reads its bytes the same way,
+*          so a Cyrillic directory or revision reached the analyser as CP1251 on
+*          a Russian machine and as '?' on an English one, while Clang, which
+*          reads every narrow path as UTF-8, disagreed with both. Declared here,
+*          argv, getenv, the ANSI file APIs and the path constructor are UTF-8 for
+*          the whole process on a machine of any locale, which is what the
+*          compilation database and every file mind-the-ast reads already are
+*
+*          Merged by the linker with the manifest it generates itself (the UAC
+*          asInvoker section), so this file carries nothing else. It is added to
+*          the executable target only, by CMake and on Windows only: the platform
+*          rule in CLAUDE.md, with the conditional in the build, not the source.
+*
+*          No two hyphens in a row anywhere in this comment: XML forbids them
+*          inside one, and the linker's mt.exe then refuses the whole file.
+********************************************************************************
+-->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+    </windowsSettings>
+  </application>
+</assembly>

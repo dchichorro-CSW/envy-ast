@@ -1,0 +1,1792 @@
+[
+  {
+    "id": "R300",
+    "standard_ref": "MISRA C++:2023 Rule 0.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function must not contain a statement that no path from the function entry can reach. Reachability is judged on a control-flow graph in which both operands of a reachable && or ||, and all three operands of a reachable conditional operator, count as reachable — deliberately unlike a traditional graph, so that this rule does not overlap with the one on invariant conditions. A call to a [[noreturn]] function ends the path; a handler placed after a more general handler for the same try block cannot be entered; and where a selection or loop condition is a constant expression, only the branch it selects is reachable. Code that cannot execute either states an intention the program never carries out or marks a mistake in the logic around it. The discarded branch of an if constexpr is outside the rule."
+  },
+  {
+    "id": "R301",
+    "standard_ref": "MISRA C++:2023 Rule 0.0.2",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A controlling expression should be capable of more than one outcome. The rule covers the conditions of if, while, for, do and switch, the first operand of the conditional operator, and the left operand of && and ||. A condition that can only go one way usually means the guard was written wrongly, and the compiler is entitled to delete the branch it makes infeasible — which can quietly remove code that was put there defensively. Each function is judged on its own terms, so a Boolean parameter is treated as able to take either value even if every call in the program passes the same one. A while whose condition is a constant true is allowed, since real-time code is written that way, as is the do-while-false wrapper that lets a macro behave as a single statement. An if constexpr is excluded, because deciding it at compile time is its purpose."
+  },
+  {
+    "id": "R302",
+    "standard_ref": "MISRA C++:2023 Rule 0.1.1",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A value stored in a local object should be one that something later depends on. The rule is about objects with automatic storage whose destruction runs no code — trivially destructible values, and the library containers that hold them — and about every part of one, whether it is named directly or through a reference or a pointer. For each such store, mind-the-ast asks whether the stored value can go on to matter on some path: decide which way the program goes, be passed to a call, be copied into another object, or be returned. If on every path the object goes away with the value still unused, or the same part is given another value before the first is read, the store did no work. Reading a value merely to discard it, or merely to compute the object's own next value, is not a use, whereas using any part of an object counts as using all of it. An object that outlives the passes of a loop and is used during one of them is treated as used when the loop is left, so the value a last pass leaves behind is not a breach. A parameter may leave the value its caller passed unused, but replacing that value before anything reads it is a breach. Such stores waste work and often mean that the intended value went astray or that a statement is missing. Each function is judged on its own, with every path through it treated as possible whatever its callers pass."
+  },
+  {
+    "id": "R303",
+    "standard_ref": "MISRA C++:2023 Rule 0.1.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a call whose returned value is not used. Discarding it silently is one of the easier ways to lose an error indication, so where the result genuinely is not wanted, say so by casting the call to void — the intent then survives review. The rule applies only where the function is called with function-call syntax, and overloaded operators are excluded so that they can behave as the built-in ones do. In effect every non-void function is treated as though it were declared [[nodiscard]]."
+  },
+  {
+    "id": "R304",
+    "standard_ref": "MISRA C++:2023 Rule 0.2.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a variable invisible outside its own translation unit or scope that nothing uses. This covers variables with internal linkage or no linkage, but not function parameters. A variable that is never named contributes nothing to the output of the program; more usefully, it often means another name was used by mistake or a statement is missing. A variable of class type with a user-provided constructor or destructor counts as used, which is what allows a scoped lock or other RAII guard to be declared and never referred to again. Objects declared [[maybe_unused]], and constants at namespace scope in a header, are outside the rule."
+  },
+  {
+    "id": "R305",
+    "standard_ref": "MISRA C++:2023 Rule 0.2.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function parameter that has a name must be used somewhere in the function, including in a lambda. A named but unused parameter suggests the body does not do everything its interface promises. Where a parameter has to exist but cannot be used — overriding a virtual function, or matching a callback signature — leave it unnamed; where its use depends on a macro expansion or varies between template instantiations, declare it [[maybe_unused]]. Parameters carrying that attribute are outside the rule."
+  },
+  {
+    "id": "R306",
+    "standard_ref": "MISRA C++:2023 Rule 0.2.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a type visible only in one block or in an unnamed namespace that nothing uses. Type aliases, primary class templates and alias templates all count as types here, and a type is used when it is named anywhere in the translation unit outside its own definition — an enumeration counts as used if any enumerator is, an anonymous union if any member is. A type declared and never used leaves a reviewer unable to tell whether it is surplus or whether the code that was meant to use it is missing. The closure type of a lambda is always treated as used. Template parameters, specializations of class templates, and anything declared [[maybe_unused]] are outside the rule."
+  },
+  {
+    "id": "R307",
+    "standard_ref": "MISRA C++:2023 Rule 0.2.4",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a function the rest of the program cannot reach, and that nothing uses. This covers functions in an anonymous namespace, members of a class in one, functions at namespace scope declared static, and private non-virtual members. A function counts as used if it is called, if its address is taken, if it appears in an unevaluated operand, or if any other member of its overload set is used — an overload set is allowed to be complete rather than minimal. Such a function is not part of an extensible interface, so if nothing uses it the design has probably moved on without it. Special member functions, functions defined as deleted, and anything declared [[maybe_unused]] are outside the rule."
+  },
+  {
+    "id": "R308",
+    "standard_ref": "MISRA C++:2023 Dir 0.3.1",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Concerns whether floating-point arithmetic is used only where its behaviour has been thought through. Getting it right calls for numerical analysis and for knowing what the compiler and the target hardware actually do: signed zeros, quiet and signalling NaNs, infinities, overflow and underflow, loss of precision and catastrophic cancellation are all reachable from ordinary-looking code. The directive asks that suspicious uses be surfaced for a human to judge, not that floating point be avoided."
+  },
+  {
+    "id": "R309",
+    "standard_ref": "MISRA C++:2023 Dir 0.3.2",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A call must satisfy the preconditions of the function it calls, whether those preconditions are written down or merely implied by what the function does. A call that breaks them may return nonsense or have undefined behaviour, and neither is visible at the call site. Preconditions stated in the interface — in its documentation, its contract, or an assertion — are the ones a reader and a tool can check."
+  },
+  {
+    "id": "R310",
+    "standard_ref": "MISRA C++:2023 Rule 4.1.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A program must conform to C++17: well-formed by the syntax rules, the diagnosable semantic rules and the one-definition rule, and using only the language and library features the C++ Standard specifies. Language extensions are not permitted by this rule. The behaviour of an ill-formed program is unpredictable, and none of these guidelines has been written with extensions in mind. Note that a conforming implementation need not diagnose every ill-formed construct, may report one as a warning rather than an error, and may produce an executable anyway. Where an extension cannot be avoided in embedded work, it belongs in a deviation that records what makes its behaviour predictable."
+  },
+  {
+    "id": "R311",
+    "standard_ref": "MISRA C++:2023 Rule 4.1.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Features the C++ Standard marks as deprecated should not be used. Annex D is the list, excluding the C library headers, which remain available because they provide the same facilities as their C++ counterparts. A feature is deprecated when something safer or better has superseded it or when its behaviour is regarded as undesirable, and what one edition deprecates a later one may remove — the codecvt header and the throw exception specification were both deprecated in C++17, and the latter is gone in C++20."
+  },
+  {
+    "id": "R312",
+    "standard_ref": "MISRA C++:2023 Rule 4.1.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A program must not exhibit undefined behaviour, or unspecified behaviour that is critical — critical meaning that it changes what the abstract machine observably does. Converting a scoped enumeration to an integer that cannot represent its value is critical; whether a standard library function is defined inline is not. Nothing can be reasoned about a program containing undefined behaviour, and testing is a poor way to find it, since the program may behave as expected on every input tried. Most of these guidelines exist to keep specific instances out; this rule covers what is left, where the only advice available is to avoid it. Relying on an implementation that defines such a behaviour requires a deviation."
+  },
+  {
+    "id": "R313",
+    "standard_ref": "MISRA C++:2023 Rule 4.6.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Operations on one memory location must be ordered with respect to each other. A side effect on a location must not be unsequenced or indeterminately sequenced against another side effect on the same location, or against a value computation that reads any object in it. Unsequenced accesses where one has a side effect are undefined behaviour, and indeterminately sequenced ones let the value of the expression depend on an evaluation order the compiler chooses — argument evaluation being the usual example. All volatile accesses are treated as reaching a single shared location, because reading one volatile object can affect another. Note that C++17 tightened the ordering of several expressions, so code that satisfies this rule may still misbehave under an earlier edition."
+  },
+  {
+    "id": "R314",
+    "standard_ref": "MISRA C++:2023 Rule 5.0.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The nine character pairs that used to introduce a trigraph should not appear in source. C++17 removed trigraph replacement from translation, so a sequence such as ??- now survives into the program text rather than becoming a tilde; a reader who learned the older rules cannot tell at a glance which behaviour was intended. Avoiding the sequences altogether removes the question."
+  },
+  {
+    "id": "R315",
+    "standard_ref": "MISRA C++:2023 Rule 5.7.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The characters that open a C-style comment must not appear inside one. A comment introduced with the opening delimiter runs to the first closing delimiter, so a second opening delimiter inside it does nothing — but some compilers accept nested comments as an extension, and under those the region ends somewhere else entirely. Either way the sequence signals that the comment does not span what its author thought it spanned."
+  },
+  {
+    "id": "R316",
+    "standard_ref": "MISRA C++:2023 Dir 5.7.2",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Code should not be disabled by turning it into a comment, in either comment style, and conditional compilation around a constant false counts as the same practice. Comments are for explaining the code that is there; a change history belongs in version control. Commented-out code also interacts badly with nested comment delimiters, which some compilers accept and others do not, so the region that disappears may differ between toolchains. Quoting a statement or expression inside a larger explanatory comment is not what this directive is aimed at, and telling the two apart is why it cannot be decided mechanically."
+  },
+  {
+    "id": "R317",
+    "standard_ref": "MISRA C++:2023 Rule 5.7.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A line-splicing backslash must not end a line holding a single-line comment. Splicing happens before comments are recognised, so a comment whose last character is a backslash swallows the line after it — code that looks live is silently commented out. The rule is applied after multibyte characters have been mapped to the basic source character set."
+  },
+  {
+    "id": "R318",
+    "standard_ref": "MISRA C++:2023 Rule 5.10.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An identifier the project introduces must be spelled in a form the language reserves for user code. It must begin with a letter, an underscore, or a character Unicode classifies as an identifier start, continue only with those or identifier-continue characters, and be in normalization form C. It must not contain a double underscore, and must not start with an underscore unless it is a literal suffix — a user-defined literal suffix must start with exactly one underscore and follow the quotation directly. A macro name is further restricted to capitals, digits and underscore. Other identifiers must not be declared in namespace std or posix, nor reuse a name the standard library defines as a type or macro, such as size_t, ptrdiff_t, FILE, va_list or the several div_t forms, nor take the names defined, final or override. Every one of these forms is reserved to the implementation or already means something, and redefining one gives undefined behaviour or a name that resolves to something other than what was written. Explicit specializations are outside the rule, since they introduce no new name."
+  },
+  {
+    "id": "R319",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Inside a character literal or a non-raw string literal, a backslash must introduce one of the escape sequences the language defines, or a universal character name. Anything else is an escape the standard does not describe, and the implementation is free to give it whatever meaning it likes — so the same literal can mean different things to two compilers."
+  },
+  {
+    "id": "R320",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An octal escape, a hexadecimal escape or a universal character name must end where the literal ends or where the next escape begins. Nothing marks the end of these sequences, so following one with a character that could belong to it changes which value is produced: one such literal is a single character and its near neighbour is two. Ending each sequence explicitly leaves nothing for a reader to work out."
+  },
+  {
+    "id": "R321",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An integer constant must not be written in octal. A leading zero, which reads as padding or alignment to most people, changes the base of the constant, so a value written to line up with its neighbours can be a different number from the one intended. Escape sequences are unaffected, since a backslash makes the octal form explicit. The single digit zero is technically an octal constant and is permitted."
+  },
+  {
+    "id": "R322",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An integer literal whose type is unsigned must carry an unsigned suffix. The type a literal takes depends on its magnitude, its base, the suffixes present and the sizes the implementation gives the integer types, so the same text can be signed on one target and unsigned on another — a decimal constant is always signed, while its hexadecimal equivalent may not be. Writing the suffix states the signedness rather than leaving it to be derived. The rule looks at the literal itself after preprocessing, not at the conversions applied to it afterwards, and it does not cover user-defined literals. A tool can only answer it correctly when configured with the same integer sizes as the project compiler."
+  },
+  {
+    "id": "R323",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A literal suffix must not begin with a lowercase L. In most fonts that letter and the digit one are hard to tell apart, and the ambiguity matters only in the first position of the suffix, where it sits directly against the digits of the value. The uppercase form removes the doubt. User-defined literals are outside the rule."
+  },
+  {
+    "id": "R324",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A literal of type long long must not be suffixed with a single L, in either case. One L cannot distinguish long from long long or say anything about signedness, so the doubled form is what makes the type explicit. The rule covers both signed and unsigned long long literals and does not apply to user-defined literals."
+  },
+  {
+    "id": "R325",
+    "standard_ref": "MISRA C++:2023 Rule 5.13.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports string literals concatenated across encoding prefixes that differ. Such a concatenation is either ill-formed or conditionally supported with implementation-defined behaviour, and the rules governing it have changed between editions of the language. For this rule an absent prefix counts as different from any present one, which is stricter than the language requires and deliberately so: joining an unprefixed literal to a prefixed one takes the encoding of the prefixed one, so the bytes produced are not the ones the unprefixed half suggests. The raw-string marker is not an encoding prefix, and mixed-prefix concatenation is likely to become ill-formed in a future edition."
+  },
+  {
+    "id": "R326",
+    "standard_ref": "MISRA C++:2023 Rule 6.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A declaration at block scope must not be one a reader can misread. Two forms are prohibited: declaring a function inside a block, and declaring an object with redundant parentheses around its name. The grammar makes a function declaration and an object definition initialized with parentheses look alike, which is how the most vexing parse arises — what reads as constructing an object turns out to declare a function. Redundant parentheses invite the mirror-image mistake, where an apparent one-argument construction is really a default-constructed object named after the argument. Brace initialization avoids the ambiguity where it can be used. Lambda expressions are not function declarations and are outside the rule."
+  },
+  {
+    "id": "R327",
+    "standard_ref": "MISRA C++:2023 Rule 6.0.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A non-defining declaration of an array with external linkage should state the array size. An array of incomplete type can be declared and its elements accessed, but nothing then checks that the size the user assumes matches the definition. Giving the size in every declaration lets those declarations be checked against each other, and lets a tool bound the indices without looking outside the translation unit. A definition may still take its size from its initializer."
+  },
+  {
+    "id": "R328",
+    "standard_ref": "MISRA C++:2023 Rule 6.0.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The global namespace should hold only main, namespace declarations and declarations with C language linkage. Using directives and inline namespaces are prohibited there too: they do not literally add names to the global namespace, but they make names appear as though they were in it. Putting each name in a namespace that suits it narrows what lookup can find, so what it does find is what the author meant — and in a header it stops the order of inclusion from changing behaviour. Namespace aliases, static assertions and names the C++ Standard itself declares are outside the rule, as are names in an anonymous namespace, which appear globally but have no external linkage."
+  },
+  {
+    "id": "R329",
+    "standard_ref": "MISRA C++:2023 Rule 6.0.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The name main must be used only for the program entry point in the global namespace, and the same goes for any other entry point the implementation defines. That name carries one meaning to every reader and to the runtime; a different function wearing it will be read as the entry point by someone."
+  },
+  {
+    "id": "R330",
+    "standard_ref": "MISRA C++:2023 Rule 6.2.1",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The one-definition rule must not be broken. It is broken when an entity that is used has no definition at all, when a non-inline entity is defined in more than one translation unit, when inline definitions in different translation units are not identical, or when definitions differ in the initializer they supply. Each of these is undefined behaviour, and typically a silent one: the linker picks a definition and the program runs with whichever it chose."
+  },
+  {
+    "id": "R331",
+    "standard_ref": "MISRA C++:2023 Rule 6.2.2",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every declaration of the same variable or function must give it the same type. Two variable declarations name the same variable when their scope is the same; two function declarations name the same function when scope and parameter declarations match; and declarations with C language linkage, which has no overloading, name a single entity. For this rule an array of unknown bound has the same type as one of known bound with the same element type, and a pointer to an incomplete type the same type as a pointer to the complete one. A function declared [[noreturn]] must carry that attribute on every declaration. Declarations that disagree across translation units are undefined behaviour, and the attribute mismatch misleads the optimiser even though attributes are not part of the type. C linkage and C++ linkage are always distinct."
+  },
+  {
+    "id": "R332",
+    "standard_ref": "MISRA C++:2023 Rule 6.2.3",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The source that implements an entity — a variable, type, function or template — must appear once in the project. An inline entity may be implemented in a header and that header included anywhere, because every translation unit then gets the identical text; that is precisely what keeps the definitions consistent. An explicit specialization must live in the same file as its primary template, or in the file that defines one of the specialized arguments, so that a use of the specialization cannot be compiled without seeing it. Different specializations of one template, and overloads with different signatures, are different entities. Some entities never need an implementation: an incomplete type used only as a tag is one."
+  },
+  {
+    "id": "R333",
+    "standard_ref": "MISRA C++:2023 Rule 6.2.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A header must not define a non-inline function or object with external linkage. This covers namespace-scope variables and functions, member functions whether static or not, and non-const static data members. Include such a header in two translation units and the one-definition rule is broken, with undefined behaviour and, usually, a link error to show for it. Entities that are inline, or that have internal linkage or none, may be defined in a header — internal linkage merely duplicates them, which is wasteful rather than wrong. Headers are for declaring templates, types, functions, references and objects."
+  },
+  {
+    "id": "R334",
+    "standard_ref": "MISRA C++:2023 Rule 6.4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an inner-scope variable that hides an outer-scope variable of the same name. Hiding means that the name is the same and that lookup immediately before the declaration would have found the outer variable. Scopes nest as the language nests them: the global scope is outermost, each block, namespace and class opens an inner one, a function's parameters share the scope of its body, a derived class is inner to its bases, a member function definition is inner to the class, and a selection or iteration statement opens a scope covering its condition, init-statement and controlled statements. Names brought in by a using-declaration count as declared where they are introduced, and data members, parameters and the enumerators of an unscoped enumeration all count as variables. A hidden name makes a reader believe an assignment reaches the outer object when it reaches the inner one."
+  },
+  {
+    "id": "R335",
+    "standard_ref": "MISRA C++:2023 Rule 6.4.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A derived class must not conceal a function inherited from a base. Concealment happens when the derived class declares any function or variable with the same name — lookup stops at the first scope that has the name, so the base overloads are never considered, however much better they match. A call made directly and a call made through a base pointer should reach the same function, which concealing a non-virtual base function prevents. Four cases are not concealment: a privately inherited base, whose members are not accessible to users of the derived type anyway; a virtual function the derived class overrides; a base function brought in by a using-declaration; and the copy and move assignment operators. Constructors and destructors have no names and are outside the rule."
+  },
+  {
+    "id": "R336",
+    "standard_ref": "MISRA C++:2023 Rule 6.4.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An unqualified name in a class template must not be bound outside the class when a base that depends on a template parameter declares a member of that name. Such a base is opened only when the template is instantiated, so the name is looked up past it, to a namespace or to an enclosing class that is not a base, where a class whose bases are fixed would have used the base's member: what the line means turns on a property of the base that the line does not show. The question is asked of each specialization, against the base it actually has. A template parameter of the class, or of a template enclosing it, whose name such a base declares counts as well, since a member of a fixed base would hide it. A name written with a qualifier or after this->, a name found in a block, and a base member that a using-declaration brings into the class are not affected."
+  },
+  {
+    "id": "R337",
+    "standard_ref": "MISRA C++:2023 Rule 6.5.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a function or object of external linkage that no header declares, or whose declaring header is not included by every unit that defines or uses it. Doing so states that the entity is meant to be reached from more than one unit, and it makes the compiler compare each definition against the declaration everyone else sees. Where multiple units are not involved, reduce the visibility instead — an unnamed namespace in the implementation file gives internal linkage and better isolation. This is the practical route to satisfying the rule on consistent declarations. The function main is outside the rule."
+  },
+  {
+    "id": "R338",
+    "standard_ref": "MISRA C++:2023 Rule 6.5.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where an entity is meant to have internal linkage, it should be given it in one way: declared in an anonymous namespace, without the extern keyword on any declaration and without static. The static keyword does carry that meaning, but it carries several others too, so a reader has to work out which is intended; an anonymous namespace says one thing only and works uniformly for every kind of entity. Declaring an entity in an anonymous namespace extern does not change its linkage, which is exactly why the combination misleads. Variables declared const or constexpr are outside the rule."
+  },
+  {
+    "id": "R339",
+    "standard_ref": "MISRA C++:2023 Rule 6.7.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a local variable given static storage duration. Such a variable survives between calls, so the function carries hidden state: the result of one call depends on earlier ones, which makes the function harder to reason about and to test, and turns concurrent calls into a data race. Note also that these objects are destroyed at program termination in reverse order of construction, so destruction code that touches another such object must be sure it still exists. Variables declared const or constexpr are outside the rule."
+  },
+  {
+    "id": "R340",
+    "standard_ref": "MISRA C++:2023 Rule 6.7.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A global variable must not be used — meaning a variable defined at namespace scope, or a static data member of a class. With internal linkage anything in the translation unit can change it; with external linkage anything in the program can, and the interactions that result are not visible at any call site. In a concurrent program they are data races. On top of that, parts of the initialization order of such variables are unspecified, so one that is initialized at run time may be read before it holds anything meaningful. Variables that are constexpr, or const with static initialization, are outside the rule."
+  },
+  {
+    "id": "R341",
+    "standard_ref": "MISRA C++:2023 Rule 6.8.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An object must not be reached outside its lifetime: once it has been deleted, freed or destroyed by a call of its destructor, once the scope or the full-expression that held it has ended, or before its lifetime has begun — which is where a union member stands while another member was the last to begin. Reading or writing it then, calling one of its non-static member functions, copying it, or deleting it again where its destructor does something is undefined behaviour, whether or not its storage has been given back; using only its address — taking it, passing it on, comparing it — reaches nothing of it. mind-the-ast answers what one function settles on its own: an end the same block makes, then a reach through the same variable; a union member read after the block wrote another whose bytes hold no object of the type read; an object whose destructor is called by name and whose scope then destroys it again, where its destructor does something; a reference or a pointer left on a temporary its own initialization destroys; a return of storage the return itself ends; and, through the compiler's lifetime analysis, a pointer or a view used after the scope of the object it refers to has ended, or returned while it refers into the function's own frame. Values, aliases and other functions are not followed, so a variable handed to code the rule cannot see is not asked about."
+  },
+  {
+    "id": "R342",
+    "standard_ref": "MISRA C++:2023 Rule 6.8.2",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "No function may hand its caller a pointer or a reference into one of its own automatic variables. Parameters passed by value count as automatic variables, as does the object captured when a returned lambda captures a local by reference or captures its address. A throw that leaves the function counts as a return. The variable is destroyed as the function returns, so the caller is handed a reference to storage that no longer holds anything — undefined behaviour on first use. This is the decidable core of the lifetime problem, and mind-the-ast answers it from the value as written: the address of such a variable, or under a reference return the variable itself, a member or an element of it, the object an address of it leads to and a structured binding into a copy of a structure or an array the function made, through casts that keep the storage and through std::move and std::forward, which the language defines as such casts, the right operand of a comma, a constant that moves the address to another of its elements, an amount mind-the-ast cannot compute, which is read as the subscript it spells, and a conditional any arm of which is such an object, since the caller is handed it whenever that arm is chosen, unless the condition is a constant that never chooses it; a returned lambda's captures are read the same way, each for what its initializer designates, so a reference captured by reference reaches the object it is bound to rather than the reference. An address a constant moves outside the variable is not taken to point into it. A temporary made from the variable, and the value of a pointer or reference variable, are not followed; those fall under the general lifetime rule."
+  },
+  {
+    "id": "R343",
+    "standard_ref": "MISRA C++:2023 Rule 6.8.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An assignment must not store the address of an automatic object into an object that outlives it. The rule looks at assignments whose right-hand side takes an address — with the address-of operator or with std::addressof — or names an array, which decays to a pointer to its first element, and stores it as an address: one converted to bool on the way stores only a truth value and is not asked. Two automatic objects declared in the same scope are treated as having the same lifetime. Where an automatic object's address is stored in one from an enclosing scope, in one with static storage duration, or in a part of an object the function did not create — the object a member function runs on, or the caller's object reached through a parameter — the holder outlives the address it holds, and nothing marks the moment it becomes invalid."
+  },
+  {
+    "id": "R344",
+    "standard_ref": "MISRA C++:2023 Rule 6.8.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A member function that returns a reference or pointer to its own object should be ref-qualified so that it cannot be called on a temporary. The rule applies where at least one return expression names this, *this, or a subobject of *this. Such a function is qualified appropriately when it is lvalue-ref-qualified, or const-lvalue-ref-qualified with an rvalue-ref-qualified overload of the same parameter list also declared. An lvalue-ref-qualified function never binds to a temporary; a const-lvalue-ref-qualified one would, but overload resolution prefers the rvalue overload if one exists. Without that qualification the caller can be handed a reference into an object that is destroyed at the end of the full expression."
+  },
+  {
+    "id": "R345",
+    "standard_ref": "MISRA C++:2023 Rule 6.9.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where declarations of one entity spell a type through an alias, they must all use the same alias. Two declarations that name the same type by different aliases still declare the same entity, but nothing on the page says so, and a reader comparing them has to resolve both aliases to find out."
+  },
+  {
+    "id": "R346",
+    "standard_ref": "MISRA C++:2023 Rule 6.9.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports use of the standard integer type names — those built from char, short, int, long, signed and unsigned. How much storage each of them takes is implementation-defined, so a declaration written with one says nothing about the width the object actually gets; a fixed-width alias says it exactly. The standard header of fixed-width types usually supplies what is needed, and a project defining its own aliases can pin the assumption with a static assertion. Two things to keep in mind: complying does not stop integer promotion, which depends on the rank of the aliased type and can change overload resolution; and plain char is outside the rule, since it is the type for characters rather than for numbers."
+  },
+  {
+    "id": "R347",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A value of type bool must not be converted to anything else, implicitly or explicitly. A Boolean does take part in integral promotion and the usual arithmetic conversions, so such code compiles, but it almost always means something was written by mistake — a bitwise operator where a logical one was meant is the classic case, and this rule is what exposes it. Casting a Boolean to an integer is also excluded: stating what true and false are to become is clearer than relying on the language's choice. Comparing two Boolean values for equality is permitted, since the promotion there is harmless, as is an explicit conversion to a class type that has a constructor taking bool. Assigning a Boolean to a one-bit bit-field is permitted too — it is how hardware register fields are written."
+  },
+  {
+    "id": "R348",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Nothing must be converted to bool. The conversion turns any non-zero value into true, which is the wrong reading for interfaces that return a count or a status code rather than a truth value. Contextual conversion happens wherever an expression of fundamental type is used as an operand of a logical operator, as the first operand of the conditional operator, or as the condition of an if or a loop; in each of those places the expression must already have type bool, produced by an explicit test. Assignment converts too, from fundamental types, unscoped enumerations and pointers alike. Three cases are permitted: a pointer in a contextual conversion, a class type with an explicit conversion operator to bool whether cast or used contextually, and a one-bit bit-field."
+  },
+  {
+    "id": "R349",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The numeric value behind a character must not be used, in either direction — no implicit or explicit conversion to or from an expression of character type. Character types represent characters, not small integers, and what a particular value means depends on the encoding in use, which is outside both the program and the language. Where a character has to be classified or case-converted the standard library has functions that do it safely, and where the numeric representation really is needed, as when hashing, the character traits templates provide the conversion. Unevaluated operands are outside the rule, as is an equality comparison between two operands of the same character type."
+  },
+  {
+    "id": "R350",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a bitwise or shift operator whose operands have unsuitable types. Both operands of a binary bitwise operator, the left operand of a shift, and the operand of the complement operator must be unsigned — a bit operation is only guaranteed to be meaningful while it stays clear of a sign bit. The right operand of a shift must be either a non-constant unsigned expression or a constant between zero and one less than the width of the left operand's type, taken before promotion; a shift count outside that range is undefined behaviour. The requirements carry over to the compound assignment forms. Note that the shift operators do not apply the usual arithmetic conversions: each operand is promoted separately and the result takes the promoted type of the left one, so casting the left operand to the width intended lets a reader check the code without reasoning about promotion."
+  },
+  {
+    "id": "R351",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a built-in operator whose integral promotion or usual arithmetic conversions change an operand's signedness or type category. The conversions keep the value, which makes them look safe, but a narrow unsigned operand computed as a signed int can overflow where it would have wrapped, a signed operand computed as unsigned turns a negative value into a large one, and an integer computed in a floating type need no longer be exact. Each operand is judged against the type its operator finally computes it in, whatever the steps on the way, and is read as the built-in type rules read a type: an unscoped enumeration with a fixed underlying type as that type, and a bit-field as the narrowest integer type of its signedness that holds it. Booleans, characters and enumerations without a fixed type are other rules' concern. A compile-time constant is excused in two cases: a non-negative signed one the usual arithmetic conversions make unsigned, and an integral one made floating. Conditional inclusion is covered as well; its operands are all of the widest integer types, so the one case that arises there is a negative value made unsigned. Increment and decrement are outside the rule."
+  },
+  {
+    "id": "R352",
+    "standard_ref": "MISRA C++:2023 Rule 7.0.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An assignment between numeric types must not convert the value in a way that changes what it is. Assignment here is every context that gives a value to a numeric target: the assignment operator; initializing a variable, a member, an element of an aggregate or array, or a lambda capture; passing an argument by value, to a constructor, an overloaded operator or a lambda as much as to a function, a default argument included; returning by value; and a case label, against the type the switch converts its condition to. Ordinarily source and target must agree in type category, signedness and size; a narrower source of the same category and signedness is accepted only when it is an id-expression — a name, not a computed value, a member access or a parenthesised name — so that no arithmetic has already happened in the narrow type; and an integer constant expression is accepted wherever the target can hold its value, a bit-field at its own width, even where a floating target loses precision. An argument whose parameter is not overload-independent, and an argument passed through an ellipsis, must instead have exactly the target's type — its promoted type, for an ellipsis — since an implicit conversion there lets a declaration added elsewhere change the function called. A parameter is overload-independent only in a call through a pointer, or in a qualified member call or a call to operator() whose every overload callable with that many arguments has the same parameter type at that position. A constructor callable with a single numeric argument may take a wider type of the argument's category and signedness, where the class has no other constructor callable with one argument besides copy and move. Types are read as the built-in type rules read them: qualifiers, references and aliases ignored, an unscoped enumeration with a fixed underlying type as that type, and a bit-field as the narrowest integer type of its signedness that holds it."
+  },
+  {
+    "id": "R353",
+    "standard_ref": "MISRA C++:2023 Rule 7.11.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The null pointer constant must be written as nullptr, and no other spelling may be used — not the literal zero, not any other integral zero, and not the null macro, which expands to one of them. The macro must not be used in any other context either. A literal zero has type int, so it participates in overload resolution as an integer, and the overload chosen may not be the pointer one. Some library facilities overload on the type of nullptr specifically, so that the null case is settled at compile time rather than tested at run time."
+  },
+  {
+    "id": "R354",
+    "standard_ref": "MISRA C++:2023 Rule 7.11.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an array argument that decays to a pointer as it is passed. The bound is part of the array's type and is lost in the conversion, so nothing at the callee can check an index against it. Where the design needs arrays of several lengths, the length must be carried some other way — a reference to an array, a span-like type, or a container that knows its own size. Passing a string literal to a parameter expecting a pointer to character is permitted, since the terminating null marks the end of the array."
+  },
+  {
+    "id": "R355",
+    "standard_ref": "MISRA C++:2023 Rule 7.11.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function must convert to a pointer to function only where that is clearly what is meant: in a static_cast, or in an assignment to an object of pointer-to-function type. Elsewhere the conversion produces well-formed code that reads ambiguously — a bare function name used as a condition may mean a test that its address is not null, or may mean a call whose parentheses were forgotten. Taking the address explicitly, or writing the cast, settles which was intended. Using a function as an operand in arithmetic decays it in the same way."
+  },
+  {
+    "id": "R356",
+    "standard_ref": "MISRA C++:2023 Rule 8.0.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an expression whose binding is left implicit where parentheses are needed to make it plain. The rule ranks the operators into bands — multiplicative highest, then additive, shift, relational, equality, the three bitwise operators separately, logical AND, logical OR, conditional, assignment, throw and comma — and asks that each operand of an expression either be parenthesized, be a primary expression, or bind at least as tightly as the operator applying to it. Expressions rooted at a comma, a throw or an assignment are exempt, and the operand of sizeof should be parenthesized. C++ has a great many operators whose relative precedence is not obvious, so a mixed expression that happens to be right is indistinguishable from one that is wrong; parentheses state the intent and let a reviewer stop deriving it. The banding is deliberately coarser than the language's own precedence table, so that ordinary arithmetic does not drown in brackets."
+  },
+  {
+    "id": "R357",
+    "standard_ref": "MISRA C++:2023 Rule 8.1.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A lambda that outlives the full expression it appears in must not capture this implicitly. Where such a lambda names a member of the enclosing class, what it actually captures is the this pointer, not the member — so the lambda holds a reference to the whole object, and calling it after that object has gone is undefined behaviour. Nothing in the capture list says so. The same danger does not exist for a lambda that is created and consumed within one expression. Note that capturing this through a by-copy default is deprecated from C++20."
+  },
+  {
+    "id": "R358",
+    "standard_ref": "MISRA C++:2023 Rule 8.1.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A lambda that outlives the full expression it appears in should list what it captures, by value and by reference alike. Naming the captures states the lambda's dependencies, which is what lets a reader check that every reference and every captured pointer will still be valid when the lambda is finally called. A lambda consumed within the expression that creates it cannot outlive its captures, so it is outside the rule."
+  },
+  {
+    "id": "R359",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A cast from a virtual base class to a derived class must use dynamic_cast, for pointers and references alike. Only that cast can find the derived object, because the offset from a virtual base is not known statically; the other casts give undefined behaviour. Since C++17 a static_cast from a virtual base is ill-formed, but not every compiler diagnoses it yet, which is why the rule covers all the forms rather than relying on the compiler."
+  },
+  {
+    "id": "R360",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every C-style cast and every functional-notation cast. They convert almost anything to almost anything without a check, they say nothing about why the conversion is being made, and they are hard to pick out when reading or grepping. The named casts fix all three: each constrains what it will convert, each states the intent, and each is easy to find. Functional notation with braces, or which resolves to a constructor call, is not a cast in this sense and is outside the rule. A C-style cast to void is permitted, since it is the established way to say that a value is being discarded deliberately."
+  },
+  {
+    "id": "R361",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a cast whose target, reached through a pointer or reference, has lost a const or volatile qualifier its source had. Removing const may let the program write to an object the compiler believes is read-only — undefined behaviour, and on some targets a fault when the object lives in read-only memory. Removing volatile may let the optimiser drop accesses that were written precisely because they must happen. In both cases the qualifier was a statement about the object, and the cast overrides it at the wrong end."
+  },
+  {
+    "id": "R362",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A pointer to function must not be cast to or from any other type; for this rule a pointer to member counts as a pointer to function. Converting one to a pointer to object, to a pointer to a data member, to a pointer to an incomplete type or to a pointer to void may all give undefined behaviour, since nothing guarantees the two representations are compatible. Standard conversions remain available even when written as a cast: taking the address of a function implicitly, dropping a noexcept from a function pointer type, converting nullptr, and user-defined conversions such as a captureless lambda to a function pointer. The cast notation used to pick one overload out of a set is compliant, since the target type is a function type compatible with the source."
+  },
+  {
+    "id": "R363",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every reinterpret_cast. It reinterprets the bits of one type as another, and where the types are unrelated the result is generally undefined behaviour. Two uses are permitted because the language defines them: converting any object pointer to a pointer to void, char, unsigned char or std::byte, with or without qualification, and converting a pointer to an integer type wide enough to hold it."
+  },
+  {
+    "id": "R364",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a conversion, by cast, of an integer, an enumeration or a pointer to void into a pointer. Nothing guarantees that the value denotes a correctly aligned object of the destination type, so the result may be unspecified — and the round trip through a pointer to void and back, which the language does define, is prohibited too, because whether the type on the way out matches the one on the way in cannot be decided by inspection. Casts between pointers to void are outside the rule, whatever their qualification, as are casts to a pointer to function, which the rule on function pointers covers. Note that converting an integer to a pointer may be unavoidable when addressing memory-mapped registers."
+  },
+  {
+    "id": "R365",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.7",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a cast that turns a pointer into an integer. Once a pointer becomes an integer, both the reader and the tools lose track of what it addresses, and any pointer analysis that follows is unreliable. The conversion is sometimes unavoidable — memory-mapped registers and similar hardware access are the usual reasons — and where it is, the companion rule requires one of the two integer types the language guarantees can hold a pointer value."
+  },
+  {
+    "id": "R366",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where an object pointer is cast to an integer, the destination must be spelled as one of the two standard pointer-sized integer types, uintptr_t or intptr_t. They are the only types guaranteed to represent every value an object pointer can take; any other choice may silently lose part of the address. The type must be named explicitly in the cast, not reached through an alias that happens to resolve to it. Both types are optional in the language, so a project on an implementation that lacks them needs a deviation."
+  },
+  {
+    "id": "R367",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.9",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports typeid applied to an expression whose type is a polymorphic class. Such an operand is evaluated at run time — or may not be, depending on what the expression contains — so whether its side effects happen is not something the reader can determine. It is also the only case in which typeid can throw, which the surrounding code is unlikely to be prepared for. Applying typeid to a type rather than an expression is outside the rule, and so the rule bites even where no run-time evaluation occurs."
+  },
+  {
+    "id": "R368",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.10",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function must not call itself, directly or through a chain of other calls. Recursion consumes stack in proportion to a depth that is decided at run time, so the worst case cannot be established before execution, and exceeding the stack in an embedded system is a hard failure rather than an exception. A deviation against this rule has to explain how the stack usage is bounded. A constexpr function called only within a constant expression may recurse, since it is evaluated during translation."
+  },
+  {
+    "id": "R369",
+    "standard_ref": "MISRA C++:2023 Rule 8.2.11",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An argument passed through an ellipsis must have a type that can survive it. Class types with virtual functions, with non-trivial copy or move operations, or with a non-trivial destructor are not appropriate: passing them is only conditionally supported and what happens is implementation-defined. The default argument promotions apply as well, so the type the callee receives may differ from what it would receive as an ordinary parameter. Unevaluated contexts are outside the rule, and passing arguments to a parameter pack is not passing through an ellipsis."
+  },
+  {
+    "id": "R370",
+    "standard_ref": "MISRA C++:2023 Rule 8.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports built-in unary minus applied to an operand of unsigned type, the type being taken before any promotion. Negating an unsigned value produces a large positive value of the same unsigned type, which is rarely what was wanted. Whether the result comes out negative at all depends on whether promotion reaches a signed type, and that depends on the operand's rank and the integer sizes the implementation chose — so the same expression can behave differently on two targets."
+  },
+  {
+    "id": "R371",
+    "standard_ref": "MISRA C++:2023 Rule 8.3.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every use of built-in unary plus. It performs no arithmetic; all it does is apply integral promotion, and where the operand is a function name or a lambda it forces decay to a function pointer. Both effects are invisible in the source and easy to miss. Where a conversion is genuinely intended, static_cast says which conversion, and says it in a form that will be noticed."
+  },
+  {
+    "id": "R372",
+    "standard_ref": "MISRA C++:2023 Rule 8.7.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports pointer arithmetic whose result is an invalid pointer. The rule covers every form: addition and subtraction in either order, the compound assignments, the increment and decrement operators, and subscripting. The result is valid only if it points at an element of the same array as the original pointer, or one past its end; anything else is undefined behaviour, whether or not the pointer is then dereferenced. A pointer to a non-array object counts as pointing at the single element of a one-element array. The rule extends to arithmetic performed inside standard library functions, and the block and string functions that take a pointer and a length are assumed to perform it on their arguments."
+  },
+  {
+    "id": "R373",
+    "standard_ref": "MISRA C++:2023 Rule 8.7.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports one pointer subtracted from another when the two do not address elements of one array. If they do not, the difference is undefined behaviour: the objects need not be laid out in one address space in any particular relation, and the answer would be meaningless even if it computed. A pointer to a non-array object counts as pointing at the single element of a one-element array, and one past the end still counts as within the array for this purpose."
+  },
+  {
+    "id": "R374",
+    "standard_ref": "MISRA C++:2023 Rule 8.9.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a built-in relational operator applied to pointers that do not both address elements of one array. Between unrelated objects the ordering is unspecified — the language guarantees only equality comparison — so a test that appears to establish which came first may answer either way. A pointer one past the end still counts as pointing into its array, and a pointer to a non-array object counts as pointing at the single element of a one-element array. The standard comparison function objects are permitted for any pointer type, since their specializations are required to yield a strict total order."
+  },
+  {
+    "id": "R375",
+    "standard_ref": "MISRA C++:2023 Rule 8.14.1",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a persistent side effect where a logical AND or OR may skip it: in its right-hand operand. Those operators evaluate their right operand only if the left one does not already decide the result, so a side effect placed there happens on some paths and not others — and which is which is easy to lose track of when the condition is later edited. A side effect that does not persist past the expression is harmless, because nothing afterwards can tell whether it happened."
+  },
+  {
+    "id": "R376",
+    "standard_ref": "MISRA C++:2023 Rule 8.18.1",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a copy of an object or subobject onto storage that overlaps it. Two cases fall under this: copying one member of a union to another member of the same union, and copying a slice of an array onto an overlapping slice with memcpy. The union case is undefined behaviour outright. The array case is undefined because memcpy is not required to copy in any particular order, so it may overwrite an element before reading it — shifting elements down by one is the classic example. The library function for moving overlapping regions handles the overlap correctly and is what such a copy should use."
+  },
+  {
+    "id": "R377",
+    "standard_ref": "MISRA C++:2023 Rule 8.18.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an expression that uses the value an assignment produces. This covers simple and compound assignment, built-in and overloaded, whether or not the path is feasible; unevaluated operands are outside the rule. Nesting an assignment inside a larger expression hurts readability and adds a second side effect to the statement, which makes the sequencing requirements harder to satisfy and easier to break by accident."
+  },
+  {
+    "id": "R378",
+    "standard_ref": "MISRA C++:2023 Rule 8.19.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every use of the comma operator. It evaluates and discards its left operand, which is easy to overlook and reads as an argument separator to anyone skimming; almost anything written with it can be written as two statements instead. A comma used as the operator of a fold expression is a different construct and is outside the rule."
+  },
+  {
+    "id": "R379",
+    "standard_ref": "MISRA C++:2023 Rule 8.20.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an unsigned operation on constant operands whose result wraps. Unsigned types do not overflow; they wrap modularly, which is well-defined and therefore silent — the compiler will not diagnose a constant expression that wraps, however clearly it is a mistake. There are legitimate reasons to want modular arithmetic, but those should be evident rather than accidental. An operation that is not evaluated, such as the right operand of a logical AND whose left operand is false at compile time, is outside the rule."
+  },
+  {
+    "id": "R380",
+    "standard_ref": "MISRA C++:2023 Rule 9.2.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An explicit type conversion written in functional notation must not stand alone as a statement. Such a construct — a type name followed by parentheses or braces — creates a temporary that is destroyed at the end of the statement, and it looks almost exactly like a variable declaration with the name left out. Where the intent was a scoped guard, the effect is the opposite of what was wanted: the lock is taken and released immediately, and the code that was meant to be protected is not."
+  },
+  {
+    "id": "R381",
+    "standard_ref": "MISRA C++:2023 Rule 9.3.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a loop or selection statement whose body is not a compound statement. Without braces, only the next statement belongs to the construct, however the following lines are indented, and a stray semicolon after the condition turns the body into nothing at all while leaving the indented block looking attached. Braces also stop an else from being read as belonging to a different if. An if that is itself the statement of an else need not be wrapped, so that the usual else-if chain reads as one construct."
+  },
+  {
+    "id": "R382",
+    "standard_ref": "MISRA C++:2023 Rule 9.4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An if that is followed by one or more else-if clauses must end with a plain else. This is the counterpart of requiring a default in a switch: it says that what happens when none of the conditions holds has been thought about, even when the answer is that nothing should happen and the block is empty. A single if with no else-if after it does not need one."
+  },
+  {
+    "id": "R383",
+    "standard_ref": "MISRA C++:2023 Rule 9.4.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A switch statement must have the structure this rule prescribes. Its body must be a compound statement; the condition may be preceded only by a simple declaration, not by an arbitrary expression; case and default labels may appear only at the outermost level of that body, grouped together with no other kind of label among them; and the first thing in the body must be such a group, so that no statement sits before the first label where it can never execute. Every branch must end unconditionally — with break, continue, return, goto, a throw, a call to a function that does not return, or an explicit fall-through attribute on a null statement — so that fall-through is always deliberate and visible. A switch must have at least two branches, and a default label placed either first or last. The syntax otherwise permits arbitrarily unstructured code, and these restrictions are what make a switch readable as a set of alternatives. Listing every enumerator does not make default redundant, since the condition can hold a value outside the enumeration — unless the type is an unscoped enumeration with no fixed underlying type and every enumerator is listed, in which case the companion rule keeps other values out."
+  },
+  {
+    "id": "R384",
+    "standard_ref": "MISRA C++:2023 Rule 9.5.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A traditional for statement should be simple, meaning that its three clauses do only what they exist for. The init-statement declares and initializes one integer loop counter; the condition compares that counter against a bound with a relational operator; the third clause modifies the counter and nothing else, by a fixed step. Counter and bound must have the same type, or the bound must be a constant the counter's type can represent. Bound and step must be constants or variables that the loop does not change, and none of the three may be bound to a non-const reference or have its address taken through a pointer to non-const. When all of that holds, the iteration count can be read off the loop header. A range-based for is not a legacy for and is outside the rule."
+  },
+  {
+    "id": "R385",
+    "standard_ref": "MISRA C++:2023 Rule 9.5.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a range-based for whose range initializer makes more than one function call; creating an object of class type and using an overloaded operator both count as calls. The language defines the loop in terms of a hidden reference bound to that initializer, and lifetime extension reaches the outermost temporary only — an intermediate temporary produced by a nested call is destroyed before the first iteration, leaving the loop iterating over a destroyed object. Keeping the initializer to a single call means there is no intermediate temporary to lose."
+  },
+  {
+    "id": "R386",
+    "standard_ref": "MISRA C++:2023 Rule 9.6.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every use of goto. Control that jumps rather than nests is harder to follow and harder to analyse, and code restructured to avoid it usually comes out simpler. Where the advice is not taken, the two companion rules confine the jumps enough that the result is still structured."
+  },
+  {
+    "id": "R387",
+    "standard_ref": "MISRA C++:2023 Rule 9.6.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a goto whose label is not in a block enclosing it. Jumping into a nested block skips whatever the block's opening was meant to establish and produces control flow that neither a reader nor a tool can follow locally. Restricting goto to jumps outward keeps the useful cases — chiefly breaking out of nested loops, where the alternative is a set of flag variables that can obscure the flow more than the jump would."
+  },
+  {
+    "id": "R388",
+    "standard_ref": "MISRA C++:2023 Rule 9.6.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a goto that jumps backwards, to a label at or before it in the function. A backward jump builds a loop out of a construct the language does not treat as one: nothing marks the iteration, and none of the guarantees that come with the loop statements apply. Note that the language already restricts forward jumps — a jump may not enter the scope of a variable with an initializer — so what remains is safe by construction."
+  },
+  {
+    "id": "R389",
+    "standard_ref": "MISRA C++:2023 Rule 9.6.4",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a [[noreturn]] function that can return. The attribute is a promise the compiler acts on, and breaking it is undefined behaviour. Leaving the function by throwing is not returning, so a function that only ever throws satisfies the rule, as does one that loops forever or terminates the program. Compliance is judged for the function on its own, without assuming what its callers pass — a Boolean parameter is treated as able to take either value even if every call in the program passes the same one."
+  },
+  {
+    "id": "R390",
+    "standard_ref": "MISRA C++:2023 Rule 9.6.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function whose return type is not void must return a value on every path, and the same applies to a lambda with a non-void return type. Falling off the end is equivalent to a return with no operand, which for such a function is undefined behaviour. No return is needed after an explicit throw or after calling a function declared not to return. The rule does not apply to main, which returns zero implicitly."
+  },
+  {
+    "id": "R391",
+    "standard_ref": "MISRA C++:2023 Rule 10.0.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a declaration introducing two or more variables or data members. Where several declarators share a declaration, the part of the type each one gets is not obvious — a pointer declarator binds to its own name, not to the whole list — so a reader can easily attribute the wrong type to a name. Structured bindings are a single declarator and are permitted."
+  },
+  {
+    "id": "R392",
+    "standard_ref": "MISRA C++:2023 Rule 10.1.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where a function leaves untouched what one of its named pointer or reference parameters addresses, that parameter should address a const-qualified type. A parameter is exempt where the target is not an object type, where the function assigns it to a pointer or reference to non-const, or where the target really is modified — which includes passing it on to a non-const pointer or reference parameter, and calling a non-const member function on it, whatever overloads sit beside it. Through a pointer or a reference parameter alike, a pointer the object itself holds is treated as the parameter: writing through it, or handing it on as a pointer to non-const, counts too. Applied consistently, the signature then tells the caller what the function will do to its arguments, which is otherwise something only the body can answer. Unnamed parameters are outside the rule, as are the parameters of virtual functions, of function templates and of anything declared inside a template, where the requirement may be imposed by a signature the author does not control. Pointer parameters written in array syntax are covered."
+  },
+  {
+    "id": "R393",
+    "standard_ref": "MISRA C++:2023 Rule 10.1.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The volatile qualifier must be applied only where it means something. It is inappropriate on local variables, function parameters, function return types, member functions and structured bindings: the language permits these, but what they are supposed to guarantee is neither well defined nor widely understood. A pointer or reference to a volatile object is the useful form and is permitted. Note also that volatile does nothing about data races, though it is often reached for in the belief that it does, and that several of these uses are deprecated in C++20 and are planned for removal."
+  },
+  {
+    "id": "R394",
+    "standard_ref": "MISRA C++:2023 Rule 10.2.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an enumeration defined without a fixed underlying type. Without one, an unscoped enumeration takes an implementation-defined type — constrained only to be able to hold the enumerators — and a scoped one silently takes int; in both cases the width available for arithmetic on the enumerators is not visible where they are declared, and overflow follows from that. In addition, no enumerator value, whether written out or implied, may be produced by a narrowing conversion; the language calls such a program ill-formed, but not every compiler diagnoses it. The underlying type may be omitted where every enumerator takes its default value, since such enumerators are being used as symbolic names rather than as numbers."
+  },
+  {
+    "id": "R395",
+    "standard_ref": "MISRA C++:2023 Rule 10.2.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every declaration of an unscoped enumeration. Their enumerators are injected into the surrounding scope, where they can hide a name declared further out, and they convert to integers without anyone asking. A scoped enumeration confines the enumerator names, requiring them to be qualified, and refuses the implicit conversion. An unscoped enumeration declared as a class member is outside the rule: any hiding it causes is reported by the rule on hidden names, and the idiom predates scoped enumerations."
+  },
+  {
+    "id": "R396",
+    "standard_ref": "MISRA C++:2023 Rule 10.2.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The numeric value behind an unscoped enumeration with no fixed underlying type must not be used. In an evaluated context, such an expression must not be an operand of an arithmetic, bitwise, shift, logical or compound assignment operator; must not be compared with a relational or equality operator against anything but the same enumeration type; must not be the source of an assignment or a static_cast unless the target is that same enumeration or an integer type wide enough for every value the narrowest possible underlying type could hold; and must not be the condition of a switch unless every case constant is an enumerator of that enumeration. Without a fixed underlying type the range of the type is decided by the implementation from the enumerators, so arithmetic on such a value has no portable meaning — and treating the type as a set of named alternatives, which is what it is, keeps it out of trouble."
+  },
+  {
+    "id": "R397",
+    "standard_ref": "MISRA C++:2023 Rule 10.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A header should not contain an unnamed namespace. Each translation unit gets its own copy of such a namespace, so every declaration inside it names a different entity in every unit that includes the header — one object per unit rather than the single shared object a reader will assume, and the same for functions and types."
+  },
+  {
+    "id": "R398",
+    "standard_ref": "MISRA C++:2023 Rule 10.4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every asm declaration. It is only conditionally supported, and any assembly insert gives implementation-defined behaviour; modern toolchains generally offer intrinsics that reach the same instructions while remaining part of the language the compiler understands. Where the rule has to be deviated from, encapsulating the assembly in one place aids portability. Note that assembly introduced by any means other than this declaration is a language extension, and is restricted by the rule requiring conformance to the C++ Standard."
+  },
+  {
+    "id": "R399",
+    "standard_ref": "MISRA C++:2023 Rule 11.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A variable should not be declared with array type. A C-style array has no value semantics — it cannot be assigned or returned, and it decays to a pointer at the first opportunity — and its length has to be tracked by something outside the type. The standard fixed-size array template supplies both, and a view type supplies the length where the storage belongs to someone else. Parameters written as pointers or as references to arrays are not declarations of array variables and are outside the rule. An array of const character type immediately initialized from a string literal is permitted."
+  },
+  {
+    "id": "R400",
+    "standard_ref": "MISRA C++:2023 Rule 11.3.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an object declaration whose type has three or more levels of pointer indirection. Beyond that, working out what a name refers to, and what an assignment through it changes, takes more effort than the code is usually worth. Any alias appearing in the declaration counts as the type it denotes, so indirection hidden behind a typedef counts too, as does the level introduced when a parameter of array type decays to a pointer."
+  },
+  {
+    "id": "R401",
+    "standard_ref": "MISRA C++:2023 Rule 11.6.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every variable should be initialized, explicitly at its definition unless the language already does it — variables of class type, function parameters, and objects with static storage duration, which are zero-initialized. A variable that is defined empty and assigned later gives the program two states where one would do, and the point of the rule is not that some value is supplied but that the real one is: the value the variable will hold when it is next read. Where that value is not available yet, the definition can be moved down to where it is, which narrows the variable's scope as well."
+  },
+  {
+    "id": "R402",
+    "standard_ref": "MISRA C++:2023 Rule 11.6.2",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An object must be written before it is read. Objects with automatic or dynamic storage duration start with an indeterminate value, and reading one is undefined behaviour — not merely an unknown value, since the compiler is entitled to assume it does not happen. Each array element and each class member counts as a separate object for this rule. The write may come from an initializer or from a later assignment. Note that jumping over an initializer with goto or into a switch is ill-formed rather than a violation of this rule."
+  },
+  {
+    "id": "R403",
+    "standard_ref": "MISRA C++:2023 Rule 11.6.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Within one enumerator list, an enumerator whose value is left implicit must not repeat a value given elsewhere in the list. An implicit enumerator takes one more than its predecessor, or zero if it is first, so mixing implicit and explicit values can produce two names for the same value without anything on the page saying so. Where a duplicate is wanted, writing it explicitly makes it intentional. An implicit enumerator may coincide with an explicit one when that explicit value is written as the name of another enumerator of the same enumeration, since the intent is then visible."
+  },
+  {
+    "id": "R404",
+    "standard_ref": "MISRA C++:2023 Rule 12.2.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every bit-field declaration. Several of their properties are left to the implementation: whether allocation within a storage unit starts at the high or the low end, and whether a field may straddle a storage-unit boundary — so the same declarations can produce different layouts on two compilers. A field wider than the object representation of its type gains padding bits that take no part in its value. Where fields are only ever accessed by name and the layout does not matter, none of this bites; where the absolute bit positions matter, as when a hardware register is being described, it does."
+  },
+  {
+    "id": "R405",
+    "standard_ref": "MISRA C++:2023 Rule 12.2.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A bit-field must be declared with a type whose width and signedness are known. Signed and unsigned integer types are appropriate, as is bool, and so is an enumeration with a fixed underlying integer type provided every enumerator fits in the field. The character types are not: it is implementation-defined whether the plain character type and the wide one are signed, and the fixed-width character types exist to hold code points rather than numbers. An unscoped enumeration with no fixed underlying type is not appropriate either, since both its signedness and the number of bits it needs are then implementation-defined."
+  },
+  {
+    "id": "R406",
+    "standard_ref": "MISRA C++:2023 Rule 12.2.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a named signed bit-field one bit wide. Such a field has one value bit and one sign bit's worth of meaning to divide between them, so the values it can hold are not the zero and one the declaration suggests — it is almost always a mistake for an unsigned field or a Boolean. Anonymous signed bit-fields of any width are permitted, since nothing can read them."
+  },
+  {
+    "id": "R407",
+    "standard_ref": "MISRA C++:2023 Rule 12.3.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every use of the union keyword. Writing one member and reading the same member back is well defined; writing one and reading another is undefined behaviour, and nothing in the code marks which member is currently active. A member of non-trivial type makes it worse, since its lifetime then has to be managed by hand. The standard variant type covers the same ground safely: the alternative in use is tracked, access is by type or index rather than by name, and reaching for an inactive alternative throws rather than reading whatever bits happen to be there."
+  },
+  {
+    "id": "R408",
+    "standard_ref": "MISRA C++:2023 Rule 13.1.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports any base class inherited virtually. Virtual inheritance brings behaviour that is easy to get wrong and hard to see: in a diamond hierarchy a name can be selected by dominance rather than by the lookup a reader would perform, and the order in which bases are initialized changes, since the virtual base is constructed by the most derived class rather than by the class that names it."
+  },
+  {
+    "id": "R409",
+    "standard_ref": "MISRA C++:2023 Rule 13.1.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A base class that is accessible must not be inherited both virtually and non-virtually within one hierarchy. The mixture makes the number of base subobjects a question the reader has to derive from the whole hierarchy — one shared instance along the virtual paths and a separate one along each non-virtual path — and whichever answer was intended, the declarations do not say which."
+  },
+  {
+    "id": "R410",
+    "standard_ref": "MISRA C++:2023 Rule 13.3.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The virtual, override and final specifiers must be used to say exactly what a member function is doing. A function that does not override anything carries either no specifier or virtual, according to whether derived classes are meant to override it. A function that does override carries override or final, and does not repeat virtual, which is implied. Applied consistently, the declaration alone tells a reader whether the function overrides — and the compiler then checks that belief, which is what catches an intended override whose signature does not match the base. The rule covers destructors as well."
+  },
+  {
+    "id": "R411",
+    "standard_ref": "MISRA C++:2023 Rule 13.3.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An overriding virtual function must not give a parameter a different default argument from the one the function it overrides gives. Default arguments are taken from the static type of the expression the call is made through, not from the object's dynamic type, so the same call through a base reference and through a derived reference can supply different values while dispatching to the same function. Either the override supplies no default, or it supplies a constant expression equal to the constant expression the base supplies — requiring constants is what keeps the check decidable."
+  },
+  {
+    "id": "R412",
+    "standard_ref": "MISRA C++:2023 Rule 13.3.3",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every declaration and every override of a function must either leave its parameters unnamed or give them the same names. A parameter name documents what the argument is for, so two declarations naming the same parameter differently leave a reader to work out which name describes it — and in an override, a renamed parameter suggests a different meaning where none was intended."
+  },
+  {
+    "id": "R413",
+    "standard_ref": "MISRA C++:2023 Rule 13.3.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A pointer to member function that might point at a virtual function must be compared only against nullptr. Such a comparison is unspecified, since the value used to represent a virtual member function is not required to be unique. A pointer counts as potentially virtual if it is a compile-time constant designating a virtual member, if its class is still incomplete at the end of the translation unit, or if it is not a constant and its type matches that of some virtual member of its class."
+  },
+  {
+    "id": "R414",
+    "standard_ref": "MISRA C++:2023 Rule 14.1.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a class whose non-static data members mix access levels instead of being uniformly private or uniformly public. A class with an invariant to maintain keeps its data private and exposes behaviour, which is what lets it control how the state changes and stops callers from taking the address of a member. A class that only groups values has no invariant, and making the members public keeps it simple and usable with structured bindings. Those two designs are hard to hold in mind at once, which is what a mixture asks a reader to do. Protected members are the worst of both: they are directly accessible to every derived class, which can break the invariant the base established. Where derived classes need privileged access, the members should be private with protected member functions provided for the purpose."
+  },
+  {
+    "id": "R415",
+    "standard_ref": "MISRA C++:2023 Rule 15.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A class must provide a coherent set of special member functions. Every class must fall into exactly one of three categories: unmovable, meaning it can neither be copied nor moved; move-only, meaning it is move-constructible and possibly move-assignable but not copyable; or copy-enabled, meaning it is both copy- and move-constructible, and optionally assignable in both ways as a pair. Mixed combinations are not permitted, so a copyable type is always movable. A class with a customized copy or move operation must also have a customized destructor. A class whose customized destructor does real work is treated as managing a resource, and must then customize the operations that could duplicate or transfer it: the move operations for a move-only class, the copy operations for a copy-enabled one, with the move operations either both customized or both left undeclared. A class used as a public base must either be unmovable with a public virtual destructor, or have a protected non-virtual destructor, so that deletion through a base pointer is either correct or impossible. All out-of-class definitions of the destructor, copy and move operations must sit in one file. The language's rules on which declarations suppress which compiler-provided functions are subtle and, for compatibility, allow combinations that are not semantically sound; this rule keeps a class to the combinations that are, and encourages declaring none of them at all where the members can look after themselves."
+  },
+  {
+    "id": "R416",
+    "standard_ref": "MISRA C++:2023 Rule 15.0.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where copy and move members are written by hand, they should have the conventional signatures: the copy constructor taking a reference to const, the move constructor taking an rvalue reference and marked noexcept, and the two assignment operators returning a reference to the class, lvalue-ref-qualified, with the move form noexcept. A constructor taking a non-const reference is still a copy constructor, but it can modify the object it copies from, which no caller expects. Adding constexpr, making a constructor explicit, or adding a possibly conditional noexcept to the copy operations is permitted. Default arguments on these constructors are best avoided, since they make the overload set harder to review; delegating to another constructor achieves the same thing visibly."
+  },
+  {
+    "id": "R417",
+    "standard_ref": "MISRA C++:2023 Rule 15.1.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An object's dynamic type must not be used from inside its own constructor or destructor, and the initialization of a non-static data member counts as part of the constructor. Using the dynamic type means calling a virtual function, applying typeid to a polymorphic object, or using dynamic_cast. While the object is being constructed or destroyed its dynamic type is that of the class currently running, not that of the complete object, so a virtual call dispatches to the base version — rarely what the author had in mind, and undefined behaviour outright when the function is pure virtual. Reaching the current object through a pointer or reference to a more derived class is undefined for the same reason and is likewise prohibited."
+  },
+  {
+    "id": "R418",
+    "standard_ref": "MISRA C++:2023 Rule 15.1.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every user-provided constructor should initialize each of the class's immediate base classes and each of its virtual bases explicitly, in its member initializer list. A base left out is default-initialized silently, so which constructor runs and with what arguments has to be worked out from the base's own definition rather than read at the point of use. A constructor that delegates to another satisfies the rule through the one it delegates to. A base class that is empty — no non-static data members, no virtual functions, no virtual bases, and only empty bases itself — need not be initialized, as there is nothing to initialize."
+  },
+  {
+    "id": "R419",
+    "standard_ref": "MISRA C++:2023 Rule 15.1.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A conversion operator, and any constructor that can be called with one argument, must be declared explicit. Without it the compiler will apply the conversion on its own, in argument passing, in initialization and in comparisons, so a type is converted at places where nothing in the source says a conversion is happening. Making it explicit leaves the conversion available where it is asked for by name. Copy and move constructors are outside the rule; other constructors may be made explicit as well."
+  },
+  {
+    "id": "R420",
+    "standard_ref": "MISRA C++:2023 Rule 15.1.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every direct non-static data member should be initialized before the object becomes accessible — at the top of the constructor body, or, for an aggregate, as soon as the object is created. A member counts as initialized if it has a default member initializer, if it appears in the constructor's member initializer list, if its own type has a constructor, or, for an aggregate, if the object's declaration supplies an initializer; a delegating constructor satisfies the rule through the constructor it delegates to. Assigning to the member in the constructor body is not enough, because everything the body does before that assignment runs with the member holding an indeterminate value. A defaulted constructor is judged as though its synthesized body had been written out. Base classes are covered by the companion rule."
+  },
+  {
+    "id": "R421",
+    "standard_ref": "MISRA C++:2023 Rule 15.1.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A class may define an initializer-list constructor only if it is the class's only constructor, apart from the copy and move constructors. A constructor counts as one when its first parameter is a standard initializer list, or a reference to one, and any remaining parameters have default arguments. Overload resolution gives such a constructor absolute priority in brace initialization, so where both it and an ordinary constructor could apply, brace and parenthesis initialization of the same arguments call different constructors and produce different objects. Keeping it as the only constructor removes the ambiguity."
+  },
+  {
+    "id": "R422",
+    "standard_ref": "MISRA C++:2023 Dir 15.8.1",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A copy or move assignment operator written by hand must cope with being given the object it is assigning to. Self-assignment must not produce undefined behaviour, must not leak, and must leave the object with the value it already had — what the value is depends on the class, and usually follows the semantics of its equality operator. Types supporting copy or move assignment must meet the corresponding standard requirements. The naive implementation, which releases the target's resource before copying the source's, destroys the very thing it is about to read. The best answer is usually not to write these operators at all: the standard smart pointers and containers manage resources so that the compiler-generated versions are correct."
+  },
+  {
+    "id": "R423",
+    "standard_ref": "MISRA C++:2023 Rule 16.5.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an overload of && or ||. Overloaded, they become ordinary function calls, so both operands are always evaluated — the short-circuiting that the spelling promises is gone. Whether a particular use calls the overload is not obvious at the call site, so the reader cannot tell which behaviour applies. Note that before C++17 the order in which the operands of an overloaded logical operator were evaluated was unspecified as well."
+  },
+  {
+    "id": "R424",
+    "standard_ref": "MISRA C++:2023 Rule 16.5.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an overload of the unary address-of operator. Taking the address of an object whose type is incomplete at that point, where the complete type overloads the operator, is unspecified behaviour — and was undefined before C++11. Beyond that, an overloaded address-of breaks the identity a reader relies on, since dereferencing the result need not give back the object. Where the true address is wanted, the standard address-of function returns it without either risk."
+  },
+  {
+    "id": "R425",
+    "standard_ref": "MISRA C++:2023 Rule 16.6.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A symmetrical operator should be a non-member function. The binary arithmetic, bitwise, relational, equality and logical operators are symmetrical in the sense that their two operands ought to be treated the same way — and a member implementation cannot do that, because the left operand is the object and only the right one is open to implicit conversion. If a class converts from an integer, then adding an integer on the right compiles and adding it on the left does not, or resolves to something else entirely. A non-member operator gives both operands the same treatment. Declaring it as a hidden friend is permitted."
+  },
+  {
+    "id": "R426",
+    "standard_ref": "MISRA C++:2023 Rule 17.8.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an explicit specialization of a function template. An explicit specialization is considered only after overload resolution has already chosen a primary template from the overload set, so adding one does not necessarily make it the function that gets called — and where the set holds both template and non-template candidates that match equally well, the non-template wins and the specialization is never reached at all. An ordinary overload does what the specialization was meant to do, and does it where the reader expects. Member function templates are covered; non-template member functions of a class template are not."
+  },
+  {
+    "id": "R427",
+    "standard_ref": "MISRA C++:2023 Rule 18.1.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a throw whose exception object is a pointer. If the pointer refers to a dynamically created object, nothing says which function is to destroy it or when — the thrower has already left its scope, and each handler up the chain might reasonably assume the responsibility is someone else's. Throwing by value removes the question, since the exception object's lifetime is managed by the language."
+  },
+  {
+    "id": "R428",
+    "standard_ref": "MISRA C++:2023 Rule 18.1.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a throw with no operand anywhere but inside a handler's body. Such a throw re-raises the exception currently being handled, which is what lets one handler pass the work to another. Nothing in the syntax stops it appearing elsewhere, but with no exception in flight it terminates the program in an implementation-defined way. The body of a lambda written inside a handler does not count as part of that handler, since it may be called long after the handler has finished."
+  },
+  {
+    "id": "R429",
+    "standard_ref": "MISRA C++:2023 Rule 18.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The program should have one handler that catches everything not caught elsewhere: main should contain a try block with a catch-all handler, and neither those handlers nor any code in main outside the try block should let an exception escape. Where the environment lets another function be nominated as the entry point, it is treated as main. An uncaught exception terminates the program in an implementation-defined manner, and it is implementation-defined whether the stack is unwound first — so some destructors may simply not run. A last-ditch handler makes the shutdown consistent and gives one place to record what happened. To keep the rule decidable, any call to a function whose exception specification permits throwing is assumed to throw."
+  },
+  {
+    "id": "R430",
+    "standard_ref": "MISRA C++:2023 Rule 18.3.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a handler that catches an exception of class type other than by reference. Caught by value as a base class, a derived exception is sliced: the members that said what actually went wrong are gone before the handler reads them. Catching by reference keeps the object intact. Catching by const reference is better still where the handler does not modify it, since an exception object can be shared between threads — a value delivered through a shared future is the usual case — and a const reference reduces the chance of a race."
+  },
+  {
+    "id": "R431",
+    "standard_ref": "MISRA C++:2023 Rule 18.3.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The handler of a function-try-block on a constructor or destructor must not refer to a non-static member of its class or of any base. By the time such a handler runs the object does not exist: if construction failed, the members were never finished, and if the destructor threw, they may already have been destroyed. Reading one is undefined behaviour, and the code looks entirely ordinary."
+  },
+  {
+    "id": "R432",
+    "standard_ref": "MISRA C++:2023 Rule 18.4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Certain functions must be noexcept, whether by declaration or implicitly, because there is nowhere for an exception from them to go. They are: any function or constructor called to initialize a non-local, non-constexpr variable with static or thread storage duration; every destructor; the copy constructor of any exception object; every move constructor and move assignment operator; and every function named swap. The arguments handed to the standard functions that register a terminate handler or an exit handler must likewise convert to pointers to noexcept functions. A destructor that throws during stack unwinding terminates the program in an implementation-defined way, and the same applies to the initialization and shutdown phases, which run outside any handler the program can install. Members defined as deleted are outside the rule."
+  },
+  {
+    "id": "R433",
+    "standard_ref": "MISRA C++:2023 Rule 18.5.1",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function declared noexcept should not let an exception escape it. The specification does not stop an exception being raised inside the body; it means that if one reaches the boundary the program is terminated, with the stack possibly not unwound, so destructors that would have released resources may never run. A function whose specification is conditional may throw only when that condition is false. The rule covers functions that are implicitly noexcept as well, and compliance is judged for the function alone, independent of where it is called from."
+  },
+  {
+    "id": "R434",
+    "standard_ref": "MISRA C++:2023 Rule 18.5.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The standard functions that end the program — abort, exit and its immediate and quick variants, and terminate — should not be called, and their addresses should not be taken. Terminating this way does not unwind the stack, so no destructor runs and whatever the program held stays held: a file left locked, a device left claimed, shared memory left in a half-written state. Taking the address is covered so that the call cannot arrive through a function pointer instead. The rule is about explicit calls; the usual implicit routes to termination are closed by the rules on empty throws, the last-ditch handler and noexcept functions. Where the safety architecture calls for a deliberate hard stop, that is a deviation to be argued rather than an accident."
+  },
+  {
+    "id": "R435",
+    "standard_ref": "MISRA C++:2023 Rule 19.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A line whose first token is the directive marker must be a valid preprocessing directive, including where the line sits in a block the preprocessor excludes. Inside an excluded region the compiler is not obliged to diagnose a malformed directive, so a mistyped conditional there can quietly swallow more code than the author intended, or end the conditional at the wrong place. Requiring every such line to be well formed wherever it appears removes that failure. White space around the marker is permitted."
+  },
+  {
+    "id": "R436",
+    "standard_ref": "MISRA C++:2023 Rule 19.0.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A function-like macro must not be defined. A function does everything such a macro does and more: its arguments and result are type-checked, each argument is evaluated once, its name obeys the scoping rules, it can be overloaded, templated and inlined, its address can be taken, a constexpr one is usable wherever a compile-time constant is required, and a debugger can step into it. A function-like macro may be defined where it does something a function cannot: expanding the line, file or function-name macros, which must be evaluated at the call site, or using the stringize and token-paste operators."
+  },
+  {
+    "id": "R437",
+    "standard_ref": "MISRA C++:2023 Rule 19.0.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An include directive should be preceded only by other preprocessing directives or comments, judged on the file as written, before preprocessing. Grouping the includes at the top is partly readability, but it is also correctness: including a standard header inside a declaration or definition is undefined behaviour, as is using any part of the standard library before its header has been included. The tokens that open and close a linkage specification are ignored for this rule."
+  },
+  {
+    "id": "R438",
+    "standard_ref": "MISRA C++:2023 Rule 19.0.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An undefine directive should name a macro that was defined earlier in the same file. Macros do not follow the scoping rules of the language, so releasing a name defined somewhere else leaves a reader unable to say whether a macro is in effect at any given point. Defining a macro, using it and releasing it immediately is a useful idiom for keeping the number of live macros down, and confining the release to the same file is what keeps that idiom from turning into the confusing case. Note that releasing a name the standard library defines can give undefined behaviour."
+  },
+  {
+    "id": "R439",
+    "standard_ref": "MISRA C++:2023 Rule 19.1.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The defined operator must be written in one of the two forms the language specifies — the identifier in parentheses or directly after the operator — and must not be produced by macro expansion inside a conditional inclusion directive. Anything else is undefined behaviour: the preprocessor is not required to treat a defined token that arrives through expansion as the operator at all, and implementations differ on what they do with it."
+  },
+  {
+    "id": "R440",
+    "standard_ref": "MISRA C++:2023 Rule 19.1.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A conditional inclusion must be closed in the file that opened it: the else, else-if and end-if directives must sit in the same file as the if, if-defined or if-not-defined they belong to. A conditional spread over several files makes the region a reader has to hold in mind unbounded, and a maintenance edit to one file can change what another one includes. Conditionals inside an included file are fine as long as they are closed there. Note that the language does not state this requirement explicitly, but implementations in practice enforce it."
+  },
+  {
+    "id": "R441",
+    "standard_ref": "MISRA C++:2023 Rule 19.1.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Every identifier in the controlling expression of a conditional inclusion must already be defined when the directive is evaluated. An identifier that is not a macro is replaced with zero, so a misspelled or not-yet-defined name silently selects the false branch rather than reporting anything. A macro may be defined by a directive, on the command line, or by the implementation itself."
+  },
+  {
+    "id": "R442",
+    "standard_ref": "MISRA C++:2023 Rule 19.2.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A header must be protected against being included more than once, and the protection must take one of two forms so that it can be checked: a conditional on an identifier not being defined, followed immediately by the definition of that identifier, wrapping the whole contents of the file. The identifier must be unique among all the headers reaching a translation unit. In a project with a deep include hierarchy a header is reached repeatedly, and the second pass redefines everything in it. Comments may appear anywhere within the guard."
+  },
+  {
+    "id": "R443",
+    "standard_ref": "MISRA C++:2023 Rule 19.2.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An include directive must be followed by a header name in angle brackets or in quotation marks — after macro replacement, so a directive whose filename arrives through a macro is judged on what the macro produced. Any other form is undefined behaviour; the preprocessor is not required to reconstruct a header name from whatever tokens it finds."
+  },
+  {
+    "id": "R444",
+    "standard_ref": "MISRA C++:2023 Rule 19.2.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A header name must not contain a quote, an apostrophe, a backslash, or either comment-introducing sequence. Between angle brackets all of these are conditionally supported with implementation-defined behaviour; between quotation marks the apostrophe, the backslash and the comment sequences are. A backslash is the trap in practice, since it is the path separator on some systems and an escape introducer here — and the forward slash is accepted as a separator by essentially every implementation, including those."
+  },
+  {
+    "id": "R445",
+    "standard_ref": "MISRA C++:2023 Rule 19.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The stringize and token-paste operators should not be used. Where several of them appear in one replacement list, the order in which they are applied is unspecified, so the tokens the expansion produces cannot always be predicted. Token pasting also produces names that appear nowhere in the source, which makes the result hard to read and hard to search for."
+  },
+  {
+    "id": "R446",
+    "standard_ref": "MISRA C++:2023 Rule 19.3.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A macro parameter that follows the stringize operator must not also be followed immediately by the token-paste operator. The order in which the two are applied is unspecified, and the result of stringizing is a string literal, which pasting to another token is very unlikely to turn into anything valid. Both operators are discouraged in any case."
+  },
+  {
+    "id": "R447",
+    "standard_ref": "MISRA C++:2023 Rule 19.3.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where a macro parameter is used both as an operand of stringize or token-paste and as an ordinary parameter elsewhere in the replacement list, the argument supplied for it must not itself be subject to macro replacement. An operand of those operators is not expanded before use, while the same parameter used elsewhere is — so one argument produces two different texts inside a single expansion, and which one appears where depends on a rule almost nobody applies from memory."
+  },
+  {
+    "id": "R448",
+    "standard_ref": "MISRA C++:2023 Rule 19.3.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A macro parameter must be parenthesized wherever an argument containing an operator could bind differently from the way the macro's author intended. Where an argument contains a top-level operator in the precedence bands from assignment up to multiplicative, every occurrence of the corresponding parameter in the replacement list must be either directly parenthesized or used as an operand of the stringize operator. Without the parentheses the argument's operators mix with the macro's, and the expansion computes something other than what either the macro or the call reads as."
+  },
+  {
+    "id": "R449",
+    "standard_ref": "MISRA C++:2023 Rule 19.3.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a macro argument holding tokens that would read as a preprocessing directive. The result is undefined behaviour: whether the directive is processed, and when, is not specified, so the same source can produce different expansions on two implementations."
+  },
+  {
+    "id": "R450",
+    "standard_ref": "MISRA C++:2023 Rule 19.6.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports any #pragma directive or _Pragma operator. Every effect they have is implementation-defined by construction — that is what they are for — so code using them means something only to the toolchain it was written against, and an implementation that does not recognise a pragma is entitled to ignore it silently."
+  },
+  {
+    "id": "R451",
+    "standard_ref": "MISRA C++:2023 Rule 21.2.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The four string-to-number conversion functions inherited from C — for float, int, long and long long — must not be used. They must not be called, their addresses must not be taken, and no macro of one of those names may be expanded; the same functions reached through the C header are covered. Each of them has undefined behaviour when the string does not represent a number of the target type, and none has any way to report that it failed. The C++ library provides conversions that do."
+  },
+  {
+    "id": "R452",
+    "standard_ref": "MISRA C++:2023 Rule 21.2.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The C string-handling functions must not be used — the copy, concatenate, compare, search, span, tokenize and length functions from the C string header, the string-to-number conversions from the general utilities header, their wide-character equivalents, and the greatest-width integer conversions. They must not be called, their addresses must not be taken, and no macro of one of those names may be expanded; the versions reached through the C headers are covered too. All of them depend on a terminator being present and on the destination being large enough, and neither is anything the function can check; the ones that convert have the same failure modes as the other C conversions."
+  },
+  {
+    "id": "R453",
+    "standard_ref": "MISRA C++:2023 Rule 21.2.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The system function must not be used — not called, not taken by address, and not expanded from a macro of that name; the version reached through the C header is covered too. What it does with its argument is implementation-defined and, in the failure cases, undefined, and passing it any string derived from input is one of the most reliably exploited mistakes in C and C++."
+  },
+  {
+    "id": "R454",
+    "standard_ref": "MISRA C++:2023 Rule 21.2.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports every use of offsetof. It reaches past a type's interface to its representation, which defeats whatever encapsulation the type has, and it is undefined behaviour outright when the member named is a bit-field, a static data member or a member function."
+  },
+  {
+    "id": "R455",
+    "standard_ref": "MISRA C++:2023 Rule 21.6.1",
+    "category": "Advisory",
+    "analysis": "Undecidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Concerns dynamic memory: any object with dynamic storage duration, managed through the allocating forms of new and delete, through the C allocation functions, or through a platform's own allocator. Much of the use is implicit: throwing an exception may allocate, as may a standard library facility, so instantiating a library template with the default allocator, or calling a library function that may allocate, counts. Allocation introduces failure modes that a system with hard timing or memory bounds cannot absorb — exhaustion, fragmentation and unbounded latency — none of which are visible at the call site. Where an application does need it, the use has to be justified by documentation showing how those issues are handled."
+  },
+  {
+    "id": "R456",
+    "standard_ref": "MISRA C++:2023 Rule 21.6.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Where dynamic memory is used, its lifetime must be managed automatically. The program must not take the address of, or call, any non-placement form of new or delete, any of the C allocation and free functions, any standard allocator member named allocate or deallocate, or the function that releases ownership from a unique pointer. Tracking allocations by hand means getting every path right — no leak, no double free, and the deallocation matched to the allocation — which the standard owning types and factory functions do by construction. The C functions are worse still: they are not type-safe and they run no constructor or destructor. Placement new, which does not allocate, is restricted by the companion rule."
+  },
+  {
+    "id": "R457",
+    "standard_ref": "MISRA C++:2023 Rule 21.6.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The advanced memory-management facilities must not be used: any overload of new or delete beyond the plain and no-throw forms for single objects and arrays, the standard laundering function, and the uninitialized-memory algorithms and explicit destroy functions from the memory header. Each of these hands the program a region that does or does not hold live objects, and keeping track of which is which is exactly the reasoning the object model exists to remove."
+  },
+  {
+    "id": "R458",
+    "standard_ref": "MISRA C++:2023 Rule 21.6.4",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "If a project defines a global delete operator in either the sized or the unsized form, it must define both. A delete expression is not always specified to select one form or the other, so a project that supplies only one can find deallocation going through the implementation's version of the other — with the two halves of the allocator disagreeing about what was allocated. Both must exist and both must do the same thing."
+  },
+  {
+    "id": "R459",
+    "standard_ref": "MISRA C++:2023 Rule 21.6.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports delete applied to a pointer whose class type is incomplete at that point. Where the complete type turns out to have a non-trivial destructor or its own deallocation function, the delete is undefined behaviour, and the compiler cannot see either at that point. The rule bites even where the complete type is trivially destructible today, because that is a property of the class that can change without anything at the deletion site changing."
+  },
+  {
+    "id": "R460",
+    "standard_ref": "MISRA C++:2023 Rule 21.10.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The variable-argument facilities must not be used: neither the argument list type nor any of the macros that start, walk, copy and end it, whether reached through the C++ header or the C one. Passing arguments through an ellipsis turns off the type checking the compiler would otherwise do, and the facilities carry undefined behaviour of their own — ending the traversal in a different function from the one that started it, walking one list from two functions, or asking for a type the caller did not pass."
+  },
+  {
+    "id": "R461",
+    "standard_ref": "MISRA C++:2023 Rule 21.10.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports any use of <csetjmp> or <setjmp.h>, or of a facility either provides. Jumping out of a function this way bypasses the normal return path: objects between the jump and its target are not destroyed, which is undefined behaviour where the destruction is non-trivial, and the values of local objects at the target are not reliable. The safety standards ask for single-entry, single-exit control flow, which these facilities exist to break."
+  },
+  {
+    "id": "R462",
+    "standard_ref": "MISRA C++:2023 Rule 21.10.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports any use of the signal-handling facilities of <csignal> or <signal.h>. What a handler may do is severely restricted and what happens if it does anything else is undefined or implementation-defined, and the language leaves the interaction between signals and the C++ object model largely unspecified. Calling the registration function with the ignore disposition is permitted, since that disables a signal rather than handling one."
+  },
+  {
+    "id": "R463",
+    "standard_ref": "MISRA C++:2023 Rule 22.3.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports an assert whose condition is a constant expression. A condition that is known at compile time should be checked at compile time, with a static assertion: it cannot be disabled by a build setting the way an assertion can, it needs no run-time handling, and the failure arrives while the code is being built rather than while it is running. Asserting a constant false, alone or with a message string, is permitted as a way of marking a path that should never be taken."
+  },
+  {
+    "id": "R464",
+    "standard_ref": "MISRA C++:2023 Rule 22.4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a value other than the literal zero assigned to errno. Library functions set it to a non-zero value to report that something failed, and the program may clear it to zero before making such a call; what it must not do is use it as a channel of its own for reporting errors. The value is global and shared, so a project writing into it is overwriting the library's reports and racing with them, and C++ offers better ways to report a failure."
+  },
+  {
+    "id": "R465",
+    "standard_ref": "MISRA C++:2023 Rule 23.11.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports a std::shared_ptr or std::unique_ptr constructed by adopting a raw pointer. The corresponding factory functions create the object and the smart pointer that owns it in one step, so there is no window in which the object exists and nothing owns it — a window an exception can open, and one in which the same raw pointer can be handed to a second smart pointer that believes it owns the object too. The shared-pointer factory also puts the object and its control block in one allocation."
+  },
+  {
+    "id": "R466",
+    "standard_ref": "MISRA C++:2023 Rule 24.5.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The character classification and case-mapping functions from the C character-handling headers must not be used, whether reached through the C++ headers or the C ones. Their argument must be representable as an unsigned character or equal to the end-of-file value, and anything else is undefined behaviour — which a plain character type that happens to be signed produces for every value above the ASCII range. The locale header provides equivalent facilities that do not have that precondition."
+  },
+  {
+    "id": "R467",
+    "standard_ref": "MISRA C++:2023 Rule 24.5.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The block copy, move and compare functions from the C string header must not be used — not called, not taken by address, and not expanded from a macro of one of those names; the versions reached through the C header are covered too. Copying gives undefined behaviour where the regions overlap or might overlap, or where the type is not trivially copyable. Comparing bytes is worse than it looks: two floating-point values that are equal may have different representations, and two objects of class type that are equal may differ in their padding, whose contents are unspecified."
+  },
+  {
+    "id": "R468",
+    "standard_ref": "MISRA C++:2023 Rule 25.5.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The functions that set the global locale must not be called, in either their C or C++ form. Changing the global locale races with every library function that reads it — the formatted output and character-classification functions among them — and undefined behaviour follows. Guarding against that is impractical because of how widely the global locale is consulted inside the library. The library also provides functions that take a locale as an argument, which is how a specific locale should be used."
+  },
+  {
+    "id": "R469",
+    "standard_ref": "MISRA C++:2023 Rule 25.5.2",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The pointers returned by the locale-conventions, environment, locale-setting and error-string functions must be treated as pointing to const, and their addresses must not be taken. Two of them return a pointer to a non-const structure or string only because the C interfaces predate const; modifying what they point at is undefined behaviour, and so is modifying the character arrays reachable through the locale-conventions structure."
+  },
+  {
+    "id": "R470",
+    "standard_ref": "MISRA C++:2023 Rule 25.5.3",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A pointer returned by one of the library functions that hands back a pointer into its own storage — the time-formatting and time-conversion functions, the locale-conventions function, the environment and error-string functions, and the locale-setting function — must not be used after that function has been called again. The implementation is permitted to return a pointer to a static buffer, so the second call may overwrite what the first returned. Several of them share a buffer in practice, so for this rule the two time-formatting functions count as one function, the two time-conversion functions count as one, and a call that sets the locale counts as a call to the locale-conventions function. A call on another thread can break the rule just as easily."
+  },
+  {
+    "id": "R471",
+    "standard_ref": "MISRA C++:2023 Rule 26.3.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports any use of std::vector<bool>, a specialization that does not behave as an ordinary container. That specialization does not behave like the others: it packs its elements as bits, so it does not store objects the program can refer to, several members that exist for every other element type are absent, and the guarantee that distinct elements of a container may be modified concurrently is explicitly withdrawn for it. No other standard container has a specialization of this kind."
+  },
+  {
+    "id": "R472",
+    "standard_ref": "MISRA C++:2023 Rule 28.3.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A callable passed to the standard library where the library expects a predicate or a comparison must leave nothing behind when it is called: it must not modify a file, a stream or an object that outlives the call, access a volatile object or let an exception escape. A function object handed over this way needs an operator() declared const, so a lambda marked mutable does not qualify. This covers the callables given to the algorithms, the list operations and the condition-variable waits, and the comparison type of an ordered container, a priority queue, a searcher or a negator. Because the library may copy the callable, and decides itself how often and in what sequence to invoke it, any state the callable changes between calls has no reliable meaning."
+  },
+  {
+    "id": "R473",
+    "standard_ref": "MISRA C++:2023 Rule 28.6.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "Reports std::move given a const object or an rvalue rather than a non-const lvalue. Applied to a const object, the move does not happen — overload resolution falls back to a copy, silently, and the performance the call was written for is not there. Applied to an rvalue it is redundant, and redundant here reads as a misunderstanding of what the call does."
+  },
+  {
+    "id": "R474",
+    "standard_ref": "MISRA C++:2023 Rule 28.6.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "A parameter declared T && with T a template parameter deduced from the call — a function template's, a member template's, a generic lambda's auto && — binds whatever the caller passed: it is a forwarding reference. Wherever such a parameter is handed to another function it must go through std::forward given its own type, which passes it on as an lvalue or as an rvalue the way the caller passed it; named as it stands it is always an lvalue, and std::move turns it into an rvalue even when the caller still owns the object. And std::forward must be applied to nothing else: on any other expression it is a move, or nothing, written so that the reader cannot tell which. A class template's T && parameter is not a forwarding reference, its T being fixed before the call. An argument forwarded twice is Rule 28.6.3's question."
+  },
+  {
+    "id": "R475",
+    "standard_ref": "MISRA C++:2023 Rule 28.6.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "An object must not be used after it has been moved from. Calling the standard move or forward functions, or the equivalent cast, puts the argument into a potentially moved-from state, and the object must not be used on any path afterwards, feasible or not. An object passed as an lvalue reference parameter must not be left in that state when the function returns, which is the restriction that makes the rule answerable within one translation unit. What a moved-from object holds is generally unspecified — valid, but not any particular value. Assigning to the object, destroying it, and objects of unique-pointer type, whose moved-from state is defined, are outside the rule; aliases are treated as distinct objects so that the check stays decidable."
+  },
+  {
+    "id": "R476",
+    "standard_ref": "MISRA C++:2023 Rule 28.6.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The value returned by the remove, remove-if and unique algorithms, and by any empty member or free function, must be used. Those algorithms do not remove anything: they shuffle the surviving elements to the front and return the new logical end, which the caller must pass to erase for anything actually to be removed — a call whose result is dropped has left the container exactly as long as it was. An empty query returns whether the container is empty and does nothing at all, so a call whose result is dropped is almost always meant to be a call that clears it. A cast to void does not count as a use here."
+  },
+  {
+    "id": "R477",
+    "standard_ref": "MISRA C++:2023 Rule 30.0.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "The C input/output functions must not be used — those from the C standard input/output header and their wide-character equivalents, whether reached through the C++ headers or the C ones. None of the identifiers may be used and no macro of one of those names may be expanded. Stream and file input/output through this interface carries undefined, unspecified and implementation-defined behaviour throughout. The C++ file stream facilities are not prohibited, even though they may use these functions underneath."
+  },
+  {
+    "id": "R478",
+    "standard_ref": "MISRA C++:2023 Rule 30.0.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C++:2023"
+    ],
+    "description": "On a file stream, every change from reading to writing, or from writing to reading, must be preceded by a call that sets the file position: seekg, seekp, tellg or tellp on the stream, or pubseekoff or pubseekpos on its buffer. This holds for the file buffer whether it is used directly or through a file stream. Flushing the stream through the stream itself does not count; calling the C library's fflush on the underlying C stream after an output does. The file buffer works on one position shared by both directions and keeps separate read and write areas that only a positioning call brings back in line. One of these calls is therefore asked for at every change of direction, a write after a read that reached the end of the file included, although the C library would let that write follow directly."
+  }
+]

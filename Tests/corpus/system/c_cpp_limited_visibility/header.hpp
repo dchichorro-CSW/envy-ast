@@ -1,0 +1,13 @@
+/* Declares the one entity this unit means other translation units to reach, so
+   Rule 6.5.1 has nothing to say and the group tests Rules 0.2.1 and 0.2.3 alone. */
+#ifndef MIND_THE_AST_C_CPP_LIMITED_VISIBILITY_HEADER_H
+#define MIND_THE_AST_C_CPP_LIMITED_VISIBILITY_HEADER_H
+
+#include <cstdint>
+
+namespace corpus
+{
+    std::int32_t accumulate(std::int32_t given);
+} // namespace corpus
+
+#endif /* MIND_THE_AST_C_CPP_LIMITED_VISIBILITY_HEADER_H */

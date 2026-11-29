@@ -1,0 +1,9 @@
+/* The project's own macro, which names its parameters itself. */
+#ifndef PROJECT_H
+#define PROJECT_H
+
+#include <stdint.h>
+
+#define PROJECT_CALLBACK(name) typedef int32_t (*name)(int32_t count, void* data)
+
+#endif

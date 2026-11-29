@@ -1,0 +1,9 @@
+/* R150 / R168 / R171 compliant: objects named after Standard Library functions are
+   not uses of those functions — only a reference to the function itself counts. */
+static int combine(int rand, int system);   //@ R207 R207 R207
+static int combine(int rand, int system)    //@ R207 R207 R207
+{
+    int free = rand + system;               //@ R207
+
+    return free;
+}

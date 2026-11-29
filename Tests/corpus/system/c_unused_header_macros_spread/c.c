@@ -1,0 +1,8 @@
+/* The third unit. */
+#include "spread.h"
+
+static int32_t spread_c(void);
+static int32_t spread_c(void)
+{
+    return (int32_t)SPREAD_FOR_C(1U);
+}

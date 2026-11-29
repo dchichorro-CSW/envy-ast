@@ -1,0 +1,2330 @@
+[
+  {
+    "id": "R202",
+    "standard_ref": "MISRA C:2025 Dir 1.2",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reliance on compiler-specific language extensions should be kept to a minimum. An extension ties the code to one toolchain, and although a conforming implementation is obliged to document what it adds, that documentation rarely covers every interaction with the rest of the language. Where an extension cannot be avoided, keep it behind a macro or a wrapper so the dependency is visible in one place and can be replaced for another target."
+  },
+  {
+    "id": "R203",
+    "standard_ref": "MISRA C:2025 Dir 2.1",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every source file must compile with no compilation errors. A conforming compiler is permitted to emit an object module even after reporting errors, so a build that produces output despite them proves nothing about the program it produced. A clean compile is also the precondition for every other form of analysis, this tool's included."
+  },
+  {
+    "id": "R204",
+    "standard_ref": "MISRA C:2025 Dir 4.3",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Assembly-language instructions must be confined to a place set aside for them: an assembly function, a C function — an inline one for preference — or a macro. Isolated that way the assembly can be named, documented and given a separate variant per target, and the surrounding code stays readable and portable. Note that inline assembly is itself a language extension."
+  },
+  {
+    "id": "R205",
+    "standard_ref": "MISRA C:2025 Dir 4.4",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Code should not be disabled by commenting it out, in either comment style. Comment markers do not nest, so a region that already contains a comment ends earlier than intended and leaves fragments of code live; and commented-out code decays silently because nothing compiles or checks it any more. Use conditional compilation with a comment explaining why, or delete the code and rely on version control."
+  },
+  {
+    "id": "R206",
+    "standard_ref": "MISRA C:2025 Dir 4.5",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Identifiers visible at the same time in the same name space should not be so alike that a reader can confuse them. At a minimum two names should differ by more than a change of letter case, the presence of an underscore, or the exchange of characters that look alike in common fonts — the letter O against the digit zero, the letter l or a capital I against the digit one. What counts as ambiguous depends on the alphabet and typeface a project uses and should be settled for that project."
+  },
+  {
+    "id": "R207",
+    "standard_ref": "MISRA C:2025 Dir 4.6",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The basic integer types should not be used directly; declare objects with typedefs that state width and signedness. The width of a basic type varies between implementations, so an object declared with one has no fixed range and code that depends on that range changes meaning silently when the target changes. The exact-width types the Standard provides are the intended vehicle, and where they are unavailable equivalent typedefs should be defined for the project. Floating types are outside this, since their characteristics involve more than width. A basic type belongs only in the typedef that defines such a name, and the name should state in figures which width it fixes, as a name such as BYTE or WORD does not; a bit-field may be declared with a basic type directly."
+  },
+  {
+    "id": "R208",
+    "standard_ref": "MISRA C:2025 Dir 4.8",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where a translation unit only holds pointers to a structure or union and never dereferences one, the definition of that type should not be visible to it. Declaring the type incomplete turns the pointer into an opaque handle: the unit can pass it around but cannot reach inside the object, so it cannot come to depend on — or accidentally modify — a representation that is not its concern."
+  },
+  {
+    "id": "R209",
+    "standard_ref": "MISRA C:2025 Dir 4.9",
+    "category": "Advisory",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where a function would do the same job, write a function rather than a function-like macro. A function checks the types of its arguments, evaluates each exactly once, and can be stepped through in a debugger; a macro does none of these, so an argument with a side effect may be applied more than once and precedence in the expansion can change what the code means. Macros that expand a generic selection are the recognised exception."
+  },
+  {
+    "id": "R210",
+    "standard_ref": "MISRA C:2025 Dir 4.10",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every header must be protected against being included more than once in a translation unit, and the identifier used to record that it has been seen must be unique across the whole project. In a deep hierarchy of headers, including one twice is easy to do by accident, and it produces duplicate or conflicting declarations — confusing at best, undefined at worst."
+  },
+  {
+    "id": "R211",
+    "standard_ref": "MISRA C:2025 Dir 4.12",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Dynamic memory allocation must not be used, whether the standard library's allocator or a third-party one. Allocating at run time makes the memory a program needs impossible to bound before it runs, admits failure modes no static analysis can exclude — exhaustion, fragmentation, use after release, double release — and gives allocation times that are hard to predict."
+  },
+  {
+    "id": "R212",
+    "standard_ref": "MISRA C:2025 Dir 5.3",
+    "category": "Required",
+    "analysis": "",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Threads must be created only during a clearly delimited start-up phase, never while the system is running. A program whose thread count varies at run time cannot be analysed for timing or resource use, and creating and destroying threads has a cost that is hard to bound; a fixed pool established at start-up is the usual arrangement in safety-related systems."
+  },
+  {
+    "id": "R047",
+    "standard_ref": "MISRA C:2025 Rule 1.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The source must be accepted by a conforming compiler for the chosen edition of the C Standard: no syntax errors, no constraint violations, and nothing beyond the translation limits the implementation guarantees. Code that only builds because a particular toolchain is lenient will not survive a change of compiler, and a construct past a documented limit may be translated silently and wrongly. Deliberate use of a documented language extension is outside this rule and is governed separately."
+  },
+  {
+    "id": "R048",
+    "standard_ref": "MISRA C:2025 Rule 1.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "No part of the program may depend on behaviour the C Standard leaves undefined, nor on the unspecified behaviours the guidelines treat as critical. Such a construct gives the compiler complete freedom, so the program can work at one optimisation level and fail at another with no change to the source. Individual cases are covered by their own rules; this is the catch-all for everything else."
+  },
+  {
+    "id": "R049",
+    "standard_ref": "MISRA C:2025 Rule 1.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Language and library features that are still emerging must not be used. In particular the bounds-checking interfaces of the Standard's optional annex are excluded, the one permitted mention being the feature-test macro set to zero to switch them off. Such features are optional for an implementation, unevenly supported and still changing, so code that relies on them is neither portable nor stable."
+  },
+  {
+    "id": "R050",
+    "standard_ref": "MISRA C:2025 Rule 1.5",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Features the C Standard marks as obsolescent in its future-directions clauses must not be used. They remain legal for the moment but are explicitly announced as candidates for withdrawal, so code that uses one is on a path to being rejected or silently reinterpreted by a later toolchain."
+  },
+  {
+    "id": "R051",
+    "standard_ref": "MISRA C:2025 Rule 2.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The project must contain no unreachable code — statements no execution path can ever arrive at, such as those following an unconditional return, break or goto, or a switch clause no value can select. Unreachable code cannot be exercised by any test, so it is either a mistake in the control flow or a leftover that review must nevertheless keep reading."
+  },
+  {
+    "id": "R052",
+    "standard_ref": "MISRA C:2025 Rule 2.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The project must contain no dead code — operations that are executed but whose removal would not change what the program does. Such code consumes review and test effort while contributing nothing, and its presence usually means an intended effect was lost in an edit. Discarding a value through an explicit cast to void is a deliberate signal and is not dead code."
+  },
+  {
+    "id": "R053",
+    "standard_ref": "MISRA C:2025 Rule 2.3",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A type declared but never used anywhere in the project should be removed. An unused typedef or type declaration is normally a remnant of an earlier design, and leaving it in place suggests to the reader that something depends on it."
+  },
+  {
+    "id": "R054",
+    "standard_ref": "MISRA C:2025 Rule 2.4",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A structure, union or enumeration tag that nothing in the project refers to should be removed. A tag that names no type in use is dead weight and usually means a declaration outlived the code that needed it."
+  },
+  {
+    "id": "R055",
+    "standard_ref": "MISRA C:2025 Rule 2.5",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A macro that is defined but never expanded should be removed. Unused macros accumulate quietly, and each one is another name a reader must rule out when tracing where an identifier comes from. Undefining a macro counts as using it."
+  },
+  {
+    "id": "R056",
+    "standard_ref": "MISRA C:2025 Rule 2.6",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A label that no goto or switch can reach should be removed. A label with nothing jumping to it points at control flow that was changed but not finished."
+  },
+  {
+    "id": "R057",
+    "standard_ref": "MISRA C:2025 Rule 2.7",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function parameter the body never reads should be removed, or the interface reconsidered. An ignored parameter usually shows the implementation has drifted from its declaration, and every caller still has to produce a value that has no effect."
+  },
+  {
+    "id": "R058",
+    "standard_ref": "MISRA C:2025 Rule 2.8",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An object whose definition — and every declaration of it — could be deleted with the program still compiling should be removed. An object nothing refers to still occupies storage and invites the reader to look for a use that does not exist."
+  },
+  {
+    "id": "R059",
+    "standard_ref": "MISRA C:2025 Rule 3.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The character sequences that open a comment must not appear inside one. A block-comment opener within a block comment normally means an earlier comment was never closed and a whole region of code is being swallowed, so the reader's idea of where the comment ends stops matching the compiler's. A URI's double slash, and a line comment containing further double slashes, are permitted."
+  },
+  {
+    "id": "R060",
+    "standard_ref": "MISRA C:2025 Rule 3.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A line comment must not be continued by ending it with a backslash. The following line is spliced into the comment before the compiler ever sees it, so a line written and indented as code silently becomes commentary — a defect that survives review because the source looks correct."
+  },
+  {
+    "id": "R061",
+    "standard_ref": "MISRA C:2025 Rule 4.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An octal or hexadecimal escape sequence inside a character constant or string literal must be terminated explicitly, either by the start of another escape or by the end of the literal. A hexadecimal escape has no length limit and an octal one absorbs up to three digits, so a following character that happens to be a digit is swallowed into the escape and one character appears where two were written. Ending the literal and concatenating, or starting a new escape, removes the ambiguity."
+  },
+  {
+    "id": "R062",
+    "standard_ref": "MISRA C:2025 Rule 4.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Trigraph sequences — the three-character forms introduced by two question marks — should not be used. They are replaced in the earliest phase of translation, so a pair of question marks inside a string literal or comment can silently change the text, and later editions of the Standard no longer require an implementation to support them."
+  },
+  {
+    "id": "R063",
+    "standard_ref": "MISRA C:2025 Rule 5.1",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Two identifiers with external linkage must differ within the number of characters the implementation actually treats as significant. The Standard only guarantees a limited number, so two long names sharing a prefix may be collapsed into one at link time: the program builds and links, but a reference binds to the wrong entity."
+  },
+  {
+    "id": "R064",
+    "standard_ref": "MISRA C:2025 Rule 5.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports two identifiers sharing a scope and a name space whose names do not differ within the significant-character limit that applies. Names that separate only past that point may be taken as one declaration, and even where the implementation does tell them apart a reader will not. External identifiers and macro names are covered by their own rules."
+  },
+  {
+    "id": "R065",
+    "standard_ref": "MISRA C:2025 Rule 5.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an identifier in an inner scope that reuses a name already visible from an outer scope. The inner declaration hides the outer one, so a reference that appears to name the outer object in fact names a different one — a defect that appears as soon as a block is edited without its surroundings in view."
+  },
+  {
+    "id": "R066",
+    "standard_ref": "MISRA C:2025 Rule 5.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "When a macro is defined, its name must be distinct from the names of the macros already in force and from their parameter names, and its own parameters must be distinct from each other — each within the number of characters the implementation is obliged to treat as significant. Macro replacement happens before any notion of scope applies, so two names a toolchain cannot separate change what the code means everywhere either occurs, with no declaration visible to explain it."
+  },
+  {
+    "id": "R067",
+    "standard_ref": "MISRA C:2025 Rule 5.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "No identifier in the program may share a name with any macro that has been defined, whether or not that definition is still in force where the identifier is declared. Because replacement happens first, such a name is rewritten wherever the macro is visible, and the declaration the reader sees is not the one the compiler is given."
+  },
+  {
+    "id": "R068",
+    "standard_ref": "MISRA C:2025 Rule 5.6",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A typedef name must be unique across the whole program and every name space; the only repetition allowed is one definition reaching several translation units through a shared header. Reusing a type name for anything else makes the meaning of a declaration depend on which file it is read in. The tag associated with the typedef may carry the same name."
+  },
+  {
+    "id": "R069",
+    "standard_ref": "MISRA C:2025 Rule 5.7",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A structure, union or enumeration tag must be unique across the whole program, and every declaration of it must describe the same type; the only repetition allowed is one declaration reaching several translation units through a shared header. Two different layouts behind one tag make a member access mean different things in different files. The typedef associated with the tag may carry the same name."
+  },
+  {
+    "id": "R070",
+    "standard_ref": "MISRA C:2025 Rule 5.8",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An identifier that defines an object or function with external linkage must not be reused for anything else anywhere in the program — not in another name space, not in another file, not even as a local with no linkage. Reuse makes which entity a name denotes depend on context the reader cannot see from the reference."
+  },
+  {
+    "id": "R071",
+    "standard_ref": "MISRA C:2025 Rule 5.9",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An identifier that defines a static object or function should also be unique across the whole program, not only within its own file. Repeating such a name elsewhere is legal, but it means one name stands for several distinct entities, which cross-file review, linkers and debuggers all present ambiguously. A static inline function defined in a shared header is the exception."
+  },
+  {
+    "id": "R072",
+    "standard_ref": "MISRA C:2025 Rule 5.10",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A program must not declare a reserved identifier or macro name: any name beginning with an underscore, in whatever scope it is declared, and the file-scope identifiers and macro names the C Standard's library clause defines. A reserved name may already be in use inside the implementation, so redeclaring it gives undefined behaviour — often as a link-time surprise rather than a diagnostic. Names listed only under future library directions are outside this rule."
+  },
+  {
+    "id": "R073",
+    "standard_ref": "MISRA C:2025 Rule 6.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A bit-field must be declared with a type whose signedness is explicit — signed or unsigned int, or, from C99, another explicitly signed or unsigned integer type the implementation permits, or the Boolean type. Plain int in a bit-field has implementation-defined signedness, so whether the top bit is a sign bit changes with the compiler and a field can read back negative on one target and positive on another. A typedef naming a permitted type is acceptable."
+  },
+  {
+    "id": "R074",
+    "standard_ref": "MISRA C:2025 Rule 6.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A named bit-field one bit wide must not have a signed type. Its only bit is the sign bit, so the field can represent nothing but zero and minus one — never the value one the code appears to be storing."
+  },
+  {
+    "id": "R075",
+    "standard_ref": "MISRA C:2025 Rule 6.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A union member must not be declared as a bit-field. How bit-fields are allocated within their storage unit is implementation-defined, so overlaying one with the union's other members produces a layout that cannot be reasoned about portably. A bit-field belonging to a structure that is itself a union member is not affected."
+  },
+  {
+    "id": "R076",
+    "standard_ref": "MISRA C:2025 Rule 7.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An integer constant must not be written in octal form. A leading zero silently changes the value of a literal that reads as decimal, which is easy to miss in a table of constants or after an edit that pads a column. The single digit zero is permitted."
+  },
+  {
+    "id": "R077",
+    "standard_ref": "MISRA C:2025 Rule 7.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every integer constant whose type is unsigned must carry a u or U suffix, in ordinary code and in the controlling expressions of conditional-inclusion directives alike. Without the suffix the type follows from the value and the implementation's integer widths, so the same literal can be signed on one target and unsigned on another — changing the outcome of comparisons, conversions and shifts."
+  },
+  {
+    "id": "R078",
+    "standard_ref": "MISRA C:2025 Rule 7.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A literal suffix must not use the lowercase letter l. In most typefaces it is indistinguishable from the digit one, so the constant reads as a different number than it is; use the uppercase form."
+  },
+  {
+    "id": "R079",
+    "standard_ref": "MISRA C:2025 Rule 7.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A string literal may only be assigned to an object whose type is a pointer to a const-qualified character type matching the literal's encoding. Modifying a string literal is undefined, and it is dropping the qualifier that makes such a write possible in the first place; keeping it lets the compiler reject the attempt. A literal passed through a variadic argument list is exempt."
+  },
+  {
+    "id": "R080",
+    "standard_ref": "MISRA C:2025 Rule 7.5",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an integer constant macro given anything but an unsuffixed decimal, octal or hexadecimal literal whose value fits the exact-width type the macro names. These macros work by pasting a suffix onto their argument, so an expression, an already-suffixed literal or an out-of-range value expands to something that does not have — or cannot hold — the intended type."
+  },
+  {
+    "id": "R081",
+    "standard_ref": "MISRA C:2025 Rule 7.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports INT8_C, UINT8_C, INT16_C or UINT16_C, the constant macros whose type would be narrower than int. Their expansion is subject to the usual integer promotions, so the constant does not carry the type its name advertises and the surrounding expression is evaluated at a wider type, and possibly a different signedness, than the code suggests."
+  },
+  {
+    "id": "R082",
+    "standard_ref": "MISRA C:2025 Rule 8.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every declaration must state its type explicitly. Early C allowed the type to be omitted — in object, parameter and member declarations, in typedefs and in function return types — with int assumed silently; the reader then cannot tell an intended int from a forgotten one, and a misspelled specifier can turn into a declaration of something else entirely. Later editions of the Standard withdrew the allowance."
+  },
+  {
+    "id": "R034",
+    "standard_ref": "MISRA C:2025 Rule 8.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every function type must be written in prototype form, with every parameter named -- the type of a function, and equally the type a pointer to a function, a typedef, a structure member or a callback parameter writes. An empty parameter list leaves the number and types of arguments unchecked, so a function type that takes no parameters must be written with void; an unnamed parameter discards interface information that helps catch a mismatch between a declaration and its definition. Both forms date from pre-standard C and let calls through that the compiler cannot verify."
+  },
+  {
+    "id": "R083",
+    "standard_ref": "MISRA C:2025 Rule 8.3",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every declaration of an object or function must agree with the others on the names of parameters and on the types and qualifiers used. Declarations that differ only in a qualifier or a parameter name still document different interfaces, and where two types are merely compatible rather than identical the discrepancy can grow into a real mismatch that nothing diagnoses. Storage-class specifiers are outside this rule, as are unnamed parameters and interchangeable spellings of the same basic type."
+  },
+  {
+    "id": "R042",
+    "standard_ref": "MISRA C:2025 Rule 8.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an externally linked object or function defined where no compatible declaration of it is visible. With a declaration in scope the compiler is obliged to check the definition against it — return type, qualifiers, and, given prototypes, the number and types of the parameters — which is the only automatic check that a definition still matches the interface its callers were given. The usual arrangement is a header holding the declaration, included by the file that defines it. The main function needs no separate declaration."
+  },
+  {
+    "id": "R041",
+    "standard_ref": "MISRA C:2025 Rule 8.5",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Each object or function with external linkage should have its declaration in one place only — normally a single header, included wherever the identifier is defined or used. Copies of a declaration in several files, or a second copy that a file adds to the one its header already gave it, can drift out of step with one another and with the definition; one declaration in a shared header keeps every user and the definition reading the same interface."
+  },
+  {
+    "id": "R040",
+    "standard_ref": "MISRA C:2025 Rule 8.6",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An identifier with external linkage must have exactly one definition across the whole program. Defining the same object or function in more than one file — even with identical definitions — gives undefined behaviour, since the linker has no basis to choose between them. A tentative definition (a file-scope object written without an initializer) also becomes a definition, so it too must appear in only one file."
+  },
+  {
+    "id": "R084",
+    "standard_ref": "MISRA C:2025 Rule 8.7",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An object or function referenced by only one translation unit should be defined with internal linkage rather than external. Narrowing visibility to the single file that needs it removes any possibility of access from elsewhere, keeps the name out of the program-wide identifier space, and lets a compiler see every use it has."
+  },
+  {
+    "id": "R036",
+    "standard_ref": "MISRA C:2025 Rule 8.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An object or function that has internal linkage must carry the static storage class specifier on every one of its declarations, including its definition. C keeps the linkage set by an earlier declaration, so a later declaration that omits static — or even writes extern — still has internal linkage, which is easy to misread; repeating static on each declaration keeps the linkage explicit and consistent."
+  },
+  {
+    "id": "R085",
+    "standard_ref": "MISRA C:2025 Rule 8.9",
+    "category": "Advisory",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An object whose identifier appears within a single function should be declared inside that function rather than at file scope. A block-scope declaration states the intended reach directly and makes access from anywhere else impossible; where the value has to survive between calls, a static object at block scope still meets the rule."
+  },
+  {
+    "id": "R032",
+    "standard_ref": "MISRA C:2025 Rule 8.10",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an inline function declared without static. An inline function that keeps external linkage relies on a separate, easily forgotten external definition; without it the program may fail to link or, across translation units, bind to an inconsistent definition. Declaring the function static keeps its definition local to the file and removes that ambiguity."
+  },
+  {
+    "id": "R035",
+    "standard_ref": "MISRA C:2025 Rule 8.11",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a declaration of an array with external linkage that is not a definition and leaves the array's size unstated. An incomplete array declaration such as extern int table[] still allows its elements to be accessed, but omitting the size stops the compiler and static analysers from checking the declaration against the definition and from performing bounds analysis. A defining declaration that fixes the size through an initializer is outside this rule."
+  },
+  {
+    "id": "R033",
+    "standard_ref": "MISRA C:2025 Rule 8.12",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Within an enumerator list, a constant whose value is left implicit — taken from the previous constant plus one — must not coincide with the value of any other constant in the same list. Such a hidden duplicate, usually caused by an explicit value assigned elsewhere in the list, is almost always a mistake and leaves two names that cannot be told apart by value."
+  },
+  {
+    "id": "R086",
+    "standard_ref": "MISRA C:2025 Rule 8.13",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer should address a const-qualified type except where something is written through it, or where it is handed on to a pointer whose target has no such qualifier. Beginning from const and dropping the qualifier only where the language requires it makes an accidental write through a pointer impossible rather than merely unlikely, and it documents which interfaces may modify what they are given. The same reasoning applies to the element type of an array. A pointer that the addressed object itself holds is treated as the pointer: writing through it, or copying it into a pointer whose target lacks the qualifier, counts too."
+  },
+  {
+    "id": "R031",
+    "standard_ref": "MISRA C:2025 Rule 8.14",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports every use of restrict. It shifts onto the programmer the duty to guarantee that the qualified pointers never reach overlapping storage; when that promise is broken the compiler may quietly generate code that behaves differently from what was written, giving a defect that is hard to observe and diagnose. Standard-library declarations that use restrict are exempt, as the guidelines do not govern the library."
+  },
+  {
+    "id": "R039",
+    "standard_ref": "MISRA C:2025 Rule 8.15",
+    "category": "Required",
+    "analysis": "Decidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "If any declaration of an object states an explicit alignment, every other declaration of the same object must state the same explicit alignment. Declarations of one object with external linkage may live in several files; if they disagree — one aligned, another not, or two different alignments — the behaviour is undefined. Keeping every declaration consistent removes that risk and makes the intended alignment clear."
+  },
+  {
+    "id": "R037",
+    "standard_ref": "MISRA C:2025 Rule 8.16",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An alignment specifier whose operand is an integer constant expression that evaluates to zero should not be written. A zero alignment has no effect, so it only obscures the declaration. If the alignment is meant to disappear under some configuration, remove the specifier through the preprocessor rather than requesting an alignment of zero."
+  },
+  {
+    "id": "R038",
+    "standard_ref": "MISRA C:2025 Rule 8.17",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an object declaration carrying more than one explicit alignment specifier. C allows several and keeps the strictest, but stacking them hides the intended alignment from a reader. Where separate conditions each impose a minimum, combine them into a single specifier — for example with a max expression — instead of writing more than one."
+  },
+  {
+    "id": "R087",
+    "standard_ref": "MISRA C:2025 Rule 8.18",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2025"
+    ],
+    "description": "A header file must not contain a tentative definition — a file-scope object written without an initializer and without extern. Every source file that includes the header then creates its own instance of the object, so the program either fails to link or, under a toolchain that merges them, silently shares state that was never meant to be shared. Declare the object extern in the header and define it in exactly one source file."
+  },
+  {
+    "id": "R088",
+    "standard_ref": "MISRA C:2025 Rule 8.19",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2025"
+    ],
+    "description": "A non-defining declaration of an external object or function should appear only in a header, never written directly in a source file, and least of all inside a function body. A declaration written locally bypasses the header that owns the interface, so it can drift out of step with the real definition with nothing to detect it, and it hides the dependency from anyone reading the file's includes."
+  },
+  {
+    "id": "R089",
+    "standard_ref": "MISRA C:2025 Rule 9.1",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a read of an automatic object before any value has been stored in it. Unlike an object with static storage duration it is not zero-initialised, so it holds whatever the stack happened to contain; reading it is undefined and gives behaviour that changes with optimisation level and call history. Each array element and structure member counts as a separate object here. Atomic objects are covered by their own rule."
+  },
+  {
+    "id": "R090",
+    "standard_ref": "MISRA C:2025 Rule 9.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The initializer for a structure, union or array must be enclosed in braces, and so must the initializer of each nested sub-object, in a declaration and in a compound literal alike. Explicit braces show which value belongs to which member or dimension; without them a flat list is matched up by rules few readers apply correctly, so a value can land in a different member than it appears to. A zero-fill of the form with a single 0, a string literal initialising an array, a compatible structure or union expression, and a designator that reaches inside a sub-object are permitted; a designator naming a whole sub-object still needs a braced list for it."
+  },
+  {
+    "id": "R091",
+    "standard_ref": "MISRA C:2025 Rule 9.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Giving some elements of an array a value and leaving the rest to the language's zero rule is not allowed — for an array declared on its own, for one a compound literal creates, and equally for every array nested inside a structure or another array. A partial list leaves the remainder zeroed by a rule the source never states, so a deliberate zero cannot be told from an element that was overlooked. A zero-fill with a single 0, an initializer consisting only of designators (a sparse initialisation), and a string literal for an array of characters are permitted."
+  },
+  {
+    "id": "R092",
+    "standard_ref": "MISRA C:2025 Rule 9.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "No element of an object may be given a value more than once in the same initializer — a declaration's or a compound literal's. Designated initializers let elements be listed in any order, which makes it easy to designate one member twice, or to let a positional value overwrite a designated one; only the last assignment survives, so a value the code plainly states is silently discarded."
+  },
+  {
+    "id": "R093",
+    "standard_ref": "MISRA C:2025 Rule 9.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An array initialised with designated initializers must have its size stated explicitly. Otherwise the size is set by whichever designated index happens to be highest — hard to judge in a long or sparse list, and liable to change the length of the array as soon as an element is added or removed. This applies equally to a flexible array member."
+  },
+  {
+    "id": "R094",
+    "standard_ref": "MISRA C:2025 Rule 9.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "If an initializer uses a chained designator — one that names an element inside a sub-object — then every initializer in that list must name its element with a designator as well. Mixing chained designators with positional values leaves it genuinely ambiguous whether the next value continues inside the sub-object or resumes at the level the designator started from. A braced sub-object initializer containing no chained designators of its own is exempt."
+  },
+  {
+    "id": "R095",
+    "standard_ref": "MISRA C:2025 Rule 9.7",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An atomic object must be completely initialised before anything accesses it. One without static storage duration must be initialised in its own declaration, or through the standard atomic initialisation function, before any other access; one with static storage duration is covered by default initialisation. Initialisation is not itself an atomic operation, so an access that overlaps it is a data race whatever atomic operations the access uses."
+  },
+  {
+    "id": "R096",
+    "standard_ref": "MISRA C:2025 Rule 10.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every operand must have an essential type appropriate to the operator applied to it: a Boolean must not be used where a number is expected, character data must not be used arithmetically, an enumeration constant must not be treated as an arbitrary integer, and a floating value must not appear where the language requires an integer. The essential type model gives each expression the type its value actually represents, independent of the promotions C applies underneath, so that operations which look plausible but combine unrelated kinds of value are caught."
+  },
+  {
+    "id": "R097",
+    "standard_ref": "MISRA C:2025 Rule 10.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Character data must not be used in general arithmetic. Only two forms carry meaning: adding an integer to a character, and subtracting an integer or another character from one — the operations behind converting a digit to its numeric value or applying an offset within a character range. Anything else treats a character encoding as a number and yields a value with no defined interpretation."
+  },
+  {
+    "id": "R098",
+    "standard_ref": "MISRA C:2025 Rule 10.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an assignment whose value belongs to an essential type category other than the object's, or is wider than it. C performs these conversions silently, so value, sign or precision can be lost with nothing in the source to mark it; the same applies where a case label is converted to the type of the switch's controlling expression. A signed constant that demonstrably fits an unsigned destination, and a zero-fill aggregate initializer, are permitted."
+  },
+  {
+    "id": "R099",
+    "standard_ref": "MISRA C:2025 Rule 10.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an operator performing the usual arithmetic conversions whose two operands fall in different essential type categories. Mixing categories makes the result turn on conversion rules that are easy to misjudge — most notoriously a negative signed value becoming a very large unsigned one. This covers the binary arithmetic and relational operators and the second and third operands of the conditional operator, but not shifts, the logical operators, the comma operator, or increment and decrement. The usual character-offset arithmetic is permitted."
+  },
+  {
+    "id": "R100",
+    "standard_ref": "MISRA C:2025 Rule 10.5",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a cast into an essential type category that does not suit the value — an arbitrary number cast to Boolean, a Boolean cast to something else, or an integer cast to an enumeration. A cast normally tells the reader the conversion is deliberate, but these particular conversions have no sensible meaning: a cast to a Boolean type does not necessarily produce zero or one where the Boolean type is emulated, and a cast to an enumeration can produce a value the enumeration does not name. A constant zero or one may be cast to a Boolean type."
+  },
+  {
+    "id": "R101",
+    "standard_ref": "MISRA C:2025 Rule 10.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports the result of a composite expression — one built up from arithmetic operators rather than a single value — stored in an object whose essential type is wider. The expression is evaluated at its own width first, so any truncation or wrap-around has already happened by the time the value is widened, while the wider destination suggests the calculation had that range available."
+  },
+  {
+    "id": "R102",
+    "standard_ref": "MISRA C:2025 Rule 10.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "If one operand of an arithmetic operator is a composite expression, the other operand must not have a wider essential type. Otherwise the composite sub-expression is computed at its own narrower width and only then widened, so part of the calculation silently takes place in a smaller type than the expression as a whole appears to use."
+  },
+  {
+    "id": "R103",
+    "standard_ref": "MISRA C:2025 Rule 10.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a composite expression whose result is cast either across essential type categories or to a wider essential type. The sub-expression has already been evaluated at its own width by the time the cast applies, so a widening cast does not give the arithmetic the range it appears to promise — and what the expression yields then depends on the implementation's integer widths."
+  },
+  {
+    "id": "R104",
+    "standard_ref": "MISRA C:2025 Rule 11.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer to a function must only be converted to or from a pointer to a function of compatible type. Converting it to a pointer to an object, to a generic pointer or to an integer is undefined, and calling through a pointer whose type does not match the function actually defined is undefined even where the conversion itself was legal. A null pointer constant, a conversion to void, and the implicit conversion of a function to a pointer to it are permitted."
+  },
+  {
+    "id": "R105",
+    "standard_ref": "MISRA C:2025 Rule 11.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a conversion into or out of a pointer whose pointee is an incomplete type. The size and alignment of the target are by definition unknown, so the result may be misaligned; and such pointers are commonly used precisely to hide an object's representation, which a conversion to a pointer to object deliberately defeats. Pointers to void have their own rule. A null pointer constant, and a conversion to void, are permitted."
+  },
+  {
+    "id": "R106",
+    "standard_ref": "MISRA C:2025 Rule 11.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a cast or conversion between pointers to two different object types. The result may be misaligned for the new type, and accessing an object through an incompatible pointer type is undefined even where the alignment happens to work. Conversion to a pointer to a character type is permitted, because the Standard guarantees the individual bytes of any object may be examined that way."
+  },
+  {
+    "id": "R107",
+    "standard_ref": "MISRA C:2025 Rule 11.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer to an object should not be converted to or from an arithmetic type. An integer turned into a pointer may not be correctly aligned, and a pointer turned into an integer may not be representable in the type chosen — both undefined. Where addressing hardware makes such a conversion necessary, use the integer types the Standard provides for holding pointers and confine the conversion to one documented place. A null pointer constant is exempt."
+  },
+  {
+    "id": "R108",
+    "standard_ref": "MISRA C:2025 Rule 11.5",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer to void should not be converted into a pointer to an object. The generic pointer carries neither type nor alignment information, so the conversion can produce a misaligned pointer, or one that then accesses an object through an incompatible type. The pointer returned by a standard memory-allocation function may be converted immediately, and a null pointer constant is exempt."
+  },
+  {
+    "id": "R109",
+    "standard_ref": "MISRA C:2025 Rule 11.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer to void must not be cast to or from an arithmetic type. Turning an integer into a generic pointer is at best implementation-defined, turning a generic pointer into an integer may overflow the type chosen, and any conversion involving a non-integer arithmetic type is undefined. A constant zero, and the integer types the Standard provides for holding pointers, are permitted."
+  },
+  {
+    "id": "R110",
+    "standard_ref": "MISRA C:2025 Rule 11.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a conversion that drops const, volatile or atomic qualification from a pointer's pointee. Removing const makes a read-only object writable with nothing left to diagnose the write; removing volatile lets the compiler cache or reorder accesses that have to reach the hardware; removing the atomic qualifier reintroduces exactly the races the qualifier exists to prevent. Qualification of the pointer itself is a separate matter and is not what this rule concerns."
+  },
+  {
+    "id": "R111",
+    "standard_ref": "MISRA C:2025 Rule 11.9",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Wherever an integer null pointer constant is needed — assigning to a pointer, comparing against one, or supplying one arm of a conditional whose other arm is a pointer — it must be written as the standard null-pointer macro, and that expansion must form the whole expression. A bare zero in such a position is indistinguishable from an arithmetic zero to a reader. A zero written as the operand of an explicit cast to a pointer type is outside the rule, the cast already saying that a pointer is meant, and so is the aggregate fill { 0 } written with the digit."
+  },
+  {
+    "id": "R112",
+    "standard_ref": "MISRA C:2025 Rule 11.10",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports _Atomic applied to void. The Standard defines no size or alignment for an atomic void type, so a pointer to one cannot be assumed to have the same representation as a pointer to any other atomic type, and converting between them may be undefined."
+  },
+  {
+    "id": "R113",
+    "standard_ref": "MISRA C:2025 Rule 11.11",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2025"
+    ],
+    "description": "A pointer must not be tested against null implicitly — by converting it to a Boolean, by using it directly as a controlling expression, as an operand of a logical operator, or as the condition of a conditional operator. Write the comparison against the null-pointer constant out in full, so the code states that a pointer is being tested rather than relying on a pointer being reinterpreted as a truth value."
+  },
+  {
+    "id": "R114",
+    "standard_ref": "MISRA C:2025 Rule 12.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where an expression combines operators of different precedence, parentheses should state the intended grouping. C has a large set of operators whose relative precedence is frequently not what a reader assumes — the bitwise operators binding more loosely than the comparisons is the classic trap — so explicit parentheses close the gap between what was meant and what the compiler builds, and they tell a later maintainer that the grouping was considered."
+  },
+  {
+    "id": "R044",
+    "standard_ref": "MISRA C:2025 Rule 12.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A shift amount may be neither negative nor as large as the number of bits in the essential type of the value being shifted. A negative shift, or one at least as large as the width of the type the shift is carried out in, is undefined behaviour; one within that type but beyond the essential width depends on how wide promotion makes the operand rather than on any type the source states. When the shift amount is a constant it can be checked statically; where the left operand is essentially narrow -- a narrow object, a small constant, a narrow composite -- give it the wider type with a cast or a suffix before shifting."
+  },
+  {
+    "id": "R045",
+    "standard_ref": "MISRA C:2025 Rule 12.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports every use of the comma operator. Sequencing two expressions with a comma so that the first is evaluated and discarded harms readability and is easily confused with the commas that separate function arguments or declarators; the same effect is almost always clearer as separate statements. This does not concern those separating commas, only the comma operator itself — including the ones commonly written in the clauses of a for statement."
+  },
+  {
+    "id": "R115",
+    "standard_ref": "MISRA C:2025 Rule 12.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A constant expression must not wrap around when evaluated in an unsigned type. Unsigned arithmetic never overflows: it silently reduces modulo the type's range, which may be deliberate at run time but almost never is for a value computed at compile time, where it usually signals an arithmetic mistake or a constant that no longer fits the type it was written for. An expression that is never evaluated is outside the rule."
+  },
+  {
+    "id": "R043",
+    "standard_ref": "MISRA C:2025 Rule 12.5",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The sizeof operator must not be applied to a function parameter that was declared as an array. The language does not give such a parameter an array type — it is adjusted to a pointer — so sizeof yields the size of a pointer, not of the array the code appears to measure. Pass the element count as a separate parameter instead."
+  },
+  {
+    "id": "R046",
+    "standard_ref": "MISRA C:2025 Rule 12.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A member of an atomic structure or union object must not be accessed directly with the . or -> operator. Atomic objects are meant to be read and written as a whole through the standard atomic functions, or plain assignment, which provide the guarantee against data races; reaching into a member bypasses that protection and reintroduces the race the atomic type exists to prevent."
+  },
+  {
+    "id": "R116",
+    "standard_ref": "MISRA C:2025 Rule 13.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an initializer list holding an expression with persistent side effects. Later editions of C allow the elements of an automatic aggregate initializer to be computed at run time, but the order in which those elements are evaluated is not specified, so if two of them touch the same state the values that end up stored depend on the compiler."
+  },
+  {
+    "id": "R117",
+    "standard_ref": "MISRA C:2025 Rule 13.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An expression must yield the same value and the same persistent side effects under every evaluation order the implementation is allowed to choose, and under any interleaving of threads. Between two sequence points an object may be modified at most once, and may be read only as part of computing the value being stored into it; accesses to volatile and atomic objects are limited in the same way. Where this does not hold the result is unspecified or undefined, and code that works today changes behaviour under a different optimisation setting."
+  },
+  {
+    "id": "R118",
+    "standard_ref": "MISRA C:2025 Rule 13.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a full expression that has a side effect besides those of its increment or decrement operators, function calls included. Combining the update with other work obscures when the change takes effect and is the classic route to a result that depends on evaluation order. Performing the increment in a statement of its own removes both problems."
+  },
+  {
+    "id": "R119",
+    "standard_ref": "MISRA C:2025 Rule 13.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The value produced by an assignment should not be used — neither by embedding an assignment inside a larger expression nor by chaining several together. It hides a side effect where a reader is looking for a value, it is easily confused with a comparison, and it adds a second modification to an expression whose evaluation order the language does not fix."
+  },
+  {
+    "id": "R120",
+    "standard_ref": "MISRA C:2025 Rule 13.5",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a persistent side effect where a logical AND or OR may skip it: in its right-hand operand. These operators evaluate their right operand only when the left one has not already settled the result, so any side effect placed there happens conditionally — normally contrary to what the surrounding code assumes, and invisibly so."
+  },
+  {
+    "id": "R121",
+    "standard_ref": "MISRA C:2025 Rule 13.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a sizeof operand containing an expression with potential side effects, function calls included. The operand is normally not evaluated at all, so whatever it appears to do simply does not happen — except where the operand is a variable-length array, in which case it is evaluated, giving one piece of source two different behaviours. Applying sizeof to a volatile lvalue that is not a variable-length array is permitted."
+  },
+  {
+    "id": "R027",
+    "standard_ref": "MISRA C:2025 Rule 14.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A loop counter — an object that moves the same way on every iteration and takes part in deciding when the loop ends, in a for, while or do loop alike — must not have floating-point type; rounding error makes the number of iterations hard to predict, so drive the loop with an integer counter instead."
+  },
+  {
+    "id": "R028",
+    "standard_ref": "MISRA C:2025 Rule 14.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A for statement must be well-formed: its three clauses should initialise, test and update a single loop counter, and the loop body must not modify that counter."
+  },
+  {
+    "id": "R029",
+    "standard_ref": "MISRA C:2025 Rule 14.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The condition that decides an if, a while, a for, a do ... while or a switch, and the first operand of ?:, must not be invariant: a value fixed at compile time points to dead code or a mistaken condition. Exempt are only for ( ; ; ), a while or a do ... while on true, and a do ... while on false — written as true and false, as the literals 1 and 0, or the way a project without <stdbool.h> writes its Boolean constants: a cast of 1 or 0 to its Boolean type, or a constant of the enumeration that defines that type."
+  },
+  {
+    "id": "R030",
+    "standard_ref": "MISRA C:2025 Rule 14.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an if, while, do or for statement whose controlling expression is not essentially Boolean — a comparison, a logical-operator result, or a Boolean value — but an integer or pointer used directly as a truth value."
+  },
+  {
+    "id": "R002",
+    "standard_ref": "MISRA C:2025 Rule 15.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports use of the goto statement. Arbitrary jumps make control flow hard to follow and to verify; prefer loops, break, continue, or extracting a function."
+  },
+  {
+    "id": "R003",
+    "standard_ref": "MISRA C:2025 Rule 15.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A goto may transfer control only forward, to a label positioned after it within the same function. Backward jumps are not permitted, as they can form implicit, hard-to-analyse loops."
+  },
+  {
+    "id": "R004",
+    "standard_ref": "MISRA C:2025 Rule 15.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The label a goto targets must sit in the same block as the goto, or in one of the blocks surrounding it; control must never jump into a nested block from outside. Each clause of a switch counts as a block here, braced or not, so a goto may not jump from one clause of a switch into another."
+  },
+  {
+    "id": "R005",
+    "standard_ref": "MISRA C:2025 Rule 15.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "At most one break or goto should be used to leave a given loop early. Multiple early exits obscure the conditions under which the loop finishes."
+  },
+  {
+    "id": "R006",
+    "standard_ref": "MISRA C:2025 Rule 15.5",
+    "category": "Disapplied",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function should return from just one place, its final statement. Returns scattered through the body make guaranteed cleanup and reasoning about the result harder."
+  },
+  {
+    "id": "R001",
+    "standard_ref": "MISRA C:2025 Rule 15.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The body of an if, else, switch, while, do or for statement must be a brace-enclosed block, even when it contains a single statement."
+  },
+  {
+    "id": "R007",
+    "standard_ref": "MISRA C:2025 Rule 15.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An if / else-if chain must end with a plain else. The final else forces the 'none of the above' case to be considered explicitly, even when it does nothing."
+  },
+  {
+    "id": "R008",
+    "standard_ref": "MISRA C:2025 Rule 16.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A switch must be well-formed: its body a compound statement built only from case and default clauses, every label written directly in that body, and every clause ending in its terminator — a jump statement, or a call to a function that does not return — with nothing after it, or else in an if ... else each of whose branches ends the clause, which Rule 16.3 accepts as well. The more specific switch rules state most of this one part at a time; a label under an unbraced if, else or loop, or written after an ordinary label, and a clause that goes on past its terminator, are this rule's alone."
+  },
+  {
+    "id": "R009",
+    "standard_ref": "MISRA C:2025 Rule 16.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "case and default labels may appear only where the switch body is their nearest enclosing compound statement, never inside a block nested within it."
+  },
+  {
+    "id": "R010",
+    "standard_ref": "MISRA C:2025 Rule 16.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Guard against fall-through: each switch-clause must be closed by an unconditional break (or another statement that ends the clause) so control cannot slip into the next clause."
+  },
+  {
+    "id": "R011",
+    "standard_ref": "MISRA C:2025 Rule 16.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A switch must provide a default label, so values matching no case still have defined handling."
+  },
+  {
+    "id": "R012",
+    "standard_ref": "MISRA C:2025 Rule 16.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Place the default label first or last in the switch, not among the case labels."
+  },
+  {
+    "id": "R013",
+    "standard_ref": "MISRA C:2025 Rule 16.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A switch should have two or more clauses; with fewer, an if statement expresses the intent more directly."
+  },
+  {
+    "id": "R014",
+    "standard_ref": "MISRA C:2025 Rule 16.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The value a switch tests must not be a plain Boolean; a two-state decision reads better as an if statement."
+  },
+  {
+    "id": "R015",
+    "standard_ref": "MISRA C:2025 Rule 17.1",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The header <stdarg.h> must not be included, and nothing it provides may be used: not the va_list type, wherever it is written — an object, a member, a cast, sizeof — and not va_start, va_arg, va_end or va_copy."
+  },
+  {
+    "id": "R016",
+    "standard_ref": "MISRA C:2025 Rule 17.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function must not call itself, either directly or through a cycle of intermediate calls; recursion is not permitted."
+  },
+  {
+    "id": "R017",
+    "standard_ref": "MISRA C:2025 Rule 17.3",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function must be declared, with a prototype in scope, before it is called; implicitly declared functions are not allowed."
+  },
+  {
+    "id": "R018",
+    "standard_ref": "MISRA C:2025 Rule 17.4",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function whose return type is not void must return a value on every path; control must never run off the end of its body."
+  },
+  {
+    "id": "R019",
+    "standard_ref": "MISRA C:2025 Rule 17.5",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The argument supplied for a parameter of array type must provide at least as many elements as the parameter's declared size."
+  },
+  {
+    "id": "R020",
+    "standard_ref": "MISRA C:2025 Rule 17.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The value returned by a non-void function must be used; if it is deliberately ignored, cast the call to void to make that explicit."
+  },
+  {
+    "id": "R021",
+    "standard_ref": "MISRA C:2025 Rule 17.8",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function should not assign to its own parameters; copy a parameter into a local variable when a modifiable value is needed."
+  },
+  {
+    "id": "R022",
+    "standard_ref": "MISRA C:2025 Rule 17.9",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function specified as _Noreturn must never return to its caller; every path must end the program or loop indefinitely."
+  },
+  {
+    "id": "R023",
+    "standard_ref": "MISRA C:2025 Rule 17.10",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function specified as _Noreturn must be declared with a void return type, since it never produces a value."
+  },
+  {
+    "id": "R024",
+    "standard_ref": "MISRA C:2025 Rule 17.11",
+    "category": "Advisory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A function whose every path fails to return to its caller should be declared with the _Noreturn specifier."
+  },
+  {
+    "id": "R025",
+    "standard_ref": "MISRA C:2025 Rule 17.12",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Use a function name only to call it (with a parenthesised argument list) or to take its address with a leading &; a bare function identifier used as a value is not allowed."
+  },
+  {
+    "id": "R026",
+    "standard_ref": "MISRA C:2025 Rule 17.13",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Concerns a function type qualified with const or volatile; such qualifiers on a function type have no meaning."
+  },
+  {
+    "id": "R122",
+    "standard_ref": "MISRA C:2025 Rule 18.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports pointer arithmetic whose result leaves the array its operand addresses, other than at the one-past-the-end position — which may be formed but never dereferenced. Leaving the array is undefined, and since nothing is checked at run time the usual result is silent corruption of unrelated memory rather than a visible failure. Every form of indexing is covered, subscripting included."
+  },
+  {
+    "id": "R123",
+    "standard_ref": "MISRA C:2025 Rule 18.2",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a subtraction of two pointers that do not both address elements of one array, or the position just past its end. Otherwise the difference is undefined: the operands lie in unrelated objects between which the language defines no distance, so the result is meaningless even when the arithmetic appears to succeed."
+  },
+  {
+    "id": "R124",
+    "standard_ref": "MISRA C:2025 Rule 18.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a relational comparison of pointers that do not point into one object. Comparing pointers into unrelated objects is undefined, because the language defines no ordering between separate objects; where a general pointer comparison is genuinely needed, the equality operators are the ones that are always defined."
+  },
+  {
+    "id": "R125",
+    "standard_ref": "MISRA C:2025 Rule 18.4",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Addition and subtraction should not be applied directly to a pointer; index the array instead. Subscript syntax states which array is addressed and by how much, whereas an explicitly advanced pointer is easy to walk past the end of its object and hard to check by review. Subtracting one pointer from another, within the limits of the rule that governs it, remains allowed."
+  },
+  {
+    "id": "R126",
+    "standard_ref": "MISRA C:2025 Rule 18.5",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a declaration whose type nests pointers more than two levels deep. Past that point it becomes very hard to keep straight what the declaration means and which level a given expression dereferences. A typedef counts as the type it stands for, so nesting cannot be concealed behind a name."
+  },
+  {
+    "id": "R127",
+    "standard_ref": "MISRA C:2025 Rule 18.6",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports the address of an automatic or thread-local object being stored where it would outlive that object. Once its lifetime ends the address is indeterminate and any use of it — including merely copying it onward — is undefined. Such a pointer usually still looks valid, so the failure appears far away from the code that caused it."
+  },
+  {
+    "id": "R128",
+    "standard_ref": "MISRA C:2025 Rule 18.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A structure must not declare a flexible array member. The member has no size of its own, so sizeof measures something other than what the code appears to ask for, structure assignment copies none of the array, and any real use of it depends on the dynamic allocation these guidelines exclude in any case."
+  },
+  {
+    "id": "R129",
+    "standard_ref": "MISRA C:2025 Rule 18.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A variable-length array type must not be used: no array may be declared with a size that is not a constant expression, and no such type may be named elsewhere, as the operand of sizeof for instance. A variable-length array is normally taken from the stack, so the memory the program requires can no longer be established before it runs; and a size that turns out to be zero or negative is undefined with nothing to report it."
+  },
+  {
+    "id": "R130",
+    "standard_ref": "MISRA C:2025 Rule 18.9",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An array that is part of a value rather than of a declared object — a member of a structure returned by a function, for instance — must not be converted to a pointer. Such an array has only temporary lifetime, so the pointer obtained from it expires almost immediately, and writing through it modifies an object with no persistent existence. Subscripting the array directly on the value is permitted, but the result must not be used as a modifiable lvalue."
+  },
+  {
+    "id": "R131",
+    "standard_ref": "MISRA C:2025 Rule 18.10",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "No object or parameter may be declared as a pointer to a variably-modified array type. Two such pointers are compatible only if the array sizes are equal, and a size fixed at run time can never be checked at compile time, so assigning one to the other when the sizes actually differ is undefined. A parameter written as a one-dimensional array is unaffected, since the language rewrites it as a pointer to the element type; one written as an array of arrays becomes a pointer to an array, and is covered."
+  },
+  {
+    "id": "R132",
+    "standard_ref": "MISRA C:2025 Rule 19.1",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports an assignment or copy between two objects that overlap in memory. Where the overlap is partial the result is undefined — part of the source may already have been overwritten by the time it is read. Assignment between objects that overlap exactly and have compatible types, and copying with the library function defined for overlapping regions, are permitted."
+  },
+  {
+    "id": "R133",
+    "standard_ref": "MISRA C:2025 Rule 19.2",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Unions should not be used. Writing one member and reading another produces a value that is unspecified or implementation-defined depending on the members' relative widths, and nothing in the language records which member currently holds a valid value — the discipline that makes a union safe has to be maintained entirely by hand."
+  },
+  {
+    "id": "R134",
+    "standard_ref": "MISRA C:2025 Rule 19.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2025"
+    ],
+    "description": "A union member must not be read unless that same member was the one most recently written, whether by initialisation or by assignment. Reading a different member reinterprets the stored bytes: the value is implementation-defined at best and need not even be a valid representation of the type being read. The requirement applies recursively through structure members of the union. Reading through a character array member is exempt."
+  },
+  {
+    "id": "R135",
+    "standard_ref": "MISRA C:2025 Rule 20.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Nothing but comments and other preprocessing directives should appear before an #include. Keeping the includes together at the top of a file makes its dependencies visible in one place; more importantly, including a standard header in the middle of a declaration, or using part of the library before the header that declares it, is undefined."
+  },
+  {
+    "id": "R136",
+    "standard_ref": "MISRA C:2025 Rule 20.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A header name written in an include directive must not contain an apostrophe, a quotation mark, a backslash, or a sequence that opens a comment. Such a name is undefined: the backslash in particular is not an escape character here, so a path written in the Windows style is not portable — use forward slashes."
+  },
+  {
+    "id": "R137",
+    "standard_ref": "MISRA C:2025 Rule 20.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "An include directive must be followed by a header name in angle brackets or in double quotes, judged after macro replacement has taken place. Any other form is undefined, so a computed include that expands to something else may be accepted by one toolchain and rejected by the next."
+  },
+  {
+    "id": "R138",
+    "standard_ref": "MISRA C:2025 Rule 20.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A macro must not be given the name of a keyword, including any keyword an implementation provides as an extension. Such a definition changes the meaning of the language itself everywhere the macro is visible, and including a standard header while it is in force is undefined."
+  },
+  {
+    "id": "R139",
+    "standard_ref": "MISRA C:2025 Rule 20.5",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A macro definition should not be removed. Undefining a macro partway through a file makes the set of definitions in force depend on position, so a reader can no longer tell what a name means from its definition alone, and a later redefinition may quietly differ from the original."
+  },
+  {
+    "id": "R140",
+    "standard_ref": "MISRA C:2025 Rule 20.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a macro argument holding tokens that would read as a preprocessing directive. What the preprocessor does with a directive inside an argument list is undefined, so a conditional written to choose between two arguments may be processed in an order the code does not anticipate."
+  },
+  {
+    "id": "R141",
+    "standard_ref": "MISRA C:2025 Rule 20.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Wherever the expansion of a macro parameter forms an expression, that expression must be parenthesised in the fully-expanded macro — or already enclosed by parentheses, brackets, braces or commas. Without them the argument's own operators combine with those of the replacement text by precedence, so a macro that reads like a function call behaves differently depending on what is passed to it. A parameter not used as an expression needs no delimiters."
+  },
+  {
+    "id": "R142",
+    "standard_ref": "MISRA C:2025 Rule 20.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a #if or #elif whose controlling expression evaluates to something other than zero or one. The preprocessor has no Boolean type and treats every non-zero value as true, so requiring an explicit zero or one keeps the condition a genuine test rather than an arithmetic value pressed into service. Directives inside a region that is already being excluded are outside the rule."
+  },
+  {
+    "id": "R143",
+    "standard_ref": "MISRA C:2025 Rule 20.9",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every identifier appearing in the controlling expression of a conditional-inclusion directive must already be defined — by a directive, by a build-system definition, or as one the compiler predefines. An identifier that is not defined is quietly taken as zero, so a misspelled or missing configuration name never fails the build; it silently selects the wrong branch."
+  },
+  {
+    "id": "R144",
+    "standard_ref": "MISRA C:2025 Rule 20.10",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports every use of the stringizing (#) or token-pasting (##) operator. Where more than one appears in a replacement list the order in which they are applied is unspecified, so the expansion cannot be predicted; and identifiers assembled by pasting fragments together cannot be found by searching the source that appears to define them."
+  },
+  {
+    "id": "R145",
+    "standard_ref": "MISRA C:2025 Rule 20.11",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A macro parameter that follows the stringizing operator must not be immediately followed by a token-pasting operator. The order in which the two are applied is unspecified, and pasting anything onto the string literal that stringizing produces is very unlikely to form a valid token."
+  },
+  {
+    "id": "R146",
+    "standard_ref": "MISRA C:2025 Rule 20.12",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a macro parameter that is an operand of # or ## and, being itself subject to further replacement, is also used elsewhere in the same replacement list. An operand of those operators is not expanded first, whereas the same parameter used elsewhere is — so one name inside one macro stands for two different things."
+  },
+  {
+    "id": "R147",
+    "standard_ref": "MISRA C:2025 Rule 20.13",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Any line whose first token is a hash must form a valid preprocessing directive, including lines inside a region the preprocessor is excluding. A malformed directive in excluded code may pass unreported, and where it is a mistyped conditional the exclusion can swallow far more source than was intended."
+  },
+  {
+    "id": "R148",
+    "standard_ref": "MISRA C:2025 Rule 20.14",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A conditional-inclusion block must be closed in the file in which it was opened. A conditional left open across an include boundary makes what is compiled depend on inclusion order, and neither the reader nor the editor of either file can see the construct as a whole."
+  },
+  {
+    "id": "R149",
+    "standard_ref": "MISRA C:2025 Rule 20.15",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A reserved identifier or reserved macro name must not be defined or undefined, and neither must the operator that tests whether a macro is defined. These names belong to the implementation: redefining one, or removing a definition that a standard header depends on, gives undefined behaviour, usually somewhere far from the directive responsible."
+  },
+  {
+    "id": "R150",
+    "standard_ref": "MISRA C:2025 Rule 21.3",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The standard library's dynamic allocation and release functions must not be used, nor any macro of those names expanded. Their use admits a family of failures static analysis cannot rule out — releasing memory that was never allocated, using a pointer after it has been released, exhaustion and fragmentation — and it makes the memory a program requires impossible to bound before it runs."
+  },
+  {
+    "id": "R151",
+    "standard_ref": "MISRA C:2025 Rule 21.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The non-local jump facility must not be used: its header must not be included and none of its features used. It bypasses the normal call and return mechanism, so objects leave scope with nothing in the control flow to show it, and jumping back into a function whose invocation has already finished is undefined."
+  },
+  {
+    "id": "R152",
+    "standard_ref": "MISRA C:2025 Rule 21.5",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The signal-handling facility must not be used: its header must not be included and none of its features used. What a handler is permitted to do is narrowly restricted and largely implementation-defined, and it runs asynchronously with respect to everything else, so nearly any interesting use of it is undefined."
+  },
+  {
+    "id": "R153",
+    "standard_ref": "MISRA C:2025 Rule 21.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports use of the standard library's input and output functions, the wide-character ones included. Stream behaviour is full of unspecified, undefined and implementation-defined cases — buffering, mixing reads and writes on one stream, file positioning — that a program has no portable way to reason about."
+  },
+  {
+    "id": "R154",
+    "standard_ref": "MISRA C:2025 Rule 21.7",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The simple string-to-number conversion functions must not be used, nor any macro of those names expanded. They have no way to report a problem: given text that does not represent a number, or a value outside the target type, the behaviour is undefined. The conversion functions that return an end pointer and set an error indication are the alternative."
+  },
+  {
+    "id": "R155",
+    "standard_ref": "MISRA C:2025 Rule 21.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The library's program-termination functions must not be used, nor any macro of those names expanded. Terminating from an arbitrary point leaves the wider system in a state the program never defined, at exactly the moment that matters most, and what becomes of open resources and registered handlers is partly implementation-defined. Note that the standard assertion macro expands into such a call unless assertions are disabled."
+  },
+  {
+    "id": "R156",
+    "standard_ref": "MISRA C:2025 Rule 21.9",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The library's binary search and sort functions must not be used, nor any macro of those names expanded. Both call back into user code, and if that comparison function is inconsistent — or modifies the elements it is given — the behaviour is undefined; the relative order of elements that compare equal is not specified either."
+  },
+  {
+    "id": "R157",
+    "standard_ref": "MISRA C:2025 Rule 21.10",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The library's time and date facilities must not be used: the header must not be included nor its features used, and the same applies to the wide-character time-formatting function. Their behaviour is unspecified, undefined or implementation-defined in many places, several of them return pointers into static storage that the next call overwrites, and the representation of a time value is not defined by the language."
+  },
+  {
+    "id": "R158",
+    "standard_ref": "MISRA C:2025 Rule 21.11",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The type-generic mathematics header should not be included. Its macros select a function from the type of the argument, so the call that actually takes place — and therefore the precision used — is invisible at the call site, and an argument of unsuitable type is undefined."
+  },
+  {
+    "id": "R159",
+    "standard_ref": "MISRA C:2025 Rule 21.12",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The floating-point environment facility must not be used: its header must not be included and none of its features used. The status flags are unspecified in several situations, the order in which exceptions are raised is not defined, and access to the environment is only meaningful when the implementation has been put into a mode most compilers do not enable by default."
+  },
+  {
+    "id": "R160",
+    "standard_ref": "MISRA C:2025 Rule 21.13",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a call to a <ctype.h> classification or conversion function whose argument is neither EOF nor a value an unsigned char can hold. These functions accept an int for precisely those two cases; anything else — most often a plain char that is negative on a target where char is signed — is undefined, and in a typical implementation indexes a lookup table out of bounds."
+  },
+  {
+    "id": "R161",
+    "standard_ref": "MISRA C:2025 Rule 21.14",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports memcmp given null-terminated strings to compare, which reads bytes past the terminator rather than stopping at it. It compares a fixed number of bytes with no regard for the terminator, so it reads past the end of the shorter string and can report a difference in bytes that form no part of either string's value. The string comparison function is the correct one."
+  },
+  {
+    "id": "R162",
+    "standard_ref": "MISRA C:2025 Rule 21.15",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The pointer arguments of the byte copy, move and compare functions must address compatible types. Pointers to different types mean the operation is being applied to objects with different representations, so the outcome depends on layout and padding that the source does not show — usually a sign that the wrong object, or the wrong size, is in play."
+  },
+  {
+    "id": "R163",
+    "standard_ref": "MISRA C:2025 Rule 21.16",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The pointers passed to the byte-comparison function must address a pointer type, or an essentially signed, unsigned, Boolean or enumeration type. Comparing structures or unions this way is not meaningful: padding bytes hold unspecified values, so two objects whose members are all equal can still compare as different. Floating types are excluded as well, since equal values may have distinct representations. An array is judged by the type of its elements, through every dimension: an array of integers may be compared, an array of structures or of floating values may not."
+  },
+  {
+    "id": "R164",
+    "standard_ref": "MISRA C:2025 Rule 21.17",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A call to one of the string-handling functions must not read or write outside the objects its pointer arguments address. These functions are driven by a terminator rather than by a length, so a missing or misplaced terminator turns an ordinary-looking call into an out-of-bounds access — undefined, and usually silent memory corruption rather than a visible failure."
+  },
+  {
+    "id": "R165",
+    "standard_ref": "MISRA C:2025 Rule 21.18",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The length argument passed to a memory or length-bounded string function must be positive and no greater than the smallest object reached through that call's pointer parameters. A length taken from the wrong object, or derived from a pointer difference, is the usual way such a function is made to run past the end of an array."
+  },
+  {
+    "id": "R166",
+    "standard_ref": "MISRA C:2025 Rule 21.19",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The pointers returned by the locale, environment and error-message functions must be treated as though they addressed const-qualified data, including the character pointers held inside the locale structure. Modifying what they point to is undefined: the objects belong to the implementation and may be shared between calls or held in read-only storage."
+  },
+  {
+    "id": "R167",
+    "standard_ref": "MISRA C:2025 Rule 21.20",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer returned by one of the library functions that hands back a pointer to its own internal storage must not be used once that function has been called again. An implementation may serve every call from a single static buffer, so the later call silently rewrites what the earlier one returned. Certain of these functions share a buffer and count as the same function here; copy the data out before calling again."
+  },
+  {
+    "id": "R168",
+    "standard_ref": "MISRA C:2025 Rule 21.21",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The command-execution function must not be used, nor any macro of that name expanded. What it does is largely implementation-defined, it passes control to an environment outside the program, and building its argument from data the program did not construct itself is among the most common injection vulnerabilities in C."
+  },
+  {
+    "id": "R169",
+    "standard_ref": "MISRA C:2025 Rule 21.22",
+    "category": "Mandatory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every operand passed to a type-generic mathematics macro must have an essentially signed, unsigned or floating type, and those macros with no complex counterpart must not be given a complex argument. The macro selects an underlying function from the argument's type, so an argument of any other type matches nothing and the behaviour is undefined."
+  },
+  {
+    "id": "R170",
+    "standard_ref": "MISRA C:2025 Rule 21.23",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "All the operand arguments of a type-generic mathematics macro that takes more than one must have the same standard type, after integer promotion has been applied. The macro selects one function from the combination of its arguments, so mixing types leaves it unclear at which precision the call is performed and what type the result has."
+  },
+  {
+    "id": "R171",
+    "standard_ref": "MISRA C:2025 Rule 21.24",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The library's random number functions must not be used, nor any macro of those names expanded. The Standard makes no promise about the quality of the sequence produced: implementations exist with short cycles and readily predictable output, which is unsuitable both for simulation and for anything security-related."
+  },
+  {
+    "id": "R172",
+    "standard_ref": "MISRA C:2025 Rule 21.25",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every memory-synchronisation operation must use sequentially consistent ordering. It is the only ordering the Standard defines completely, and the default for atomic objects; the weaker orderings take their meaning from the hardware memory model, so neither reasoning nor testing carries across from one target to another."
+  },
+  {
+    "id": "R173",
+    "standard_ref": "MISRA C:2025 Rule 21.26",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The timed mutex-lock function must only be applied to a mutex created as a timed mutex, plain or recursive. Calling it on a mutex that does not support a timeout is undefined, and nothing in the type system distinguishes one kind of mutex object from another."
+  },
+  {
+    "id": "R174",
+    "standard_ref": "MISRA C:2025 Rule 22.1",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every resource the program obtains from the standard library at run time — allocated memory, an open file — must be released explicitly. A resource never released is lost for the rest of the program's life, so a leak in a system that runs for a long time eventually exhausts the supply; releasing as soon as the resource is no longer needed keeps the peak demand bounded."
+  },
+  {
+    "id": "R175",
+    "standard_ref": "MISRA C:2025 Rule 22.2",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Memory may only be released if it was obtained from one of the library's allocation functions and has not been released already. Releasing memory that was never allocated, or releasing the same block twice, is undefined and normally corrupts the allocator's own bookkeeping rather than failing where the mistake was made."
+  },
+  {
+    "id": "R176",
+    "standard_ref": "MISRA C:2025 Rule 22.3",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports one file open both for reading and for writing at once, through two streams. The Standard does not define what a program sees in that case: each stream carries its own buffer, so what one has written may or may not be visible through the other. Opening a file several times for reading alone is acceptable."
+  },
+  {
+    "id": "R177",
+    "standard_ref": "MISRA C:2025 Rule 22.4",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "No attempt may be made to write to a stream opened for reading only. The Standard does not define what happens, so the write may be discarded, may fail, or may leave the stream in an inconsistent state — and there is no portable way to find out which."
+  },
+  {
+    "id": "R178",
+    "standard_ref": "MISRA C:2025 Rule 22.5",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A pointer to a stream control object must not be dereferenced, either directly or through a byte-copy or byte-compare function. Such an object belongs to the library, which alone knows its layout and where it must live: the program should hold the pointer as an opaque handle and pass it only to the library's stream functions."
+  },
+  {
+    "id": "R179",
+    "standard_ref": "MISRA C:2025 Rule 22.6",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a stream pointer used after its stream was closed. The Standard makes the pointer indeterminate at that point, so even copying or comparing it is undefined — quite apart from the fact that any operation performed through it would act on a stream that no longer exists."
+  },
+  {
+    "id": "R180",
+    "standard_ref": "MISRA C:2025 Rule 22.7",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The end-of-file value must only be compared against the value a library function returned for it, exactly as returned and with no conversion applied. These functions return an int precisely so the end-of-file indication stays distinct from every valid character; storing the result in a narrower character type first destroys that distinction and can turn an ordinary character into a false end-of-file."
+  },
+  {
+    "id": "R181",
+    "standard_ref": "MISRA C:2025 Rule 22.8",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The error variable must be cleared before calling a function that reports failure through it. Such a function writes the variable only when it detects an error and leaves it untouched otherwise, so without clearing it first a stale value left by some earlier, unrelated call cannot be told apart from a fresh failure."
+  },
+  {
+    "id": "R182",
+    "standard_ref": "MISRA C:2025 Rule 22.9",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The error variable must be tested after every call to a function that reports failure through it — in the same function, on every path leading from that call, and before any further call is made — unless the value the call returns can itself show that it failed. A test made later examines a value that may no longer belong to the call in question, and the call's result must not be used before the test has been made."
+  },
+  {
+    "id": "R183",
+    "standard_ref": "MISRA C:2025 Rule 22.10",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The error variable may only be tested when the call immediately preceding it was to a function defined to set it. Other functions, in the library and elsewhere, are permitted to modify the variable even when they succeed, so a test made after any of them reads a value with no defined meaning."
+  },
+  {
+    "id": "R184",
+    "standard_ref": "MISRA C:2025 Rule 22.11",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a thread joined or detached a second time. Either operation ends the caller's claim on the thread, so a second one applies to something that no longer exists in that sense and the behaviour is undefined."
+  },
+  {
+    "id": "R185",
+    "standard_ref": "MISRA C:2025 Rule 22.12",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Thread objects, thread synchronisation objects and thread-specific storage keys must be manipulated only through the library functions defined for them. Each stands for a unique underlying resource, so copying, assigning or comparing one directly produces a second handle the implementation knows nothing about, and the behaviour is undefined."
+  },
+  {
+    "id": "R186",
+    "standard_ref": "MISRA C:2025 Rule 22.13",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a thread, a synchronisation object or a thread-specific storage key declared with automatic or thread storage duration. Their lifetime has to outlast every thread that might use them, which cannot be established for an object tied to a block or to another thread's execution; give them static storage duration instead."
+  },
+  {
+    "id": "R187",
+    "standard_ref": "MISRA C:2025 Rule 22.14",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A mutex or condition variable must be initialised by its own library function before anything accesses it, and a mutex must be created with one of the defined type combinations. Using an uninitialised synchronisation object is undefined, and because it is an ordinary object in the program's memory nothing at the point of use looks wrong."
+  },
+  {
+    "id": "R188",
+    "standard_ref": "MISRA C:2025 Rule 22.15",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A thread synchronisation object or thread-specific storage key must not be destroyed while any thread might still use it. Destroying a mutex that a thread still holds, or that another is waiting on, is undefined, and the release of the underlying resources cannot be undone."
+  },
+  {
+    "id": "R189",
+    "standard_ref": "MISRA C:2025 Rule 22.16",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Every mutex a thread locks must be unlocked explicitly by that same thread, on every path out of the locked region. A thread that ends while still holding a lock leaves it held indefinitely, so any thread waiting on it stops making progress, and destroying that mutex afterwards is undefined."
+  },
+  {
+    "id": "R190",
+    "standard_ref": "MISRA C:2025 Rule 22.17",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a thread unlocking a mutex it does not hold, or waiting on a condition variable through a mutex it does not currently hold. Both are undefined: the first releases a lock the thread never took, and the second depends on the mutex being released and reacquired around the wait, which only works if the calling thread held it."
+  },
+  {
+    "id": "R191",
+    "standard_ref": "MISRA C:2025 Rule 22.18",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A thread must not lock a non-recursive mutex it already holds. The behaviour is undefined — in practice the thread blocks against itself — and the unlocks will then not balance the locks, which is undefined in its own right."
+  },
+  {
+    "id": "R192",
+    "standard_ref": "MISRA C:2025 Rule 22.19",
+    "category": "Required",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a condition variable used with more than one mutex. If two threads wait on the same condition variable while holding different mutexes, which mutex is released and reacquired on signalling is undefined, and the mutual exclusion the design depends on is lost."
+  },
+  {
+    "id": "R193",
+    "standard_ref": "MISRA C:2025 Rule 22.20",
+    "category": "Mandatory",
+    "analysis": "Undecidable, System",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A thread-specific storage key must be created by the library's creation function before anything accesses it. Accessing a key that was never created is undefined; creating keys once during start-up, rather than from inside the threads that use them, also removes the ordering dependencies that make such code hard to verify."
+  },
+  {
+    "id": "R194",
+    "standard_ref": "MISRA C:2025 Rule 23.1",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A generic selection should appear only in the body of a function-like macro, with one of the macro's arguments supplying the controlling expression. Written out directly, the type of the controlling expression is already known at that point, so there is nothing left for the selection to decide; its purpose is to let a macro adapt to whatever the caller passes."
+  },
+  {
+    "id": "R195",
+    "standard_ref": "MISRA C:2025 Rule 23.2",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where the controlling expression of a generic selection does not come from a macro argument, it must contain nothing with a potential side effect, function calls included. That expression is never evaluated — only its type is taken — so whatever it appears to do simply does not happen, and nothing in the syntax warns the reader."
+  },
+  {
+    "id": "R196",
+    "standard_ref": "MISRA C:2025 Rule 23.3",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a generic selection with no association other than default. One consisting only of a default association decides nothing, since the default result is produced unconditionally, so the construct adds obscurity without adding behaviour."
+  },
+  {
+    "id": "R197",
+    "standard_ref": "MISRA C:2025 Rule 23.4",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "The association list may only name types the controlling expression could actually have after the conversion applied to it: no const-, volatile- or atomic-qualified types, no array or function types, and no unnamed structure or union definition. The controlling expression loses its qualifiers and decays before the comparison is made, so an association naming one of these can never be selected and only misleads the reader."
+  },
+  {
+    "id": "R198",
+    "standard_ref": "MISRA C:2025 Rule 23.5",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "A generic selection over pointer types should not rely on the default association to catch a pointer that would, in any other context, convert implicitly to one of the types listed. Only an exact type match is considered here — no implicit conversion is applied — so a pointer the reader expects to select a listed association silently falls through to the default instead."
+  },
+  {
+    "id": "R199",
+    "standard_ref": "MISRA C:2025 Rule 23.6",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Reports a generic selection whose controlling expression has an essential type different from its standard type. Where the two differ, the association selected is the one the language's own type rules pick rather than the one the essential type model implies, so the selection quietly contradicts the type discipline the surrounding code is written under. An integer constant expression that is neither a character constant nor essentially Boolean is exempt."
+  },
+  {
+    "id": "R200",
+    "standard_ref": "MISRA C:2025 Rule 23.7",
+    "category": "Advisory",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where the controlling expression of a generic selection comes from a macro argument, the macro should evaluate that argument exactly once overall, and the same number of times whichever association is selected. The controlling expression itself is never evaluated, so the argument normally has to be repeated in the result — and a repetition that varies between branches gives a macro whose side effects depend on the type it was handed."
+  },
+  {
+    "id": "R201",
+    "standard_ref": "MISRA C:2025 Rule 23.8",
+    "category": "Required",
+    "analysis": "Decidable, Single Translation Unit",
+    "editions": [
+      "C:2012",
+      "C:2025"
+    ],
+    "description": "Where a generic selection has a default association, it must be written either first or last in the association list. Buried among the type-specific entries it is easy to miss, so a reader has to work through the whole list to discover whether an unmatched type is handled at all."
+  }
+]

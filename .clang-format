@@ -1,0 +1,44 @@
+# mind-the-ast house style. clang-format handles brace style, namespace indentation,
+# column alignment and short-block expansion; the <>/"" include rule, the
+# hpp/cpp split and the no-variable-in-loop rule are conventions clang-format
+# cannot express and are applied by hand (see CLAUDE.md).
+Language:        Cpp
+Standard:        c++20
+BasedOnStyle:    LLVM
+
+ColumnLimit:     96
+IndentWidth:     4
+TabWidth:        4
+UseTab:          Never
+AccessModifierOffset: -4
+
+# Code inside a namespace is indented.
+NamespaceIndentation: All
+
+# Allman braces.
+BreakBeforeBraces: Allman
+
+# No one-line blocks or statements.
+AllowShortBlocksOnASingleLine:        Never
+AllowShortIfStatementsOnASingleLine:  Never
+AllowShortLoopsOnASingleLine:         false
+AllowShortCaseLabelsOnASingleLine:    false
+AllowShortFunctionsOnASingleLine:     None
+AllowShortEnumsOnASingleLine:         false
+
+# Column alignment of return types, members and assignments.
+AlignConsecutiveDeclarations: true
+AlignConsecutiveAssignments:  true
+AlignOperands:   Align
+AlignAfterOpenBracket: Align
+PointerAlignment: Left
+
+IndentCaseLabels: false
+Cpp11BracedListStyle: false
+SpaceBeforeParens: ControlStatements
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# Include order/grouping is maintained by hand (C -> STL -> third-party -> project).
+SortIncludes:    false
+IncludeBlocks:   Preserve

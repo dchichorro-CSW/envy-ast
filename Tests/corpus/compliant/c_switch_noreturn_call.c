@@ -1,0 +1,14 @@
+/* R010 compliant: a clause ending in a _Noreturn call cannot fall through. */
+static _Noreturn void panic(void);
+static void guard(int x, int *out);         //@ R207 R207
+static void guard(int x, int *out)          //@ R207 R207
+{
+    switch (x)
+    {
+        case 0:
+            panic();
+        default:
+            *out = 0;
+            break;
+    }
+}

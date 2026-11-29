@@ -1,0 +1,11 @@
+/* Declarations for c_definition_visible_declaration.c. */
+#ifndef MIND_THE_AST_CORPUS_C_DEFINITION_VISIBLE_DECLARATION_H
+#define MIND_THE_AST_CORPUS_C_DEFINITION_VISIBLE_DECLARATION_H
+
+#include <stdint.h>
+
+extern int32_t file_first(void);
+extern int32_t block_then_file(void);
+extern int32_t block_then_file_object;
+
+#endif

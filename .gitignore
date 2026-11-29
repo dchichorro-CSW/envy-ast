@@ -1,0 +1,74 @@
+################################################################################
+# mind-the-ast .gitignore
+#
+# The first two entries are legal and size constraints, not tidiness:
+#   Development/third_party/ : the vendored dependencies, unpacked from
+#                              Release/third_party.zip by CMake, and the
+#                              multi-GB prebuilt Clang/LLVM, whose .lib files
+#                              exceed GitHub's 100 MB limit.
+#   Standards/               : purchased, copyrighted MISRA documents;
+#                              committing them redistributes a paid standard.
+#
+# Both are anchored to the repository root. Never `git add -A` without reading
+# this file first.
+################################################################################
+
+# --- Vendored dependencies and the toolchain (never committed as a tree) -------
+# Release/third_party.zip IS committed; this is what it unpacks to, plus clang/.
+/Development/third_party/
+
+# --- Purchased, licensed, copyrighted standards (never committed) --------------
+/Standards/
+
+# --- Reference projects and their runs ------------------------------------------
+# The sources the reference builds analyse are other people's code, fetched per
+# build, and their compilation databases carry absolute paths from one machine.
+/Tests/References/
+/Tests/Stages/
+
+# --- Project state directory (internal, per project) ---------------------------
+.mind-the-ast/
+
+# --- Keys, backstop only --------------------------------------------------------
+*.key
+*.pem
+
+# --- Assembled release packages --------------------------------------------------
+# Release/notices/ holds the third-party licence texts and is committed; only the
+# per-platform staging directories are ignored, never the parent.
+/Release/windows/
+/Release/linux/
+/Release/macos/
+
+# --- Out-of-source build trees ---------------------------------------------------
+/Development/cli/out/
+/Development/cli/build/
+/Development/gui/out/
+/Development/gui/build/
+cmake-build-*/
+
+# --- Generated CMake artifacts ----------------------------------------------------
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CMakeUserPresets.json
+
+# --- Generated Visual Studio files -------------------------------------------------
+# CMake writes its .sln and .vcxproj files into the out/ trees above, which are
+# ignored, so no global *.sln or *.vcxproj rule is needed.
+*.vcxproj.user
+.vs/
+
+# --- Compiler / linker artifacts ---------------------------------------------------
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# --- Python ------------------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# --- Local Claude Code settings ------------------------------------------------------
+.claude/settings.local.json

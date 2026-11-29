@@ -1,0 +1,27 @@
+/* R140 compliant: the conditional is resolved before the macro is invoked, so every
+   argument is a plain sequence of tokens and the preprocessor has nothing undefined
+   to do with it. This is the rewrite the rule asks for. */
+#define MIND_THE_AST_WIDE 1
+#define SELECT(a, b) ((a) + (b))
+
+#if MIND_THE_AST_WIDE
+#define MIND_THE_AST_STEP 32
+#else
+#define MIND_THE_AST_STEP 16
+#endif
+
+static int choose(void);                    //@ R207
+static int choose(void)                     //@ R207
+{
+    return SELECT(1, MIND_THE_AST_STEP);
+}
+
+/* An argument spanning several lines is fine as long as no line in it begins with a
+   hash — it is the directive that is undefined here, not the line break. */
+static int spread(void);                    //@ R207
+static int spread(void)                     //@ R207
+{
+    return SELECT(1,
+                  MIND_THE_AST_STEP
+                      + 2);
+}

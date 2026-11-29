@@ -1,0 +1,15 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: version.hpp.in
+* Description: Template for the generated header: the product's name and the two
+*              versions.
+********************************************************************************
+*/
+
+#pragma once
+
+#define MIND_THE_AST_PRODUCT_NAME_STRING  "mind-the-ast"
+#define MIND_THE_AST_TOOL_VERSION_STRING  "@PROJECT_VERSION@"
+#define MIND_THE_AST_CLANG_VERSION_STRING "@LLVM_PACKAGE_VERSION@"

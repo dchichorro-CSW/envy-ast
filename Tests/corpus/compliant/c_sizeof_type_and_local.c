@@ -1,0 +1,11 @@
+/* R043 compliant: sizeof of a type name, and of a local array object, both measure
+   what they name — neither is a parameter declared as an array. */
+
+#include <stddef.h>
+static size_t buffer_bytes(int n);        //@ R207
+static size_t buffer_bytes(int n)         //@ R207
+{
+    int local[16];                          //@ R207
+    (void)n;
+    return sizeof(int) + sizeof(local);
+}

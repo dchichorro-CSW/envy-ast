@@ -1,0 +1,10 @@
+/* Support file for nc_pp_header_name.c and nc_pp_computed_include.c. Not a test
+   case itself — only .c files are registered as cases. */
+#ifndef MIND_THE_AST_CORPUS_PP_INNER_H
+#define MIND_THE_AST_CORPUS_PP_INNER_H
+
+#include <stdint.h>
+
+typedef int32_t Inner;
+
+#endif

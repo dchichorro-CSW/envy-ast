@@ -1,0 +1,13 @@
+/* One of the two declarations of record_value() the units of this group see: the
+   unit that includes this header first resolves the call in shared.hpp to it. */
+#ifndef MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_NARROW_H
+#define MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_NARROW_H
+
+#include <cstdint>
+
+namespace corpus
+{
+    void record_value(std::int32_t value);
+} // namespace corpus
+
+#endif /* MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_NARROW_H */

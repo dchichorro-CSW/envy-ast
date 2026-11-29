@@ -1,0 +1,42 @@
+################################################################################
+# Tests/CMakeLists.txt — the rule corpus
+#
+# Each corpus file declares the violations it expects with '//@ R###' markers on
+# the lines they belong to, and is one CTest case. The extension picks the
+# language and therefore the rule set: .c is MISRA C, .cpp is MISRA C++.
+################################################################################
+
+add_executable(mind_the_ast_tests
+    runner/test_runner.cpp)
+
+target_link_libraries(mind_the_ast_tests PRIVATE mind_the_ast_core)
+
+file(GLOB_RECURSE MIND_THE_AST_CORPUS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/corpus/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/corpus/*.cpp")
+
+foreach(case_file ${MIND_THE_AST_CORPUS})
+    # Whole-program cases live under corpus/system/<case>/ and are registered per
+    # directory below: analysed one translation unit at a time they could never
+    # produce the cross-file violation they exist to check.
+    if(case_file MATCHES "/corpus/system/")
+        continue()
+    endif()
+    file(RELATIVE_PATH case_name "${CMAKE_CURRENT_SOURCE_DIR}/corpus" "${case_file}")
+    add_test(NAME "corpus/${case_name}"
+             COMMAND mind_the_ast_tests "${case_file}")
+endforeach()
+
+# One CTest case per whole-program group: the directory is the unit, so all its
+# translation units are analysed together and the whole-program rules can fire.
+file(GLOB MIND_THE_AST_SYSTEM_CASES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/corpus/system/*")
+
+foreach(case_dir ${MIND_THE_AST_SYSTEM_CASES})
+    if(NOT IS_DIRECTORY "${case_dir}")
+        continue()
+    endif()
+    get_filename_component(case_name "${case_dir}" NAME)
+    add_test(NAME "corpus/system/${case_name}"
+             COMMAND mind_the_ast_tests "${case_dir}")
+endforeach()

@@ -1,0 +1,30 @@
+/*
+ * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 over a lambda passed where the parameter
+ * is not of pointer-to-function type. The parameter is what the standard's example reads as
+ * the object being assigned to, so a lambda converted to a pointer and then to bool, for a
+ * parameter of type bool or a function template instantiated with bool, lands nowhere the
+ * amplification names, and neither does one converted on to a pointer to void, which Clang
+ * accepts from a pointer to function as a Microsoft extension on this target.
+ */
+#include <cstdint>
+
+namespace corpus
+{
+void take_flag(bool flag);
+void take_address(const void* address);
+
+template <typename T>
+void take(T value)
+{
+    static_cast<void>(value);
+}
+
+void passes_elsewhere()
+{
+    const auto quiet = []() {};
+
+    take_flag(quiet);                       //@ R355 R348
+    take<bool>(quiet);                      //@ R355 R348
+    take_address(quiet);                    //@ R355
+}
+} // namespace corpus

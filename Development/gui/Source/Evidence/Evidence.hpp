@@ -1,0 +1,133 @@
+/*
+******************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: Evidence.hpp
+* Description: Asking the analyser for the compliance evidence, and handing the
+*              document it wrote to the system's own viewer.
+*
+* ----------------------------------------------------------------------------
+* Change history:
+* Date        | Author             | Change
+* 26.09.2026    Zaikin I.            Draft
+* 26.09.2026    Zaikin I.            No run while the last document cannot be deleted
+* 18.10.2026    Zaikin I.            The project's name, asked for like the rest
+* ****************************************************************************
+*/
+
+#pragma once
+
+#include <Analysis.hpp>
+#include <Palette.hpp>
+#include <Window.hpp>
+
+#include <filesystem>
+#include <string>
+
+namespace mind_the_ast::ui
+{
+    /*
+     *   The evidence report's two dialogs.
+     *
+     *   Owned by the intake screen, beside the run whose command line it
+     *   decides — the precedent the standard-and-plan window set — and asked
+     *   for from the project page, where the reader is when they want it.
+     */
+    class Evidence
+    {
+    public: // Asking
+        /**
+         * @brief Open the dialog that asks for the date, the issue, the project's
+         *        name and the revision.
+         *
+         * The four fields start empty every time.
+         *
+         * @param run What the run on screen was told, for what the dialog says
+         *            about how it was taken in.
+         */
+        void Ask(const Configuration& run);
+
+        /**
+         * @brief Draw that dialog, when it is open.
+         * @param dark   Whether the dark theme is active.
+         * @param window Host window, for the fixed-width face; may be null.
+         * @param run    The run to repeat, for the command it will be and the
+         *               plan it will be judged against.
+         * @param issue  Set to what the reader stated when they pressed Produce.
+         * @return true on the frame the reader asked for the run.
+         */
+        bool DrawAsk(bool dark, Window* window, const Analysis& run, EvidenceIssue& issue);
+
+    public: // Answering
+        /**
+         * @brief Say what an evidence run produced, and open the document if it did.
+         *
+         * Called once, when the run has finished or failed to start. The page
+         * has already been reloaded from what the run wrote by then, so the
+         * document opens over figures that are its own.
+         *
+         * @param run The run.
+         */
+        void Finished(const Analysis& run);
+
+        /**
+         * @brief Say that no run was started, because the last document is still there.
+         *
+         * Called instead of starting the run when `Analysis::ClearEvidence`
+         * answers no. Nothing of the run on screen has been touched by then.
+         *
+         * @param survivor The evidence file that could not be deleted.
+         */
+        void Refused(const std::filesystem::path& survivor);
+
+        /**
+         * @brief Draw that answer, while it is up.
+         * @param dark   Whether the dark theme is active.
+         * @param window Host window, for the fixed-width face; may be null.
+         */
+        void DrawOutcome(bool dark, Window* window);
+
+    private: // Checking what was typed
+        /**
+         * @brief Whether an issue number is one the analyser would take.
+         *
+         * Empty is allowed and means *not stated*. Otherwise the analyser's own
+         * reading: digits only, no leading zero, at most nine of them. Checked
+         * here only so that a typing slip is caught before the run rather than
+         * as a refused command; the analyser remains the one that decides.
+         *
+         * @param text What was typed.
+         * @return true when it may be passed.
+         */
+        static bool IssueNumber(const std::string& text);
+
+        /**
+         * @brief Open the document, and say how that went.
+         * @return true when the system took it.
+         */
+        bool OpenDocument();
+
+    private:                  // The question
+        bool asking  = false; ///< The dialog that asks is open.
+        bool imports = false; ///< The run was taken in as a .sln or .vcxproj.
+
+        std::string   subject;       ///< What was taken in, by its file name.
+        EvidenceIssue typed;         ///< What the reader has typed so far.
+        EvidenceIssue previewed;     ///< What `command` was built from.
+        std::string   command;       ///< The command it will run, verbatim.
+        bool          built = false; ///< Whether `command` has been built at all.
+
+    private:                  // The answer
+        bool showing = false; ///< The dialog that answers is open.
+        bool exists  = false; ///< A document was written.
+
+        Accent      accent = Accent::Idle; ///< How the headline is coloured.
+        std::string headline;              ///< What happened, in one sentence.
+        std::string detail;                ///< What the reader can do about it.
+        std::string opened;                ///< Whether the viewer took it, said.
+
+        std::filesystem::path document; ///< Where the PDF is, when it is.
+        std::filesystem::path log;      ///< Where the analyser's own words are.
+        std::filesystem::path blocking; ///< The earlier document nobody could delete.
+    };
+} // namespace mind_the_ast::ui

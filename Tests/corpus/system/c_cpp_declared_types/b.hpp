@@ -1,0 +1,20 @@
+/* The second unit's view, and it agrees — including the overload, which is a
+   different function rather than a second opinion about this one. */
+#ifndef MIND_THE_AST_C_CPP_DECLARED_TYPES_B_H
+#define MIND_THE_AST_C_CPP_DECLARED_TYPES_B_H
+
+#include <cstdint>
+
+namespace corpus
+{
+    std::int32_t measure();
+
+    char sized(char);
+
+    [[noreturn]] void halt();
+
+    std::int32_t guarded() noexcept;
+    std::int32_t reads();
+} // namespace corpus
+
+#endif /* MIND_THE_AST_C_CPP_DECLARED_TYPES_B_H */

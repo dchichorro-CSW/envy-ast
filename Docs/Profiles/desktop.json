@@ -1,0 +1,50 @@
+{
+  "$schema": "schema/profile-1.schema.json",
+  "name": "desktop",
+  "standard": "",
+  "agreed": {
+    "supplier": "",
+    "acquirer": "",
+    "date": ""
+  },
+
+  "recategorize": [
+    {
+      "guideline": "Dir 4.6",
+      "to": "Disapplied",
+      "rationale": "MISRA C. The directive asks that a project name the width and signedness of every arithmetic type it declares. On a hosted application the basic types are already fixed by the platform's data model, the standard library's own interfaces are declared in terms of them, and re-typing every declaration would put a cast at each library boundary — trading the risk the directive addresses for a larger one. Advisory in the standard, so disapplying it is permitted; a project that targets more than one data model should not disapply it."
+    },
+    {
+      "guideline": "Rule 6.9.2",
+      "to": "Disapplied",
+      "rationale": "MISRA C++. The C++ statement of the same requirement as Dir 4.6, disapplied for the same reason and with the same caveat. It reaches further in C++ than the C directive does, because the standard library's own interfaces — the container size type, the stream types, the character traits — are declared in terms of the basic types and appear in every translation unit that includes a header."
+    },
+    {
+      "guideline": "Rule 12.1",
+      "to": "Disapplied",
+      "rationale": "MISRA C. The rule asks that operator precedence be made explicit with parentheses rather than relied upon. On a codebase reviewed by developers who read C daily the added parentheses reduce rather than improve legibility, and the defect class the rule addresses is reached instead through the compiler's own precedence warnings. Advisory in the standard, so disapplying it is permitted."
+    },
+    {
+      "guideline": "Rule 8.0.1",
+      "to": "Disapplied",
+      "rationale": "MISRA C++. The C++ statement of the same requirement as Rule 12.1, disapplied for the same reason. Advisory in both standards, so the same instrument applies on both sides of a mixed project."
+    },
+    {
+      "guideline": "Rule 15.1",
+      "to": "Disapplied",
+      "rationale": "MISRA C. A hosted application acquires resources it has to release on every path out of a function — files, sockets, allocations, locks — and the established C answer is a forward jump to one cleanup block. The alternatives are nesting the success path a level deeper for each resource acquired, or repeating the cleanup at every exit, and both make a leaked resource more likely rather than less. The standard's own design puts the preference here, in an Advisory guideline, and the constraints that carry the risk in Rules 15.2 and 15.3, which are Required and stay enabled. Those two are what this disapplication rests on, and they are demonstrably live rather than assumed: on the two hosted reference builds they report 91 backward jumps and 79 jumps to a label in a block that does not enclose the goto."
+    },
+    {
+      "guideline": "Rule 9.6.1",
+      "to": "Disapplied",
+      "rationale": "MISRA C++. The C++ statement of the same requirement as Rule 15.1, disapplied for the same reason and resting on the same compensating control: Rules 9.6.2 and 9.6.3 are Required, stay enabled, and carry the two constraints that matter — a label in an enclosing block, and a forward jump only. Expect this one to cover very little on a codebase written to RAII, which reaches the cleanup problem through destructors instead: on the C++ reference build the guideline reports six findings, against 950 across the C pair."
+    },
+    {
+      "guideline": "Rule 11.5",
+      "to": "Disapplied",
+      "rationale": "MISRA C. The guideline exempts the pointer a standard memory-allocation function returns, converted immediately. A hosted application of any size does not call those functions directly: it wraps them, to account for its own memory, to route allocations to an arena, or to make the allocator injectable — and the moment it does, no call site is the immediate result of a standard allocation any more. The generic interfaces hosted C is built on take the same shape, their context and callback pointers being typeless by design. Advisory, so it is disapplied outright rather than deviated site by site, and the alignment concern the guideline raises is answered by the allocator's own contract, which returns storage aligned for any object type. The C++ statement of this requirement is Rule 8.2.6 and is Required, so it is not disapplied here — and it does not need to be, C++ having typed allocation of its own."
+    }
+  ],
+
+  "deviations": []
+}
