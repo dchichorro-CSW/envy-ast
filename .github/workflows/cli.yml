@@ -44,7 +44,9 @@ env:
 jobs:
   build-and-test:
     name: Build and test (Windows x64)
-    runs-on: windows-latest
+    # Visual Studio 2022, as the README states. windows-latest carries MSVC 14.52,
+    # which stops on Clang 22's own Diagnostic.h ("can't delete an incomplete type").
+    runs-on: windows-2022
     timeout-minutes: 120
 
     steps:
@@ -84,7 +86,7 @@ jobs:
           key: ${{ env.LLVM_PACKAGE }}
 
       - name: Configure
-        run: cmake -S Development/cli -B Development/cli/out
+        run: cmake -S Development/cli -B Development/cli/out -G "Visual Studio 17 2022" -A x64
 
       - name: Build
         run: cmake --build Development/cli/out --config Release --parallel
