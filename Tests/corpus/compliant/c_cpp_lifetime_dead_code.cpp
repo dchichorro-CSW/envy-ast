@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_dead_code.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: an object ended -- deleted, a union written through another
 // member, a reference left on a temporary, the frame about to go -- and then reached only
 // in code that never runs: a branch whose condition is false, a loop that never starts,

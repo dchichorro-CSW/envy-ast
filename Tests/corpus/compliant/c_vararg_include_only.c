@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_vararg_include_only.c
+* Description: Compliant case for MISRA C:2025 Rule 17.1 (R015).
+********************************************************************************
+*/
+
 /* R015: <stdarg.h> is included and nothing it declares is used. That was compliant under
    C:2012, which forbade only the features, and is not under C:2025, whose Rule 17.1 forbids
    the #include as well and marks it in its own example. Kept here, under its old name, as

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unwritten_member_guarded.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 compliant — MISRA C++:2023 Rule 11.6.2, the member-level clause, where a
  * member of the same aggregate decides whether the unwritten member is read. A tag or
  * a flag beside the value, tested before the value is used, is the ordinary way to

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_macro_parameters_not_distinct.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.4 (R066).
+********************************************************************************
+*/
+
 /* R066 non-compliant: one macro whose own two parameters agree for the first 63
    characters. An outright duplicate is a constraint violation the compiler rejects,
    so this is the only form of the defect that can reach a tool: two names that are

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_union_keyword_use.c
+* Description: Compliant case for MISRA C:2025 Rule 19.2 (R133).
+********************************************************************************
+*/
+
 /* R133 (19.2): the uses of a union that raise no finding of their own. A union this unit
    defines is reported once, at its definition, however often its name is written with
    the keyword afterwards -- a second finding at every use would bury the one that says

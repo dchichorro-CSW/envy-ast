@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_independent.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 over arguments whose parameter IS
  * overload-independent: no overload added elsewhere can change the call, so the argument
  * is judged by the ordinary clauses, as a variable's initializer is -- and widening a

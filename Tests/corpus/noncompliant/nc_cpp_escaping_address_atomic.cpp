@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_address_atomic.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
 // R343 (MISRA C++ Rule 6.8.3) non-compliant: the address of a local stored in an atomic
 // pointer that outlives it, written with Clang's C11 '_Atomic' accepted in C++ -- a namespace
 // variable '_Atomic( std::int32_t * )', one 'std::int32_t *_Atomic', a member of a static

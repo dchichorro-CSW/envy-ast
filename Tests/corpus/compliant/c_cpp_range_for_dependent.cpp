@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_range_for_dependent.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 11.6.1 (R401).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R401 compliant — MISRA C++:2023 Rule 11.6.1 and the loop variable of a range-based

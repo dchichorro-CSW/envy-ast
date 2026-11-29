@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_errno_straight_line.c
+* Description: Non-compliant case for R181, R182 and R183.
+********************************************************************************
+*/
+
 /* R181 (22.8), R182 (22.9) and R183 (22.10) in bodies that do mention errno -- which until
    2026-10-16 raised nothing at all, so every one of the standard's own examples passed. Read
    in order, one block at a time, each is certain: a call made before anything earlier names

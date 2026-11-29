@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_memcmp_array_struct.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 (Rule 21.16) non-compliant: arrays of structures and of unions compared byte by
    byte. An array is judged by its elements, and a structure's or a union's padding holds
    unspecified values, so two arrays whose members are all equal can still compare as

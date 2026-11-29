@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: cfg.h
+* Description: Header of the whole-program case c_unused_header_macros_used.
+********************************************************************************
+*/
+
 /* Read by both units. */
 #ifndef C_UNUSED_HEADER_MACROS_CFG_H
 #define C_UNUSED_HEADER_MACROS_CFG_H

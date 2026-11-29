@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp23_numeric_explicit_object.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
 //@std c++23
 /*
  * R352 — MISRA C++:2023 Rule 7.0.6 over a C++23 member function with an explicit object

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_first_clause_other.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: a first clause that sets an object other than the loop
    counter. The counter is the object the update clause steps and the condition tests,
    and the first clause is where it starts: here it starts wherever the code before the

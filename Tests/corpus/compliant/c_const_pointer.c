@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_const_pointer.c
+* Description: Compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 compliant: every pointer either already addresses a const-qualified type, or
    is one the amplification leaves alone — because something writes through it, or
    because it is copied into a pointer that could. */

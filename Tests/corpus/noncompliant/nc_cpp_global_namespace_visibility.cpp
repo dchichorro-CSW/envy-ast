@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_global_namespace_visibility.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.0.3 (R328).
+********************************************************************************
+*/
+
+/*
  * R328 non-compliant — MISRA C++:2023 Rule 6.0.3: the two clauses of its
  * amplification, and the one form of its main sentence that introduces a name
  * without declaring an entity.

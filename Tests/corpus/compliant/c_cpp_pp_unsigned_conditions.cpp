@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_unsigned_conditions.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 (C++ 7.0.5) compliant: conditional inclusions whose usual arithmetic conversions
  * make no negative value unsigned -- operands of one signedness, a non-negative operand
  * against an unsigned one (the first exception, every operand there being a constant),

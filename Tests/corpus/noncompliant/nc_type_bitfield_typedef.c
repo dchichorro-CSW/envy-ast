@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_type_bitfield_typedef.c
+* Description: Non-compliant case for MISRA C:2025 Rule 6.1 (R073).
+********************************************************************************
+*/
+
 /* R073 (6.1) non-compliant: bit-field types that leave the signedness to the
    implementation, written through a typedef or a macro. A typedef is permitted only
    where it names an appropriate type, and until 2026-10-17 every typedef was taken as

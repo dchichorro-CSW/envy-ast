@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.c
+* Description: Source file of the whole-program case c_defining_name_parameters.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) compliant, across units: the names defined with linkage --
    three external objects and a static one. */
 #include <stdint.h>

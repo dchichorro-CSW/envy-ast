@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_const_pointer_members.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 (8.13) non-compliant: pointers the object holds are read and only read -- tested,
    followed, copied into a pointer to const -- so the parameter could point at a
    const-qualified type on either reading of the rule. */

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_memory.cpp
+* Description: Non-compliant C++ case: memory.
+********************************************************************************
+*/
+
+/*
  * R456 / R457 / R459 / R465 / R466 / R467 / R468 / R476 non-compliant — MISRA
  * C++:2023 Rules 21.6.2, 21.6.3, 21.6.5, 23.11.1, 24.5.1, 24.5.2, 25.5.1 and
  * 28.6.4. Memory allocated and released by hand; a placement new, which hands the

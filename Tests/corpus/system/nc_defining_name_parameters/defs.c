@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.c
+* Description: Source file of the whole-program case nc_defining_name_parameters.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) non-compliant, across units: the names defined with linkage.
    Nothing here is at fault -- the rules report the reuse. */
 #include <stdint.h>

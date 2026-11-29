@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: fwd.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_class_key.
+********************************************************************************
+*/
+
 /* A forward declaration with the other class-key: one.cpp reads it before shared.hpp,
    which defines Node as a struct. The keyword of an elaborated specifier does not
    change the type it names. */

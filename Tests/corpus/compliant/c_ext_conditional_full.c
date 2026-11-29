@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ext_conditional_full.c
+* Description: Compliant case for MISRA C:2025 Dir 1.2 (R202).
+********************************************************************************
+*/
+
 /* R202 (Dir 1.2) compliant: the conditional operator written with all three of its
    operands, the Standard's form of what 'a ?: b' abbreviates -- and the abbreviation
    kept in a header the compiler treats as the implementation's, where it is the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_alloc.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.3 (R150).
+********************************************************************************
+*/
+
 /* R150 non-compliant: uses the Standard Library's dynamic memory allocation and
    deallocation functions, which Rule 21.3 forbids. */
 #include <stdlib.h>

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_handed_to_project.c
+* Description: Compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) compliant: a stream opened for reading is handed to a function of the
    project before the write, and such a function may reopen it for writing -- the first
    one here does. Since 2026-10-18, the user's decision, the read-only claim ends at such

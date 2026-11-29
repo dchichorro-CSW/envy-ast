@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_uninitialised.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 non-compliant — MISRA C++:2023 Rule 11.6.2. An object read before
  * anything has written to it. The C++ statement drops the "automatic storage
  * duration" that MISRA C Rule 9.1 carries, so the two share a detector and this

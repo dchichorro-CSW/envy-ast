@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_chained_designator.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.6 (R094).
+********************************************************************************
+*/
+
 /* R094 non-compliant: a designator naming an element inside a sub-object mixed with
    values given by position, which Rule 9.6 forbids — it is then ambiguous whether the
    next value continues inside the sub-object or resumes at the outer level. */

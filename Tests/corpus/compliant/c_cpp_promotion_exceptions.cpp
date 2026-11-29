@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_promotion_exceptions.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 (C++ 7.0.5) compliant by its two exceptions, both about a compile-time constant --
  * the language's constant expression, never "the compiler can fold it".
  *

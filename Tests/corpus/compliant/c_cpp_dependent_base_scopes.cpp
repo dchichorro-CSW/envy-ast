@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dependent_base_scopes.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3 where lookup stops before it reaches the
  * class scope, and where it never searches the class at all:
  *

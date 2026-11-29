@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_return_switch.c
+* Description: Non-compliant C case: return switch.
+********************************************************************************
+*/
+
 /* MISRA C:2025 categorises Rule 15.5 (a single point of exit) as **Disapplied** —
    the standard has withdrawn it, and Compliance 2020 §5.1 says violations of a
    disapplied guideline are disregarded altogether. R006's detector still exists, so

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_try_handler_returns.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 9.6.5 and 9.6.4 (R390, R389).
+********************************************************************************
+*/
+
+/*
  * R390 and R389 non-compliant — MISRA C++:2023 Rules 9.6.5 and 9.6.4 beside a try
  * statement whose handlers do not catch everything. The edge an uncaught exception
  * takes out of the function is not a return, and passing over it must not pass over

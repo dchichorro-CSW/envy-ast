@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unused_local_object.c
+* Description: Compliant case for MISRA C:2025 Rule 2.8 (R058).
+********************************************************************************
+*/
+
 /* R058 (2.8) compliant: every object in a block is referred to -- read, written, passed
    by address, named in sizeof or cast to void, each of which is a reference the
    definition cannot be deleted without breaking. An object with a cleanup function is

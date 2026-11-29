@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_invariant_interval.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.0.2 (R301).
+********************************************************************************
+*/
+
 // R301 non-compliant (C++ Rule 0.0.2): comparisons of one object with constants that settle
 // the answer between them.
 #include <cstdint>

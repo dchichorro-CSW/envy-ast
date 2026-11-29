@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shift_essential_width.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.2 (R044).
+********************************************************************************
+*/
+
 /* R044 (12.2) non-compliant: a shift amount not below the width of the left operand's
    ESSENTIAL type, which is what the rule names. `1u << 9u` is the shape of the rule's own
    example: one is eight bits wide. A sum of two uint8_t is still eight bits, a four-bit

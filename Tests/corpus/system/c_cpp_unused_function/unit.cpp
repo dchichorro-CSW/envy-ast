@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case c_cpp_unused_function.
+********************************************************************************
+*/
+
 /* R307 (0.2.4) compliant: every function whose visibility is limited is reached
    in one of the four ways the standard accepts — called from a member, called
    from a friend, address taken, or named in an unevaluated operand. */

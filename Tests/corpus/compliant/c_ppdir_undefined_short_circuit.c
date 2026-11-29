@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_undefined_short_circuit.c
+* Description: Compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 compliant: an identifier that is not defined, written where the controlling
    expression never evaluates it.
 

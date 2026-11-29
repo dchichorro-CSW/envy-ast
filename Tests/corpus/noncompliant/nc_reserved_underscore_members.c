@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_reserved_underscore_members.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (Rule 5.10) non-compliant: members whose names begin with an underscore -- of a
    structure, of a union, a bit-field, and a member of a structure declared in a block.
    A member is in its structure's name space and never at file scope, which is why the C

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_bit_operands.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.4 (R350).
+********************************************************************************
+*/
+
 /* R350 (7.0.4) compliant: every bitwise and shift operand is unsigned, and every
    constant shift count names a bit the left operand actually has.
 

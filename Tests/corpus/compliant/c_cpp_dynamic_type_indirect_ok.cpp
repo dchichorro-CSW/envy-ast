@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dynamic_type_indirect_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.1.1 (R417).
+********************************************************************************
+*/
+
+/*
  * R417 compliant — MISRA C++:2023 Rule 15.1.1 where a constructor calls a member
  * that does not use the object's dynamic type every time it runs:
  *

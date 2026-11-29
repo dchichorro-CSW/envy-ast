@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_preprocessor.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: one definition that two units compile alike, where only the
    preprocessor's own text says which unit compiled it.
 

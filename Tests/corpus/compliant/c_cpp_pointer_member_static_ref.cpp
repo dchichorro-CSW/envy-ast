@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_member_static_ref.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.9.1 (R374).
+********************************************************************************
+*/
+
 // R374 (C++ 8.9.1) compliant: members that are not part of the object they are named
 // through. A static data member is one object however many instances name it, so
 // '&a.count' and '&b.count' are the same address, and elements of a static array

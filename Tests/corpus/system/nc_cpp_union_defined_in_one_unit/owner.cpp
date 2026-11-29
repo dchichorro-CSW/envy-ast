@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: owner.cpp
+* Description: Source file of the whole-program case nc_cpp_union_defined_in_one_unit.
+********************************************************************************
+*/
+
 #include "handle.hpp"
 
 namespace corpus

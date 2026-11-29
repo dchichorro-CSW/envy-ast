@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_locale_string_write.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.19 (R166).
+********************************************************************************
+*/
+
 /* R166 (21.19) non-compliant: a write into characters the library owns -- through a
    character pointer of the locale structure localeconv returned, even from a pointer to a
    const structure, or through the string getenv or strerror returned. Assignment, compound

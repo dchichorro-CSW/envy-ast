@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_internal.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: definitions two units compile differently that are not one
    entity at all.
 

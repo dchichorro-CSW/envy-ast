@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_reserved_library_scope.c
+* Description: Compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (5.10) compliant: names the library declares, used where the rule does not reach
    them. 'tm' is a tag there, and reserved only as a tag, so an object called 'tm'
    reuses nothing; a block-scope object called 'free' and a parameter called 'time'

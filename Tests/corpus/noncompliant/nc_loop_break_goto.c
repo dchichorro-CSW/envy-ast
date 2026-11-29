@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_loop_break_goto.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.4 (R005).
+********************************************************************************
+*/
+
 /* R005 non-compliant: a loop left by both a break and a goto. */
 static int walk(int n);                     //@ R207 R207
 static int walk(int n)                      //@ R207 R207

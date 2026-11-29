@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_function_decay_explicit.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 where the conversion is written out or
  * lands in an object of pointer-to-function type, the forms of the standard's own
  * example and their neighbours:

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_file_pointer.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 — MISRA C++:2023 Rule 30.0.2 and a stream built over a C stream, the Microsoft
  * library's extension. The buffer then works through the FILE's own position, which the
  * C library's fflush after an output -- the guideline's note -- and fseek position, so a

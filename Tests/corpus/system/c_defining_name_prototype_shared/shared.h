@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.h
+* Description: Header of the whole-program case c_defining_name_prototype_shared.
+********************************************************************************
+*/
+
 /* A header two units share, with a function type and prototypes whose parameters repeat
    one another's names and the names the definitions give their own parameters. A
    parameter has no linkage, so a name it shares with another parameter reuses nothing

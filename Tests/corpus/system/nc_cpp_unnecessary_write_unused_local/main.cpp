@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.cpp
+* Description: Source file of the whole-program case nc_cpp_unnecessary_write_unused_local.
+********************************************************************************
+*/
+
 /* R302 (C++ 0.1.1) beside R304 (C++ 0.2.1). A local named nowhere after its declaration
    is an unused variable, Rule 0.2.1's subject, which R304 reports; its initialization is
    not reported again under Rule 0.1.1. The guideline's own example marks the same line

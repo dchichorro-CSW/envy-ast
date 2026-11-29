@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_incr_separate.c
+* Description: Compliant case for MISRA C:2025 Rule 13.3 (R118).
+********************************************************************************
+*/
+
 /* R118 compliant: MISRA's own suggested rewrite. The non-compliant expression
    'a = ++b + c--' becomes three statements, each carrying one side effect — which
    is also the shape a reader can follow. */

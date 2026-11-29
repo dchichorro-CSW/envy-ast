@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_ppdir_defined_unexpanded.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 19.1.3 (R441).
+********************************************************************************
+*/
+
+/*
  * R441 compliant -- MISRA C++:2023 Rule 19.1.3, the twin of MISRA C Rule 20.9:
  * identifiers a controlling expression evaluates that are #define'd although the
  * preprocessor leaves them unreplaced. See c_ppdir_defined_unexpanded.c.

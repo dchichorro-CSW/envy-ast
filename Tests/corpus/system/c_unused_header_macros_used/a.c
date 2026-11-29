@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case c_unused_header_macros_used.
+********************************************************************************
+*/
+
 /* R055 (2.5) compliant, asked of the program's headers -- the directive below asks for
    it, as 'mind-the-ast analyse --unused-header-macros' does.
 

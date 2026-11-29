@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.h
+* Description: Header of the whole-program case nc_tentative_in_header.
+********************************************************************************
+*/
+
 /* R087: this header *defines* the object rather than declaring it — a file-scope
    object with neither an initializer nor 'extern' is a tentative definition, so
    every source file that includes the header creates its own copy. The program

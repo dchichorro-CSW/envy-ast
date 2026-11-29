@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_library_effects.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, a predicate whose persistent side
  * effect is a call of the library's own that the library clause says modifies its object
  * -- the reading R472-D2, built for this rule and Rule 8.14.1 alike. Every other call in

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case c_macro_definition_used.
+********************************************************************************
+*/
+
 #include "counter.h"
 
 DEFINE_COUNTER( g_macro_shared )                  //@ R088

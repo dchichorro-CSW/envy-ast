@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_basic_numeric_type.c
+* Description: Compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) compliant: every object is declared with a typedef that states width and
    signedness.
 

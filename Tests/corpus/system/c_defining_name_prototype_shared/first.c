@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: first.c
+* Description: Source file of the whole-program case c_defining_name_prototype_shared.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) compliant, across units: defines g_low, clamp and apply_filter,
    whose parameters are named as their prototypes name them. */
 #include <stdint.h>

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_lambda_census.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: a lambda's body that ends an object one of the enclosing
 // function's variables names, and then reaches it through that variable -- where code
 // outside the body may give the variable a new value or the union a new member first:

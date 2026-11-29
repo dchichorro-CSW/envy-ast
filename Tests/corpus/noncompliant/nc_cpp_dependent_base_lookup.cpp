@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_base_lookup.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3, the shapes and verdicts of the
  * standard's own example in mind-the-ast's code. Reader<T> derives from Store<T>, which
  * depends on T, so where Reader is defined Store is not searched and an unqualified name

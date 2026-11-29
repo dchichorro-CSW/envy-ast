@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_return_without_value.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.4 (R018).
+********************************************************************************
+*/
+
 /* R018 (Rule 17.4, MANDATORY) — the guideline's second clause: a return that carries no
    expression, in a function that has a return type.
 

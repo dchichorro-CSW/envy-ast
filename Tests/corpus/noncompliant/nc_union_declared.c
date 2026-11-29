@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_declared.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.2 (R133).
+********************************************************************************
+*/
+
 /* R133 non-compliant: unions. Nothing in the language records which member
    currently holds a valid value, and reading a member other than the one last
    written gives a value that is unspecified or implementation-defined depending on

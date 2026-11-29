@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_destroyed_once.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: an object destroyed by name that its scope does not
 // destroy again on an object whose lifetime is over. A class whose destructor does
 // nothing reads and writes nothing when its scope ends; an object is created in the

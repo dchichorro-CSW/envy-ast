@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnamed_namespace_alternatives.hpp
+* Description: Companion header of c_cpp_unnamed_namespace_alternatives.cpp.
+********************************************************************************
+*/
+
+/*
  * R397 compliant — what a header may hold instead. A named namespace, an inline
  * function, a function template and a class with its members written in the body all
  * give every including translation unit the same entity, which is exactly what an

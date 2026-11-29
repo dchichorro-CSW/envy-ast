@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_shadowing_scopes_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.1 (R334).
+********************************************************************************
+*/
+
+/*
  * R334 compliant — MISRA C++:2023 Rule 6.4.1. Each name below is declared again
  * further on, and none of the later declarations hides it, because the first is in
  * no scope that encloses the second:

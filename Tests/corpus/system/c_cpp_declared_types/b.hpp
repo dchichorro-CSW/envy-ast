@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.hpp
+* Description: Header of the whole-program case c_cpp_declared_types.
+********************************************************************************
+*/
+
 /* The second unit's view, and it agrees — including the overload, which is a
    different function rather than a second opinion about this one. */
 #ifndef MIND_THE_AST_C_CPP_DECLARED_TYPES_B_H

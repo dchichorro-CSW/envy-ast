@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_library_pointer_const.c
+* Description: Compliant case for MISRA C:2025 Rule 21.19 (R166).
+********************************************************************************
+*/
+
 /* R166 compliant: every pointer the library hands back is held in a pointer to a
    const-qualified type, so nothing in the program can write through it. */
 #include <locale.h>

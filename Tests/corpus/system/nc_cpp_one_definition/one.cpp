@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case nc_cpp_one_definition.
+********************************************************************************
+*/
+
 #include "one.hpp"
 
 namespace corpus

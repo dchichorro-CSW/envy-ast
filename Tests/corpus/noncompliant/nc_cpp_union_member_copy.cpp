@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_union_member_copy.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.18.1 (R376).
+********************************************************************************
+*/
+
 // R376 (C++ 8.18.1) non-compliant: a copy from one member of a union to a different
 // member, and memcpy over a range of an array onto that same range. C++ names any copy
 // between two different members of one union, with no exception for members of one

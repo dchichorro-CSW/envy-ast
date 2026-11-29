@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_obsolescent_c90.c
+* Description: Compliant case for MISRA C:2025 Rule 1.5 (R050).
+********************************************************************************
+*/
+
 /* R050 (1.5) compliant in C90: the rule applies to C99 and later, and C90 is not asked.
    A storage class written second and a program's own 'bool' were reported in a C90 unit
    until 2026-10-17 -- and in C90 'bool', 'true' and 'false' are not even the library's,

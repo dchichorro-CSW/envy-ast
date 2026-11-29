@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_scope_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: a pointer or a view given a loan of an object inside a block,
 // where nothing reaches that object once the block has ended. The pointer is given another
 // value before the block ends; the object is static; the use is inside the block; only

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.h
+* Description: Header of the whole-program case c_defining_name_other_kinds.
+********************************************************************************
+*/
+
 /* The interface of defs.c, and a function the program declares and never defines --
    a name that defines nothing, which the rules do not ask about. */
 #ifndef C_DEFINING_NAME_OTHER_KINDS_DEFS_H

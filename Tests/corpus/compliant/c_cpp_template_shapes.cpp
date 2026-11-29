@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_template_shapes.cpp
+* Description: Compliant C++ case: template shapes.
+********************************************************************************
+*/
+
+/*
  * Compliant. Every shape here was reported by a MISRA C++ detector before the
  * spdlog reference build was added, and every one of them is correct code:
  *

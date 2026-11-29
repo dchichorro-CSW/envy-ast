@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_compound_duplicate.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 (9.4) non-compliant: a compound literal is an initializer, and a value it names
    twice is lost exactly as one in a declaration's list would be. Until 2026-10-16 the rule
    was asked of a declaration's initializer only, so none of these was reported. Each

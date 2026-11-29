@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.h
+* Description: Header of the whole-program case nc_unused_header_macros.
+********************************************************************************
+*/
+
 /* Read by both units; each place is one finding however many units read it. */
 #ifndef NC_UNUSED_HEADER_MACROS_SHARED_H
 #define NC_UNUSED_HEADER_MACROS_SHARED_H

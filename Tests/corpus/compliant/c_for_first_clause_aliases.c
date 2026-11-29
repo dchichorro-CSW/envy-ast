@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_first_clause_aliases.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) compliant: a first clause that stores through a pointer into the
    loop counter written another way -- '*a' for 'a[ 0 ]', 'c->pos' for '( *c ).pos' --
    or into a counter of static storage through a pointer of its type. The identity of

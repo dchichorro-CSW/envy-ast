@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_assigned_temporary.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: a reference bound to what an assignment to a temporary
 // hands back. The assignment returns the temporary itself, and the temporary is destroyed
 // at the end of the declaration, so the reference dangles from the moment it exists and

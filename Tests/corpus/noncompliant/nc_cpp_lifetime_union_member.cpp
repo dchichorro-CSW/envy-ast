@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_union_member.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: a union a block owns, written through one member and
 // then read through another whose bytes hold no object of the type read -- the member
 // read has not begun its lifetime. The standard's own shape comes first, an int32_t

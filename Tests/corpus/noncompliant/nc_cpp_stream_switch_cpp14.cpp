@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_switch_cpp14.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
 //@std c++14
 /*
  * R478 — MISRA C++:2023 Rule 30.0.2 before C++17, which orders neither the operands of

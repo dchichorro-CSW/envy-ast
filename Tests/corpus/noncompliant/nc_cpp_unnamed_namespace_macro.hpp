@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnamed_namespace_macro.hpp
+* Description: Companion header of nc_cpp_unnamed_namespace_macro.cpp.
+********************************************************************************
+*/
+
+/*
  * R397 non-compliant — MISRA C++:2023 Rule 10.3.1 through a macro. The namespace is
  * opened by a macro and the macro is expanded in the header, so the header contains
  * an unnamed namespace however indirectly it was written.

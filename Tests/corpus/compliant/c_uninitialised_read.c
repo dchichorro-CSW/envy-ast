@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_uninitialised_read.c
+* Description: Compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
 /* R089 compliant: every read of an automatic object happens after something has set it.
    These are the shapes a naive "declared without an initialiser" check would report and
    that the dataflow pass must not — which is why the rule delegates to an analysis that

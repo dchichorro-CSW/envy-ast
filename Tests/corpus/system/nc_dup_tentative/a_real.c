@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a_real.c
+* Description: Source file of the whole-program case nc_dup_tentative.
+********************************************************************************
+*/
+
 /* R040: a real definition of state here, and a tentative definition in b_tent.c.
    A tentative definition becomes an external definition, so this is two. */
 extern int state;   //@ R088 R207

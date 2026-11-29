@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_resource_lost.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.1 (R174).
+********************************************************************************
+*/
+
 /* R174 (22.1) non-compliant: a resource taken from the library and lost. Four shapes the rule
    did not see until 2026-10-16: an acquisition behind an explicit conversion; a result
    dropped where it is taken, or only compared and then dropped; a stream given to its

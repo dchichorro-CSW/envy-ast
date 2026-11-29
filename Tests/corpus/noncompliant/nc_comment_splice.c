@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_comment_splice.c
+* Description: Non-compliant case for MISRA C:2025 Rule 3.2 (R060).
+********************************************************************************
+*/
+
 /* R060 non-compliant: line comments continued by splicing.
 
    Splicing happens in translation phase 2, before comments are recognised at all, so

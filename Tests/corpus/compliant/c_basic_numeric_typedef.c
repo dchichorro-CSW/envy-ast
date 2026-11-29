@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_basic_numeric_typedef.c
+* Description: Compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) compliant: typedefs a basic type may appear in, and those it does not
    appear in at all. A name that states the width it fixes is the vehicle the directive
    asks for; an abstract type defined through one of those needs no width of its own;

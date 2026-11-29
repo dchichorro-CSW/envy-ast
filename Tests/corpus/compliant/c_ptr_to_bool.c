@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_to_bool.c
+* Description: Compliant case for MISRA C:2025 Rule 11.11 (R113).
+********************************************************************************
+*/
+
 /* R113 (11.11) compliant: a pointer tested against null explicitly, and the Boolean that
    comparison yields passed, stored and returned instead of the pointer. */
 #include <stdbool.h>

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp20_numeric_paren_init.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R352 — MISRA C++:2023 Rule 7.0.6 over C++20's parenthesised aggregate initialization,

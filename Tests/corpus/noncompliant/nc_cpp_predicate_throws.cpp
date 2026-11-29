@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_throws.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, a predicate that raises an exception
  * which leaves it -- the fourth persistent side effect of the standard's glossary, and
  * the reading R472-D1. A throw no try block of the body encloses, in a lambda and in a

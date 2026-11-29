@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: other.c
+* Description: Source file of the whole-program case c_defining_name_other_kinds.
+********************************************************************************
+*/
+
 /* Members, parameters, a function type's parameter, enumeration constants and labels
    that repeat each other freely: none of them has linkage, and none takes a name that
    defines something with linkage. One member is named like a function the program only

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_function_decay_callbacks.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 over a function passed as a callback.
  * Each argument below initializes a parameter of pointer-to-function type, which the
  * standard's own example counts as an assignment to an object of that type: a free

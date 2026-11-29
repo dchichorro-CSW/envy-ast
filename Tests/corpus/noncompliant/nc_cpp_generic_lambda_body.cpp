@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_generic_lambda_body.cpp
+* Description: Non-compliant C++ case: generic lambda body.
+********************************************************************************
+*/
+
+/*
  * Non-compliant — what a generic lambda's body does, asked of each specialization of its
  * call operator, as a function template's instantiations are asked. Until 2026-10-19 a
  * generic lambda was asked only the moved-from walk: each lambda below was reported by

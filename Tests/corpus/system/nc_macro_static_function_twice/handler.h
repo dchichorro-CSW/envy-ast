@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: handler.h
+* Description: Header of the whole-program case nc_macro_static_function_twice.
+********************************************************************************
+*/
+
 /* A macro that writes a function's prototype and its definition, both at the one place
    it is expanded -- with internal linkage, so each unit that expands it defines a
    function of its own under one name, which Rule 5.9 asks not to do. The fact kept for

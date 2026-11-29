@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_sizeof_no_side_effect.c
+* Description: Compliant case for MISRA C:2025 Rule 13.6 (R121).
+********************************************************************************
+*/
+
 /* R121 compliant: the operand of sizeof names an object or a type and computes
    nothing. Reading a volatile object is the rule's stated exception — the operand
    is not evaluated, so the read does not happen and nothing is lost.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_shared_library_buffer.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 25.5.3 (R470).
+********************************************************************************
+*/
+
 /* R470 (25.5.3): a pointer into the library's own storage, used after a second
    call that may have rewritten it.
 

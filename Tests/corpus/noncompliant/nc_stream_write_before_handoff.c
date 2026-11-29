@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_write_before_handoff.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) non-compliant: the read-only claim ends at a call of the project the stream
    is handed to, and these writes come before any such call could run -- written ahead of
    it outside any loop, in a loop the call is not in, or in a function whose call hands on

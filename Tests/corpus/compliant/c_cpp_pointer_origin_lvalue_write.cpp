@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_origin_lvalue_write.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 8.7.2 and 8.9.1 (R373, R374).
+********************************************************************************
+*/
+
 // R373 and R374 (C++ 8.7.2, 8.9.1) compliant: a pointer written through the lvalue an
 // increment or a compound assignment produces. In C++ '++p' and 'p += 1' are lvalues
 // that name p itself, so assigning to one, or binding a reference to one and assigning

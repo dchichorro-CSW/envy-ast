@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_deep_copies.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1 read deeply (73.5): a pointer the object
  * holds, or a pointer into one of its arrays, copied into a pointer to non-const and
  * written through, or walked by a range-based for whose variable writes through each

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_signal.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.5 (R152).
+********************************************************************************
+*/
+
 /* R152 non-compliant: includes and uses the signal handling facility, which
    Rule 21.5 forbids. */
 #include <signal.h>          //@ R152

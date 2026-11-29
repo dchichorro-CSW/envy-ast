@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_parameters.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1, parameters. The value a caller passes
  * may go unobserved, but replacing it before anything reads it, on every path, is
  * reported where it is replaced -- once per place that does it. A loop whose first test

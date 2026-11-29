@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shapes.hpp
+* Description: Header of the whole-program case nc_cpp_parameter_names.
+********************************************************************************
+*/
+
 /* R412 (13.3.3): a parameter given two different names across the declarations
    of one function, or renamed on the way down a hierarchy.
 

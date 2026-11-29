@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_address_compares.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1: the address of a reference parameter is
  * only compared, or converted explicitly to a pointer to const, so nothing is written
  * through it and the target could be const. The address is followed to where it lands since

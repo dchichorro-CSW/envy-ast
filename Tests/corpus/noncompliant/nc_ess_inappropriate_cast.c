@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_inappropriate_cast.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.5 (R100).
+********************************************************************************
+*/
+
 /* R100 non-compliant: casts to an essential type category the value has no business
    reaching (Rule 10.5). Three shapes: a number cast to an enumeration, which can produce
    a value the enumeration does not name; an arbitrary number cast to a Boolean, which

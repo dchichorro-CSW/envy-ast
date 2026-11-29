@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unwritten_aggregate.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 - MISRA C++:2023 Rule 11.6.2: the shapes C does not have, and two that
  * cost a false positive before a line of this was written.
  *

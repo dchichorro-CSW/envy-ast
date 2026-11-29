@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: reuse.c
+* Description: Source file of the whole-program case nc_defining_name_other_kinds.
+********************************************************************************
+*/
+
 /* The reuses, in name spaces the rules name and which until 2026-10-17 the whole-program
    facts did not hold: a member, a parameter of a definition, an enumeration constant and
    a label. Each takes a name that defines an object with external linkage in defs.c. A

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case c_defining_name_parameters.
+********************************************************************************
+*/
+
 /* Parameters of a prototype nothing defines (defs.h and user.h), of a function type, and
    of the function type of a definition's own parameter, each given a name nothing in the
    program defines with linkage. Since 2026-10-18 these parameters are compared like any

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case c_defining_name_prototype_nolinkage.
+********************************************************************************
+*/
+
 /* A local named like the prototype parameters, a function type's parameters named like a
    member and a block-scope static, and the objects defs.c defines read from here, so
    that each is used beyond its own file. */

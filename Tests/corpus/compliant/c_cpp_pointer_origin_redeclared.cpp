@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_origin_redeclared.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 8.9.1 and 8.7.2 (R374, R373).
+********************************************************************************
+*/
+
 // R374 and R373 (C++ 8.9.1, 8.7.2) compliant: pointers into one array that is declared
 // more than once. A static data member is declared in its class and defined outside
 // it, and an array at namespace scope may be declared before it is defined; a constant

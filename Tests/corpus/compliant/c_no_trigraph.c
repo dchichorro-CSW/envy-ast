@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_no_trigraph.c
+* Description: Compliant case for MISRA C:2025 Rule 4.2 (R062).
+********************************************************************************
+*/
+
 /* R062 compliant: question marks that do not form a trigraph, and the digraphs the
    rule explicitly permits.
 

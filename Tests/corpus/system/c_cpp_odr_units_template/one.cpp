@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case c_cpp_odr_units_template.
+********************************************************************************
+*/
+
 #include "shared.hpp"
 
 namespace corpus

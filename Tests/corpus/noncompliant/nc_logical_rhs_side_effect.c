@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_logical_rhs_side_effect.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.5 (R120).
+********************************************************************************
+*/
+
 /* R120 non-compliant: the right-hand operand of && or || carries a persistent side
    effect. That operand is evaluated only when the left one has not already settled
    the answer, so a modification written there happens on some paths and not on

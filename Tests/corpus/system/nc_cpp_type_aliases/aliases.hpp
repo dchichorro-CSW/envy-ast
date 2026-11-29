@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: aliases.hpp
+* Description: Header of the whole-program case nc_cpp_type_aliases.
+********************************************************************************
+*/
+
 /* R345 (6.9.1): one entity whose declarations spell its type through different
    aliases.
 

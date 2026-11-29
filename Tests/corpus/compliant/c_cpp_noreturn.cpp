@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_noreturn.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 9.6.4 (R389).
+********************************************************************************
+*/
+
+/*
  * R389 compliant — MISRA C++:2023 Rule 9.6.4. The three ways the standard says a
  * function may honour [[noreturn]]: it throws on every path, it loops forever,
  * or it ends the program.

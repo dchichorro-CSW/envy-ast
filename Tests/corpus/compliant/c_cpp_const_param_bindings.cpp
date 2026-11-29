@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_param_bindings.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1, exception 2 and the modification clause
  * reached through C++'s bindings. A pointer handed to a parameter of type `T * const &` lands
  * in a pointer to non-const all the same -- the standard containers take their elements

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_precedence_explicit.c
+* Description: Compliant case for MISRA C:2025 Rule 12.1 (R114).
+********************************************************************************
+*/
+
 /* R114 compliant: the groupings the rule leaves alone, and the ones it asks to be
    written out.
 

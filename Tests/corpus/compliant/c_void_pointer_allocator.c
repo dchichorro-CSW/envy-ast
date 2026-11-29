@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_void_pointer_allocator.c
+* Description: Compliant case for MISRA C:2025 Rule 11.5 (R108).
+********************************************************************************
+*/
+
 /* R108 (11.5) compliant: the pointer an allocator returns, turned into an object pointer
    IMMEDIATELY -- exception 2. The Standard guarantees what malloc, calloc,
    realloc and aligned_alloc return is aligned for any object, so the conversion loses

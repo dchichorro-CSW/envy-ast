@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_file_open_conflict.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.3 (R176).
+********************************************************************************
+*/
+
 /* R176 (22.3) — one file open for reading and for writing at the same time, through two
    streams the same block opens.
 

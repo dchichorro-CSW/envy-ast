@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_switch_label_after_case.c
+* Description: Compliant case for MISRA C:2025 Rule 16.1 (R008).
+********************************************************************************
+*/
+
 /* R008 compliant (Rule 16.1): an ordinary label written after a case label, inside the
    clause, labels a statement of that clause's statement list, which the grammar allows. */
 #include <stdint.h>

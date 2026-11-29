@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_escaping_address.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 compliant — MISRA C++:2023 Rule 6.8.3. Each assignment here stores an
  * address in an object that dies no later than what it points at.
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_include_linkage.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.1 (R135).
+********************************************************************************
+*/
+
 /* R135 non-compliant: the includes of nc_ppdir_include_linkage.h follow the tokens of a
    linkage specification, written in the `#ifdef __cplusplus` arm of a header meant for
    both languages -- the idiom three ways.

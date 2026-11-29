@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_nested_block.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: an address stored where it outlives its object, in two
    shapes the rule names and the detector had not reached. A member, or an element, of an
    object with static storage duration is that object's storage, so it outlives every

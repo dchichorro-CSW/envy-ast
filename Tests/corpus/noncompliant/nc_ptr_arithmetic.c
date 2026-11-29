@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_arithmetic.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.4 (R125).
+********************************************************************************
+*/
+
 /* R125 non-compliant: +, -, += and -= applied to a pointer. Subscript syntax says
    which object is addressed and by how much; an advanced pointer does not. */
 static void walk(unsigned char *p, int n);  //@ R207 R207

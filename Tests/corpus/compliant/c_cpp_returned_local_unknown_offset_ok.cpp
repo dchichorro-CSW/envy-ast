@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_local_unknown_offset_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, an address moved by an amount mind-the-ast cannot
  * compute where the address is not the frame's: a pointer parameter, a static array, a
  * static local array, a local pointer variable's value, a member array of the object a

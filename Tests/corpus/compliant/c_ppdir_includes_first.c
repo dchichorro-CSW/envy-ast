@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_includes_first.c
+* Description: Compliant case for MISRA C:2025 Rule 20.1 (R135).
+********************************************************************************
+*/
+
 /* R135 compliant: every #include is preceded only by comments and other
    preprocessing directives, so the file's dependencies are visible in one place.
 

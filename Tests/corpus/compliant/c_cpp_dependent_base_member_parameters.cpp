@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dependent_base_member_parameters.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3 and the parameters of a member template.
  * A member function template's parameters, a member class template's, and a generic
  * lambda's are declared inside the class: lookup finds them before it reaches the class

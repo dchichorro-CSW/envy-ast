@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_condition_operators.c
+* Description: Compliant case for MISRA C:2025 Rule 20.8 (R142).
+********************************************************************************
+*/
+
 /* R142 compliant: controlling expressions built with operators that come out as 0 or 1.
 
    The last two hold what the evaluation must get right to stay silent: the right

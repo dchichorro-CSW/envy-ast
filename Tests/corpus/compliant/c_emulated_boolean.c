@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_emulated_boolean.c
+* Description: Compliant case for MISRA C:2025 Rules 14.4, 10.1 and 10.3 (R030, R096, R098).
+********************************************************************************
+*/
+
 /* R030/R096/R098 compliant: a project that emulates a Boolean type, with the analyser
    told which typedef that is. C90 has no Boolean type and C99's 'bool' is a <stdbool.h>
    macro rather than a keyword, so a bare-metal project defines its own -- and nothing in

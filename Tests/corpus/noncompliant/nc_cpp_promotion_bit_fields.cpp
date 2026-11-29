@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_promotion_bit_fields.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5 over bit-fields, which the standard reads as the
  * smallest integer type of their signedness that holds every value they can hold.
  *

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_stream_one_way.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 compliant — MISRA C++:2023 Rule 30.0.2, file streams used in one direction: only
  * written, through insertions and members; only read; and read with queries between the
  * reads, then repositioned before a write.

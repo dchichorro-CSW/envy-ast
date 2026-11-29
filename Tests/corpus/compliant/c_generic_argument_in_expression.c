@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_generic_argument_in_expression.c
+* Description: Compliant case for MISRA C:2025 Rules 23.1 and 23.2 (R194, R195).
+********************************************************************************
+*/
+
 /* R194 / R195 compliant: the macro's argument is expanded *into* the controlling
    expression rather than being the whole of it.
 

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case c_name_unique.
+********************************************************************************
+*/
+
 #include "shared.h"
 
 int beta_perimeter(void)   //@ R207

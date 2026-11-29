@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_macro_undef_before_define.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.5 (R055).
+********************************************************************************
+*/
+
 /* R055 (2.5) non-compliant: an #undef counts as using a macro only where it removes a
    definition in force. The header included first removes two names nothing has defined
    yet, and this file removes a third the same way before defining it -- the shape of

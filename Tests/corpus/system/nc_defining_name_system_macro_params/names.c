@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: names.c
+* Description: Source file of the whole-program case nc_defining_name_system_macro_params.
+********************************************************************************
+*/
+
 /* The names defined with linkage that names.h reuses, and a local named 'data' that a
    vendor macro declares with the name this file gives it -- reported under Rule 5.8 and,
    as it hides the external 'data', under Rule 5.3 (R065). */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_given_value_not_between.c
+* Description: Compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) compliant: a stream opened for reading is given a value, and a function of
    the project it is handed to may reopen it for writing -- this one does -- on some way to
    the write that the value does not stand on. The value is given before the call; in the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_address_atomic.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: the address of a local stored in, or returned as, an atomic
    pointer, which holds the address as a plain pointer does -- a static '_Atomic( int32_t * )',
    a static 'int32_t *_Atomic', a member of a static structure, the caller's atomic pointer

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_guard.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 19.2.1 (R442).
+********************************************************************************
+*/
+
+/*
  * R442 non-compliant — MISRA C++:2023 Rule 19.2.1. Two headers guard themselves
  * with the same identifier, so the second is skipped in its entirety and its
  * declarations go missing with nothing to report it. Only the first header's type

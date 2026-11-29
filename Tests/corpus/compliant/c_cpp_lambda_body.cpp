@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lambda_body.cpp
+* Description: Compliant C++ case: lambda body.
+********************************************************************************
+*/
+
+/*
  * Compliant — lambdas whose bodies do nothing the rules that read a body report, now that
  * a lambda is asked them: a capture by reference written and one by copy read, which are
  * no parameters; unnamed parameters of a callback and a [[maybe_unused]] one; a reference

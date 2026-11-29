@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_thread_lifecycle.c
+* Description: Non-compliant case for R187, R192 and R193.
+********************************************************************************
+*/
+
 /* R187 (22.14), R192 (22.19) and R193 (22.20).
 
    R187: a mutex or condition variable this unit uses and never initialises. Such an

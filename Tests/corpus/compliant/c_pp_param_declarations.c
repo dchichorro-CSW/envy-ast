@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_param_declarations.c
+* Description: Compliant case for MISRA C:2025 Rule 20.7 (R141).
+********************************************************************************
+*/
+
 /* R141 compliant: macro parameters that are types and declared names, in the shapes
    a header that generates declarations writes -- every one of them reported when the
    rule began to read project headers on 2026-10-16, and found by the review of that

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_forms.cpp
+* Description: Compliant C++ case: preprocessor forms.
+********************************************************************************
+*/
+
+/*
  * R436 / R438 / R450 / R452 compliant, with a guard for each exception:
  *
  *  - A constexpr function replaces what would have been a function-like macro,

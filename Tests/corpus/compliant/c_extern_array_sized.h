@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_extern_array_sized.h
+* Description: Companion header of c_extern_array_sized.c.
+********************************************************************************
+*/
+
 /* Declarations for c_extern_array_sized.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

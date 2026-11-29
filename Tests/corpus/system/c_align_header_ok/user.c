@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case c_align_header_ok.
+********************************************************************************
+*/
+
 /* A second translation unit that shares the object the header declares. Without
    this, shared_grid is defined and never referenced, and 8.7 would rightly ask why
    it has external linkage at all. */

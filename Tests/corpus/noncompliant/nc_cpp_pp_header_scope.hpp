@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_header_scope.hpp
+* Description: Companion header of nc_cpp_pp_header_scope.cpp.
+********************************************************************************
+*/
+
 // Companion header for nc_cpp_pp_header_scope.cpp.
 #ifndef NC_CPP_PP_HEADER_SCOPE_HPP
 #define NC_CPP_PP_HEADER_SCOPE_HPP

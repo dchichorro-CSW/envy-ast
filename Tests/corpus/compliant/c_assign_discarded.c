@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_assign_discarded.c
+* Description: Compliant case for MISRA C:2025 Rule 13.4 (R119).
+********************************************************************************
+*/
+
 /* R119 compliant: every assignment here is written for its effect and its value
    goes nowhere. The positions that discard a value are all covered — a statement
    in a block, the initialising and updating clauses of a for statement, the left

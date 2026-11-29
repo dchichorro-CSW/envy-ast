@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_incr_two_counters.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.3 (R118).
+********************************************************************************
+*/
+
 /* R118 non-compliant: two increments in one full expression. Each is a side
    effect the other does not cause, and the order in which the two take effect is
    left to the compiler. The copy loop is the classic shape.

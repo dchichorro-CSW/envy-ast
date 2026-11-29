@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_ellipsis.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.2.11 (R369).
+********************************************************************************
+*/
+
+/*
  * R369 non-compliant — MISRA C++:2023 Rule 8.2.11, an argument passed through an
  * ellipsis whose type cannot survive it.
  *

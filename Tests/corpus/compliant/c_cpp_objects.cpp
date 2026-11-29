@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_objects.cpp
+* Description: Compliant C++ case: objects.
+********************************************************************************
+*/
+
+/*
  * Compliant for the object, enumeration and class rules above, and a guard for
  * each of the exceptions they carry:
  *

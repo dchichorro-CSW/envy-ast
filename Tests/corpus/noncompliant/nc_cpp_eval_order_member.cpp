@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_eval_order_member.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
 // R313 non-compliant (C++ Rule 4.6.1): the arguments of a call are indeterminately
 // sequenced, and the operands of '+' unsequenced, so a member or an object reached through a
 // pointer that one of them modifies and the other reads is not ordered.

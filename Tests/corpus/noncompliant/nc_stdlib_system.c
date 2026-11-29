@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_system.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.21 (R168).
+********************************************************************************
+*/
+
 /* R168 non-compliant: hands a command to the execution environment through the
    Standard Library, which Rule 21.21 forbids. */
 #include <stdlib.h>

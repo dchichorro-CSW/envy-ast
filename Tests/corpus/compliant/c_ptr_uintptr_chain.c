@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_uintptr_chain.c
+* Description: Compliant case for MISRA C:2025 Rules 11.4 and 11.6 (R107, R109).
+********************************************************************************
+*/
+
 /* R107 (11.4) and R109 (11.6) compliant: a pointer held in intptr_t or uintptr_t,
    which both rules except, whichever name the program gives that type. A project's
    `typedef uintptr_t address_t;` IS uintptr_t -- C says so -- and the exception is

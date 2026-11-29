@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lambda_pointer_parameters.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 over a lambda passed to a parameter of
  * pointer-to-function type. The standard's example counts a function handed to such a
  * parameter as an assignment to an object of that type, and a lambda converted to the

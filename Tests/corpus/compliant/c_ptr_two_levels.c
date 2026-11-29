@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_two_levels.c
+* Description: Compliant case for MISRA C:2025 Rule 18.5 (R126).
+********************************************************************************
+*/
+
 /* R126 compliant: two pointer declarators applied consecutively is the limit Rule
    18.5 sets, and it is not exceeded. A pointer applied to a function's return type
    is not consecutive with the one that makes it a function pointer, so the common

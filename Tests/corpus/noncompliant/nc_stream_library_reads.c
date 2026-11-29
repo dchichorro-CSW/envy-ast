@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_library_reads.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) non-compliant: a stream opened for reading is handed to Standard Library
    functions before the write -- functions that only read through it, ask after it,
    position it, or close it. None of them can reopen it, so the read-only claim stands at

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: chain.h
+* Description: Header of the whole-program case nc_recursion_three_units.
+********************************************************************************
+*/
+
 /* R016 non-compliant (Rule 17.2): a cycle of three functions, one in each of three units.
    The function that only enters the cycle is not in it and is not reported. */
 #ifndef MIND_THE_AST_CORPUS_CHAIN_H

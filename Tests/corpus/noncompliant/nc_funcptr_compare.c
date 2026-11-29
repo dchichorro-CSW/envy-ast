@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_funcptr_compare.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.12 (R025).
+********************************************************************************
+*/
+
 /* R025 non-compliant: two bare function names compared as pointer values. */
 static void left(void);
 static void left(void) {}

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stdlib_own_sort.c
+* Description: Compliant case for MISRA C:2025 Rule 21.9 (R156).
+********************************************************************************
+*/
+
 /* R156 compliant: a sort written out in the project, with no call back into user
    code through a library function — what Rule 21.9 asks for in place of qsort. */
 #include <stddef.h>

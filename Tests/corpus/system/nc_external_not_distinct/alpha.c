@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.c
+* Description: Source file of the whole-program case nc_external_not_distinct.
+********************************************************************************
+*/
+
 /* R063: two objects with external linkage whose names agree for the first 31
    characters — as many as a C99 implementation is obliged to treat as significant.
    Each file compiles alone; only the whole program shows that the linker may be

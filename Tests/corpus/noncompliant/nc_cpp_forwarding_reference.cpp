@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_forwarding_reference.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.2 (R474).
+********************************************************************************
+*/
+
+/*
  * R474 non-compliant — MISRA C++:2023 Rule 28.6.2, a forwarding reference handed on
  * without std::forward, and the verdicts the standard's own example gives, one shape to
  * a function: a forwarding reference named as it stands calls the lvalue overload

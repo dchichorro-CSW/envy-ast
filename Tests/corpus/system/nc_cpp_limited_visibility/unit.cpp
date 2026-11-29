@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case nc_cpp_limited_visibility.
+********************************************************************************
+*/
+
 /* R304 (0.2.1) / R306 (0.2.3): an entity with limited visibility that nothing in
    the translation unit ever names.
 

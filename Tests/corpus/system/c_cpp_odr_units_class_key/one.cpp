@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case c_cpp_odr_units_class_key.
+********************************************************************************
+*/
+
 #include "fwd.hpp"
 #include "shared.hpp"
 

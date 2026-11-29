@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: regs.h
+* Description: Header of the whole-program case c_type_used_in_macro.
+********************************************************************************
+*/
+
 /* R053 / R054 / R058 compliant, and a permanent guard against a false positive found
    on a vendor board-support layer.
 

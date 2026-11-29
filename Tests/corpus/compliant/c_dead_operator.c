@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_dead_operator.c
+* Description: Compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (Rule 2.2) — the shapes that look like a discarded operator and are not one.
 
    Three of them are the reason the detector cannot simply report every expression statement

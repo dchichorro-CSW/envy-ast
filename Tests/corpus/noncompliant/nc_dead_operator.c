@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dead_operator.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (Rule 2.2) — an operation whose result is discarded, sitting on top of a
    sub-expression that does something.
 

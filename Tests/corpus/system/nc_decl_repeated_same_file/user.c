@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case nc_decl_repeated_same_file.
+********************************************************************************
+*/
+
 #include "twice.h"
 #include "before.h"
 

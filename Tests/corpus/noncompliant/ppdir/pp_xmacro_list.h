@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: pp_xmacro_list.h
+* Description: Header included by nc_dir_guard_not_taken.c.
+********************************************************************************
+*/
+
 /* Support file for nc_dir_guard_not_taken.c: an X-macro list, read once per use with
    the entry macro defined by the file that includes it. The opening test only refuses
    a use with no entry macro. */

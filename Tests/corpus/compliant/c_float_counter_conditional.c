@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_float_counter_conditional.c
+* Description: Compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 compliant (Rule 14.1): a step taken only on some iterations is not taken on each, and
    an object whose address leaves the loop can be changed in a way nothing here can see; and
    MISRA's own compliant example, where the floating value does not change in the loop. */

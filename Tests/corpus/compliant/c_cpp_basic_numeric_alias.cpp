@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_basic_numeric_alias.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.9.2 (R346).
+********************************************************************************
+*/
+
 // R346 (C++ Rule 6.9.2) compliant: C++ lets any type alias be defined with a standard
 // integer type -- its first exception says nothing of the name -- so the C-only check of
 // a typedef's name does not reach a C++ unit.

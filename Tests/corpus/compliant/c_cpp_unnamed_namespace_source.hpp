@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnamed_namespace_source.hpp
+* Description: Companion header of c_cpp_unnamed_namespace_source.cpp.
+********************************************************************************
+*/
+
+/*
  * R397 compliant — the header declares through a named namespace and contains no
  * unnamed namespace of any kind.
  */

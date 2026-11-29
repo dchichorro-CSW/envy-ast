@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_flexible_array.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.7 (R128).
+********************************************************************************
+*/
+
 /* R128 non-compliant: declares a flexible array member, which Rule 18.7 forbids —
    the member has no size of its own, so sizeof measures something other than what
    the code appears to ask for and structure assignment copies none of the array. */

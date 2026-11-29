@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: v1.c
+* Description: Source file of the whole-program case nc_align_value.
+********************************************************************************
+*/
+
 /* Aligns cache to 16; v2.c declares the same external object aligned to 8 — a
    different alignment for one object. The finding reports at the definition. */
 extern _Alignas(16) int cache[8];   //@ R088 R207

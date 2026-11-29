@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_block_completes.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: a nested block that some path completes, coming out where
    the pointer outside it still holds the address of the block's object. An if with no
    else, a switch with no default or with a break of its own, and a loop with a break

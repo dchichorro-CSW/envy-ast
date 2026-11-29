@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escape_terminated.c
+* Description: Compliant case for MISRA C:2025 Rule 4.1 (R061).
+********************************************************************************
+*/
+
 /* R061 compliant: every octal and hexadecimal escape is terminated, either by the
    end of its own literal or by the start of another escape.
 

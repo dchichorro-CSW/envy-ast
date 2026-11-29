@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_shift_standard_type.c
+* Description: Compliant C case: essential type shift standard type.
+********************************************************************************
+*/
+
 /* Appendix D.7.4, the category half: a shift whose left operand is not essentially
    unsigned has the STANDARD type, which promotion makes int -- essentially signed. Each
    result below is stored in a signed object of int's width, so Rule 10.3 has nothing to

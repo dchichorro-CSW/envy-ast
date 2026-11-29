@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_handoff_later.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) non-compliant: the call of the project that ends the read-only claim is
    written after the write, outside every loop the write is in and in a function with no
    label, so it cannot have run when the write is made -- in a branch taken afterwards, in

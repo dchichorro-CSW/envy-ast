@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: walker.hpp
+* Description: Header of the whole-program case nc_cpp_recursion_members.
+********************************************************************************
+*/
+
 // R368 non-compliant (C++ Rule 8.2.10): member functions and namespace-scope functions
 // that call each other, one of each pair in each unit.
 #ifndef MIND_THE_AST_CORPUS_WALKER_HPP

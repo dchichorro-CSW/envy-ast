@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_declared_array.h
+* Description: Companion header of c_declared_array.c.
+********************************************************************************
+*/
+
 /* Declarations for c_declared_array.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

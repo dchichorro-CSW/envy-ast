@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api.h
+* Description: Header of the whole-program case c_decl_once_per_unit.
+********************************************************************************
+*/
+
 /* R041 (8.5) compliant: each external identifier declared once, in the header, and the
    file that defines it including that header without repeating anything. A conditional
    that declares one of two alternatives is still one declaration per unit, and a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_destroyed_unreached.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: an object destroyed by name whose scope is never left
 // while it is over, read past three ways Clang's graph says a scope is left that the
 // program cannot take, or past code the rule cannot follow. Each was reported until

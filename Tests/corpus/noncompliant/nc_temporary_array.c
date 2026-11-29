@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_temporary_array.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.9 (R130).
+********************************************************************************
+*/
+
 /* R130 non-compliant: an array that is part of a value rather than of a declared
    object. Such an array has temporary lifetime, so a pointer obtained from it
    expires almost at once and writing through it modifies storage with no

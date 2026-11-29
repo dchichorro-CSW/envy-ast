@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_compound_literal_full.c
+* Description: Compliant case for MISRA C:2025 Rules 9.2 and 9.3 (R090, R091).
+********************************************************************************
+*/
+
 /* R090 (Rule 9.2) and R091 (Rule 9.3) compliant: compound literals initialized whole and
    braced -- an array given every element, an array whose size is its list, an array of
    structures with a brace per structure, and a structure holding a structure. */

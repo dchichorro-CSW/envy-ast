@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compare_copied_string.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.14 (R161).
+********************************************************************************
+*/
+
 /* R161 (21.14) non-compliant: a character array the same block has just copied a string into
    -- with strcpy, strcat or sprintf -- compared with memcmp. The array holds a null-terminated
    string at that point, and the comparison runs on past the terminator into whatever the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_const_macro_small.c
+* Description: Non-compliant case for MISRA C:2025 Rule 7.6 (R081).
+********************************************************************************
+*/
+
 /* R081 non-compliant: INT8_C, UINT8_C, INT16_C and UINT16_C. A constant built by one of them
    is narrower than int, so it is promoted to int the moment it is used — the macro does not
    give the width its name suggests, and arithmetic on it happens at int precision regardless. */

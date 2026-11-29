@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_enum_to_arith.c
+* Description: Compliant case for MISRA C:2025 Rule 10.5 (R100).
+********************************************************************************
+*/
+
 /* R100 compliant: reading an enumerated value as a number. Rule 10.5 names the cast's
    *destination* -- a cast to an enumeration can produce a value the enumeration does not
    name -- so the reverse direction is permitted, and the standard gives a cast of an

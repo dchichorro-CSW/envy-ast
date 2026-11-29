@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_fenv.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.12 (R159).
+********************************************************************************
+*/
+
 /* R159 non-compliant: includes and uses the floating-point environment, which
    Rule 21.12 forbids. */
 #include <fenv.h>            //@ R159

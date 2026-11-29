@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: file1.c
+* Description: Source file of the whole-program case nc_defining_name_reused.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9): the standard's own example, split across two files.
 
    file1.c defines the names. Nothing here is at fault -- the rule reports the *reuse*,

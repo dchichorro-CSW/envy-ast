@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_member_counter.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 compliant (Rule 14.2): a structure member as the loop counter, and an array element
    in the same place; the body reads the counter and never writes it. */
 #include <stdint.h>

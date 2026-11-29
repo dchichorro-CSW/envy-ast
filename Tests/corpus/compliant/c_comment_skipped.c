@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_comment_skipped.c
+* Description: Compliant case for MISRA C:2025 Rules 3.1 and 3.2 (R059, R060).
+********************************************************************************
+*/
+
 /* R059 R060 compliant: comments in excluded regions that open nothing and continue
    nothing -- the exceptions the rule grants hold there as they hold in live code. */
 #include <stdint.h>

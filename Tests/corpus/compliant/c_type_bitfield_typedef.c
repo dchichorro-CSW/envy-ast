@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_type_bitfield_typedef.c
+* Description: Compliant case for MISRA C:2025 Rule 6.1 (R073).
+********************************************************************************
+*/
+
 /* R073 (6.1) compliant: bit-field types whose signedness is written down, whether
    directly, through a macro, or at the end of a chain of typedefs -- and the exact-width
    types of <stdint.h>, which the library defines with the sign they name. */

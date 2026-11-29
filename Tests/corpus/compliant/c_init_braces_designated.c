@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_braces_designated.c
+* Description: Compliant case for MISRA C:2025 Rule 9.2 (R090).
+********************************************************************************
+*/
+
 /* R090 (9.2) compliant: every sub-object either braced, or reached by a designator that
    names a scalar inside it (exception 3). Which sub-object a positional value lands in is
    decided by the designators before it, and `{ .s = { 1, 2 }, 3 }` gives the 3 to the

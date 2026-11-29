@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_braced_bindings.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's second exception through a braced
  * initializer: the object is bound to a reference to non-const written with braces -- a
  * local, a member of an aggregate, a member in a constructor's initializer list, the

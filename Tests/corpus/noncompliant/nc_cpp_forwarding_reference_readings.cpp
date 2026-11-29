@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_forwarding_reference_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.2 (R474).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R474 non-compliant — MISRA C++:2023 Rule 28.6.2, and the shapes passed over by a

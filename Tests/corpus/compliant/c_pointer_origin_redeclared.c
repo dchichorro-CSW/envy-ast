@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pointer_origin_redeclared.c
+* Description: Compliant case for MISRA C:2025 Rules 18.3 and 18.2 (R124, R123).
+********************************************************************************
+*/
+
 /* R124 and R123 (18.3, 18.2) compliant: two pointers into one array that is declared
    more than once. The header declares the pool and a constant pointer to its end; this
    file defines the pool, and a function redeclares a table at block scope. Each

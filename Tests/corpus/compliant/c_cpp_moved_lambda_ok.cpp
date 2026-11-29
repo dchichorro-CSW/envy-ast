@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_moved_lambda_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 compliant — MISRA C++:2023 Rule 28.6.3 where an object that may have been moved
  * from is named but not used:
  *

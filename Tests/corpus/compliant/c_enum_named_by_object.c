@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_enum_named_by_object.c
+* Description: Compliant case for MISRA C:2025 Rules 10.4 and 10.1 (R099, R096).
+********************************************************************************
+*/
+
 /* R099 (Rule 10.4) / R096 (Rule 10.1) — an enumeration with no tag and no typedef name
    that is nevertheless a NAMED enumerated type, because it is used in the definition of
    an object.

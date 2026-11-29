@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shift_byte.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.2 (R044).
+********************************************************************************
+*/
+
 /* R044 non-compliant: a byte (8-bit essential type) shifted by 8 exceeds its
    width; cast it to a wider type before shifting. */
 static unsigned combine(unsigned char hi, unsigned char lo); //@ R207 R207 R207

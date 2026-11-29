@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_shapes.c
+* Description: Compliant C case: initializer shapes.
+********************************************************************************
+*/
+
 /* R090 / R091 / R093 / R094 compliant: every sub-object initializer is braced, every
    array is initialized in full, sized arrays carry their designators, and designated
    and positional forms are not mixed. The exceptions the rules allow are exercised

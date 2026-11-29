@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: aliases.hpp
+* Description: Header of the whole-program case c_cpp_type_aliases.
+********************************************************************************
+*/
+
 /* R345 (6.9.1) compliant: every declaration of an entity spells its types
    through the same alias, and the one pair that differs differs only by a
    top-level qualifier — which is not part of the type and not part of the rule. */

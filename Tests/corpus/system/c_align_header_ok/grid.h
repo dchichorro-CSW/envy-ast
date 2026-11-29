@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: grid.h
+* Description: Header of the whole-program case c_align_header_ok.
+********************************************************************************
+*/
+
 /* Declares shared_grid with an explicit alignment; the definition matches it. */
 #ifndef MIND_THE_AST_CORPUS_GRID_H
 #define MIND_THE_AST_CORPUS_GRID_H

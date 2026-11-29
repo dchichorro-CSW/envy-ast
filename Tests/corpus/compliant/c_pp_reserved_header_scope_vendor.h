@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_reserved_header_scope_vendor.h
+* Description: Header included by c_pp_reserved_header_scope.c.
+********************************************************************************
+*/
+
 /* A vendor's header, made a system header the way a compiler's search path would make
    it -- everything after the pragma is the implementation's. */
 #ifndef C_PP_RESERVED_HEADER_SCOPE_VENDOR_H

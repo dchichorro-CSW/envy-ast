@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_incomplete_implicit.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.2 (R105).
+********************************************************************************
+*/
+
 /* R105 (11.2) non-compliant: a pointer to an incomplete type converted where the language
    needs no cast for it -- to a generic pointer in an initialiser, an argument and a
    return -- and to the integer types meant for holding a pointer, which Rule 11.4 excepts

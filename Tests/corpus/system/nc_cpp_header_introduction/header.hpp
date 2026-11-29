@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: header.hpp
+* Description: Header of the whole-program case nc_cpp_header_introduction.
+********************************************************************************
+*/
+
 /* R337 (6.5.1): an entity with external linkage that no header introduces.
 
    The point is not tidiness. External linkage says another translation unit may

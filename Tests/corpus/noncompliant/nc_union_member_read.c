@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_member_read.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.3 (R134).
+********************************************************************************
+*/
+
 /* R134 (19.3) — a union member read that is not the member last written.
 
    Which member last held a value depends on the path control took and on every function

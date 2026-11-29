@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unscoped_enum_value.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.2.3 (R396).
+********************************************************************************
+*/
+
 /* R396 (10.2.3) compliant.
 
    Only scoped enumerations here, and that is forced rather than chosen: Rule

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_partial_subobjects.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.3 (R091).
+********************************************************************************
+*/
+
 /* R091 (9.3) non-compliant: an array SUB-OBJECT partly initialised -- a row of a
    matrix, an array member of a structure, a row a left-out brace filled -- and the
    exception 1 forms that are not '{ 0 }': '{ 0U }' and '{ '\0' }' are other values that

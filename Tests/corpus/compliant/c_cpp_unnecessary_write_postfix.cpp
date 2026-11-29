@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_postfix.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1 and a postfix increment whose value is used,
  * where the value it writes is read afterwards: by the next pass of a loop that observes
  * the object -- the loop clause taking the last pass's write as observed -- by a read

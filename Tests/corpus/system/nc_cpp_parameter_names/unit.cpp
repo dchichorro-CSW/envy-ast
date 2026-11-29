@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case nc_cpp_parameter_names.
+********************************************************************************
+*/
+
 #include "shapes.hpp"
 
 namespace corpus

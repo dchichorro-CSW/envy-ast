@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_thread_object_storage.h
+* Description: Companion header of nc_thread_object_storage.c.
+********************************************************************************
+*/
+
 /* Declarations for nc_thread_object_storage.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

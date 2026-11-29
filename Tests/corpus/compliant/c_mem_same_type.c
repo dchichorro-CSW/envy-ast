@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_mem_same_type.c
+* Description: Compliant case for MISRA C:2025 Rules 21.15 and 21.16 (R162, R163).
+********************************************************************************
+*/
+
 /* R162 / R163 compliant: both pointers address the same type, and that type is one
    a byte-by-byte comparison means something for — MISRA's own compliant example is
    a header of essentially unsigned bytes.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shadow_system_macro.c
+* Description: Compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 (5.3) compliant: a system header's macros declare a parameter and two block-scope
    objects with names this file's statics already use -- 'count' and 'index'. The names
    are spelled in the system header, so they are the library's, as everything a system

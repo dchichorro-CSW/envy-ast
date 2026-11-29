@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_identifier_is_macro.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.5 (R067).
+********************************************************************************
+*/
+
 /* R067 non-compliant: identifiers that are not distinct from a macro name this unit
    defines. Three shapes, and the second is the one the rule goes out of its way to
    cover.

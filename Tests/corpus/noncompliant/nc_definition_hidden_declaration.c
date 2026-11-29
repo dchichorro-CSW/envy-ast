@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_definition_hidden_declaration.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.4 (R042).
+********************************************************************************
+*/
+
 /* R042 (8.4) non-compliant: a definition whose only earlier declaration was at BLOCK
    scope, inside another function. That declaration went out of scope with its block, so
    none is visible where the definition stands -- the rule's title -- and nothing checks

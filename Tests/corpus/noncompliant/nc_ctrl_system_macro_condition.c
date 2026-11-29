@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ctrl_system_macro_condition.c
+* Description: Non-compliant C case: control system macro condition.
+********************************************************************************
+*/
+
 /* R028/R029/R030/R072 non-compliant: statements and a declaration the project writes itself,
    with a system header's macros inside them. The loop is the project's, so its condition
    and its clauses are the project's to make compliant whatever macros spell them -- and a

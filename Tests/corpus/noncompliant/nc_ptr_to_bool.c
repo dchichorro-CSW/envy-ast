@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_to_bool.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.11 (R113).
+********************************************************************************
+*/
+
 /* R113 (11.11) non-compliant: a pointer converted to bool, the first of the implicit
    comparisons with null the amplification lists. In C it is the one that leaves a
    conversion behind -- initialising, passing or returning a _Bool from a pointer, or the

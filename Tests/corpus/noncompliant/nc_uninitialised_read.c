@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_uninitialised_read.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
 /* R089 non-compliant: an object with automatic storage duration read before anything
    has set it. The value is indeterminate, and where the type has a trap representation
    the read itself is undefined rather than merely unpredictable.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_dir_guard_reincluded.c
+* Description: Compliant case for MISRA C:2025 Dir 4.10 (R210).
+********************************************************************************
+*/
+
 /* R210 (Dir 4.10) compliant: a guarded header included twice -- the second time its own
    guard is what skips it, which is the guard working -- and a header whose own guard is
    distinct but which tests, inside it, a macro another header defined. Neither is a

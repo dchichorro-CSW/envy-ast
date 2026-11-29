@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_define_defined_header.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 non-compliant: the operator that tests whether a macro is defined, defined and
    undefined in a project header -- nc_pp_define_defined_header.h, where both findings
    are. The compiler refuses both directives and the refusal is read on the diagnostic

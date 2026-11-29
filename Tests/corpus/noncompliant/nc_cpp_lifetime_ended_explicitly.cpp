@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_ended_explicitly.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: an object a block ends explicitly -- delete, delete[],
 // free, std::destroy_at or a destructor called by name -- and then reaches again through
 // the same variable. The standard's own two shapes are first, written afresh: a

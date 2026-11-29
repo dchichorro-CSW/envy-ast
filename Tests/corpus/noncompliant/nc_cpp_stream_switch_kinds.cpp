@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_switch_kinds.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 non-compliant — MISRA C++:2023 Rule 30.0.2 across the kinds of file stream and of
  * operation. A wide file stream; a file buffer used directly; a value written after a
  * read with format manipulators before it, reported at the value and not at hex or setw,

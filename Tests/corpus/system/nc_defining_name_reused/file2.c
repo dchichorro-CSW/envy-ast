@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: file2.c
+* Description: Source file of the whole-program case nc_defining_name_reused.
+********************************************************************************
+*/
+
 /* The reuses. Each name below already defines something with linkage in file1.c. */
 
 extern void baz(void);   //@ R088

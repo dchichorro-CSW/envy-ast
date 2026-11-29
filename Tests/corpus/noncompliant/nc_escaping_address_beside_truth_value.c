@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_address_beside_truth_value.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: the address of a local returned or stored as an address --
    as a pointer to its type, to void and to const, as an array that decays, in a static
    pointer, in the caller's pointer through a parameter and in a pointer of an enclosing

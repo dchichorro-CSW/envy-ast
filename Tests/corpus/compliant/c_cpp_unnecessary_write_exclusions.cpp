@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_exclusions.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1, what is not asked. A try block's handler
  * may read a value set before a call that throws, and the graph has no edge to show it,
  * so an object mentioned in a handler, or declared outside a try block and mentioned in

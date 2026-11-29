@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_macro_alias.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.3 (R150).
+********************************************************************************
+*/
+
 /* R150 non-compliant: a macro standing in for a forbidden function is still a use
    of it — the rule forbids expanding a macro of that name. Nothing survives into
    the AST here (the expansion calls a project function), so this case exists only

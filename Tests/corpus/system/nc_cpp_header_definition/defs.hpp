@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.hpp
+* Description: Header of the whole-program case nc_cpp_header_definition.
+********************************************************************************
+*/
+
 /* R333 (6.2.4): a header that implements a non-inline entity with external
    linkage. Include it in two translation units and every such definition is
    duplicated — the one-definition rule is broken, and the behaviour is undefined.

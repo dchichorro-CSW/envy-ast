@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp23_numeric_static_operators.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
 //@std c++23
 /*
  * R352 (C++ 7.0.6) compliant: C++23's static call and subscript operators, given

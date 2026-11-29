@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_delimited_param.c
+* Description: Compliant case for MISRA C:2025 Rule 20.7 (R141).
+********************************************************************************
+*/
+
 /* R141 compliant: every parameter whose expansion forms an expression is delimited,
    and one that is not an expression at all.
 

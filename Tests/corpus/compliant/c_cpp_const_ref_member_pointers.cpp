@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_member_pointers.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's third exception through a pointer to
  * member: a member named by `->*` or `.*` is written, or a member function that is not
  * const is called through one, so the object is modified and its type cannot be const.

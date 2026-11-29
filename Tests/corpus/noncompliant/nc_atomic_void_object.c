@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_atomic_void_object.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.10 (R112).
+********************************************************************************
+*/
+
 /* R112 non-compliant: the atomic qualifier applied to void.
  *
  * Answered from Clang's own diagnostic rather than from the tree: the recovered

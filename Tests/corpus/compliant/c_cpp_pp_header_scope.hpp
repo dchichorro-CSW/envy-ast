@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_header_scope.hpp
+* Description: Companion header of c_cpp_pp_header_scope.cpp.
+********************************************************************************
+*/
+
 // Companion header for c_cpp_pp_header_scope.cpp.
 // A URI's slashes are permitted in a comment: https://example.org/misra/5.7.1
 #ifndef C_CPP_PP_HEADER_SCOPE_HPP

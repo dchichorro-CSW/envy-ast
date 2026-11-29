@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.cpp
+* Description: Source file of the whole-program case nc_cpp_cond_branch_included.
+********************************************************************************
+*/
+
+/*
  * R440 non-compliant — MISRA C++:2023 Rule 19.1.2, which names #else and #elif in its
  * own title: a branch written in a header included between an #if and its #endif in
  * this file. See the C group nc_cond_branch_included for the reasoning. The headers are

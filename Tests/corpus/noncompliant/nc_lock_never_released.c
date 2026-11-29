@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_lock_never_released.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.16 (R189).
+********************************************************************************
+*/
+
 /* R189 (22.16) — a mutex this unit locks and nothing in it ever unlocks.
 
    The rule asks for an unlock on every path out of the locked region, which needs flow

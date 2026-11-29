@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_thread_object_static.h
+* Description: Companion header of c_thread_object_static.c.
+********************************************************************************
+*/
+
 /* Declarations for c_thread_object_static.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

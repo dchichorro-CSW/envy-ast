@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_ref_qualifier_subobjects.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.4 (R344).
+********************************************************************************
+*/
+
+/*
  * R344 non-compliant — MISRA C++:2023 Rule 6.8.4, a member handing back part of its
  * own object without a ref-qualifier.
  *

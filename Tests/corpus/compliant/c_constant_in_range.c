@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_constant_in_range.c
+* Description: Compliant case for MISRA C:2025 Rule 12.4 (R115).
+********************************************************************************
+*/
+
 /* R115 compliant: constant expressions whose value fits the unsigned type they are
    computed in, and arithmetic the rule does not reach.
 

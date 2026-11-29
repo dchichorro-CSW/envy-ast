@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_through_parameter.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: stores through a pointer parameter that leave nothing dangling,
    and a parameter that no longer addresses the caller's object. An address of an object
    with static storage duration outlives every caller, a pointer value passed in is the

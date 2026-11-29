@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_scoped_source.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: the address of an object of a NESTED block stored where it
    outlives the object -- through a pointer parameter into the caller's object, and into an
    object with static storage duration. Such an object ends with its block, before the

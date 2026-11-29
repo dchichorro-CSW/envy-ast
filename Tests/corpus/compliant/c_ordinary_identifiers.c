@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ordinary_identifiers.c
+* Description: Compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 compliant: ordinary names, and the case the rule deliberately leaves alone.
 
    The identifiers the Standard's library clause defines are reserved at file scope only

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_simple_for.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 9.5.1 (R384).
+********************************************************************************
+*/
+
+/*
  * R384 compliant — MISRA C++:2023 Rule 9.5.1.
  *
  * A simple legacy for statement: one integer counter declared and initialized in

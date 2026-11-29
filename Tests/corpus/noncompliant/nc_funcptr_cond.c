@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_funcptr_cond.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.12 (R025).
+********************************************************************************
+*/
+
 /* R025 non-compliant: a bare function name tested as a truth value. It also
    trips R030 (14.4 — a function pointer is not essentially Boolean) and R029
    (14.3 — a function's address is always non-null, so the test is invariant). */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_defined_identifier.c
+* Description: Compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 compliant: every identifier in a controlling expression is defined where the
    condition is evaluated, or is the operand of 'defined', which cannot require the
    name to exist — that is what the operator is for.

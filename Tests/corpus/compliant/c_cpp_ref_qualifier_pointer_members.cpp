@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_ref_qualifier_pointer_members.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.4 (R344).
+********************************************************************************
+*/
+
+/*
  * R344 compliant — MISRA C++:2023 Rule 6.8.4 and what a pointer member leads to.
  *
  * The rule asks for ref-qualification only where a return expression designates

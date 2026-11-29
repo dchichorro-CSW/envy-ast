@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: graph.h
+* Description: Header of the whole-program case c_recursion_acyclic.
+********************************************************************************
+*/
+
 /* R016 compliant (Rule 17.2): calls that join and part again without ever returning to
    where they started, across two units. */
 #ifndef MIND_THE_AST_CORPUS_GRAPH_H

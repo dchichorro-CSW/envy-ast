@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_precedence_explicit.h
+* Description: Companion header of c_precedence_explicit.c.
+********************************************************************************
+*/
+
 /* Declarations for c_precedence_explicit.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

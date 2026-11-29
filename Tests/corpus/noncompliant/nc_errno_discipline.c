@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_errno_discipline.c
+* Description: Non-compliant case for R181, R182 and R183.
+********************************************************************************
+*/
+
 /* R181 (22.8), R182 (22.9) and R183 (22.10). All three are about the discipline the
    Standard's own advice describes: clear errno, call, test errno — and only test it
    after a call that is required to set it.

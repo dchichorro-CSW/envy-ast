@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_bit_operands_dependent.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.4 (R350).
+********************************************************************************
+*/
+
+/*
  * R350 non-compliant — MISRA C++:2023 Rule 7.0.4 in templates whose instantiations are
  * built-in bit operations. The pattern is not asked where an operand's type or a
  * shift operand's value depends on a parameter; each instantiation is, and reports at

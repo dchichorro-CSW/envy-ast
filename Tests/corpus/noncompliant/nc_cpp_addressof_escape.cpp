@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_addressof_escape.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 6.8.2 and 6.8.3 (R342, R343).
+********************************************************************************
+*/
+
+/*
  * R342 and R343 non-compliant — MISRA C++:2023 Rules 6.8.2 and 6.8.3 where the address
  * is taken with std::addressof. The call yields the address '&' yields, and no
  * overloaded operator can stand in its way, so what holds for '&local' holds for it:

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_reserved_identifier.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 non-compliant: names the C Standard reserves. An implementation is entitled
    to rely on these meaning what the Standard says and to treat them specially, so
    reusing one makes the program's behaviour undefined with nothing in the source to

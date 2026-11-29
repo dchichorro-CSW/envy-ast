@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_lit_lowercase_suffix.c
+* Description: Non-compliant case for MISRA C:2025 Rule 7.3 (R078).
+********************************************************************************
+*/
+
 /* R078 non-compliant: literal suffixes written with the lowercase letter l, which
    Rule 7.3 forbids — in most typefaces it cannot be told from the digit one. */
 static long counter(void);                  //@ R207

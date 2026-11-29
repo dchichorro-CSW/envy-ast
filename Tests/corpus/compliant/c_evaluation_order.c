@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_evaluation_order.c
+* Description: Compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 compliant: no object is touched twice in one stretch of an expression, and
    where an object is both read and modified the read is what computes the value
    being stored — which is the amplification's own exception. */

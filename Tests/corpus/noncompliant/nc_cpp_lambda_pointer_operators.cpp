@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lambda_pointer_operators.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 where a lambda becomes a pointer to
  * function as an operand. The standard's own example marks `auto x = +lam;` non-compliant,
  * as it marks `+f` for a function: unary plus written to force the conversion, on a lambda

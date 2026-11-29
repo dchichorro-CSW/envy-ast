@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_member_address_not_held.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 6.8.3 and 6.8.2 (R343, R342).
+********************************************************************************
+*/
+
+/*
  * R343 and R342 compliant — MISRA C++:2023 Rules 6.8.3 and 6.8.2, the address of a member
  * named through a local object where the member is no part of that object's storage: a
  * reference member, which designates what it was bound to, and a static data member,

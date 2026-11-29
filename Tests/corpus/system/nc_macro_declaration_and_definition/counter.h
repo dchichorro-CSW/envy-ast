@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: counter.h
+* Description: Header of the whole-program case nc_macro_declaration_and_definition.
+********************************************************************************
+*/
+
 /* A macro that writes an object's declaration and its definition, both at the one
    place it is expanded. The whole-program phase kept one fact per place, and which one
    it kept was the order the facts arrived in -- the declaration, on this group, which

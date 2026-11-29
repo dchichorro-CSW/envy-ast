@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_through_parameter.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: the address of a local stored in the caller's object,
    through a pointer parameter the function never retargets. Whatever the caller passed
    existed before this call began, so it outlives every object the call declares -- a

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_invariant_operand_forms_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.0.2 (R301).
+********************************************************************************
+*/
+
+/*
  * R301 compliant — MISRA C++:2023 Rule 0.0.2. Each comparison below can come out
  * either way:
  *

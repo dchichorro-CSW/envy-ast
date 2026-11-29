@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.cpp
+* Description: Source file of the whole-program case nc_cpp_one_definition.
+********************************************************************************
+*/
+
 #include "two.hpp"
 
 namespace corpus

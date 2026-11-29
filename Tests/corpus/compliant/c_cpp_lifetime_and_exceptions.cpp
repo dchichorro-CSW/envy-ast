@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_and_exceptions.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 15.1.1 and 18.5.1 (R417, R433).
+********************************************************************************
+*/
+
 /* R417 (15.1.1) and R433 (18.5.1) compliant.
 
    The dynamic type is never consulted while an object is half-built: the

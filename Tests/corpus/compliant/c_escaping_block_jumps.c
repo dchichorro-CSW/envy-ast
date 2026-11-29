@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_block_jumps.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: jumps that leave a nested block without leaving its address
    behind. A break out of the loop whose body declares the pointer, and a continue that
    ends that body's pass, end the pointer together with the object it holds; a goto to a

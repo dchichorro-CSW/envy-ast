@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_member_counter.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 non-compliant (Rule 14.2): a member or an array element is a loop counter as a
    variable is, and the body must leave it alone; and an update clause that also changes a
    member the condition never tests is changing something that is not the counter. */

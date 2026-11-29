@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_noreturn.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 9.6.4 (R389).
+********************************************************************************
+*/
+
+/*
  * R389 non-compliant — MISRA C++:2023 Rule 9.6.4. A function declared
  * [[noreturn]] that can still return to its caller. Doing so is undefined
  * behaviour: the caller has been told there is no return path and may have been

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_thread_object_access.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.12 (R185).
+********************************************************************************
+*/
+
 /* R185 non-compliant: a threading object reached other than through the library
    functions that own it. What such an object *is* belongs to the implementation, so
    copying one, comparing two, or handing one to anything else treats a handle as data,

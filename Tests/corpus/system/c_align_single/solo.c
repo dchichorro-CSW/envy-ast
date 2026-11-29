@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: solo.c
+* Description: Source file of the whole-program case c_align_single.
+********************************************************************************
+*/
+
 /* R039 compliant: the declarations of this object state the same alignment, so there
    is nothing for 8.15 to find inconsistent. The declaration is what Rule 8.4 asks for
    at a definition.

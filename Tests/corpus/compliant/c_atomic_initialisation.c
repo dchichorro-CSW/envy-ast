@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_atomic_initialisation.c
+* Description: Compliant case for MISRA C:2025 Rule 9.7 (R095).
+********************************************************************************
+*/
+
 /* R095 compliant: every automatic atomic object is initialised before it is accessed,
    by one of the two forms the amplification permits — an initialiser in the declaration
    or a call to atomic_init. An object of static storage duration is exempt outright:

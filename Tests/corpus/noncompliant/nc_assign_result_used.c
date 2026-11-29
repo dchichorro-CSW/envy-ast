@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_assign_result_used.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.4 (R119).
+********************************************************************************
+*/
+
 /* R119 non-compliant: the value an assignment produces is used by the expression
    around it. Each of these is one of the shapes the rule names — an assignment
    used as a condition (which reads as a comparison), an assignment used as a

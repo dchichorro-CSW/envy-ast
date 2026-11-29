@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: vendor.h
+* Description: Header of the whole-program case nc_defining_name_system_macro_params.
+********************************************************************************
+*/
+
 /* A vendor header: '#pragma GCC system_header' makes it a system header, as an -isystem
    path would. These macros take the name of a parameter, or of a local, from their caller. */
 #ifndef VENDOR_H

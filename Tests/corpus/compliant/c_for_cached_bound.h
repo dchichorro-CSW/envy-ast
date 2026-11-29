@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_cached_bound.h
+* Description: Companion header of c_for_cached_bound.c.
+********************************************************************************
+*/
+
 /* Declarations for c_for_cached_bound.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

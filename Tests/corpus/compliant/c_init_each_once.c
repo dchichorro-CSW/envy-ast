@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_each_once.c
+* Description: Compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 compliant: every element is given a value exactly once, whether the values
    are listed by position, by designator, or by a designator that then lets the
    positional run continue from where it left off. */

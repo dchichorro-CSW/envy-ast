@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_file_open_conflict.c
+* Description: Compliant case for MISRA C:2025 Rule 22.3 (R176).
+********************************************************************************
+*/
+
 /* R176 (22.3) compliant: no file is ever open for reading and for writing at once.
 
    Opening a file several times for reading alone is expressly permitted, which is the

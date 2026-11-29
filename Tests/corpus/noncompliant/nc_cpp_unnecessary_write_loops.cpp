@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_loops.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1 and loops. A value overwritten within
  * one pass of an infinite loop is overwritten unread like any other; a counter that is
  * only incremented is reported however the loop is left; a value written in a loop that

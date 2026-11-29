@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ptr_construct_reads.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 with the object handed to a
  * constructor: copied, or bound to a parameter that is a reference to const, it is only
  * read, so the parameter's target could be const. Until 2026-10-18 the pointer walk gave

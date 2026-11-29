@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_bit_operand_signed.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 (Rule 10.1) — rationales 6, 7 and 8 of the rule's table, whose SIGNED half this
    project had no clause for at all.
 

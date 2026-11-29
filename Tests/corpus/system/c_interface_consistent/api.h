@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api.h
+* Description: Header of the whole-program case c_interface_consistent.
+********************************************************************************
+*/
+
 /* Declarations that every definition below matches exactly. */
 #ifndef API_H
 #define API_H

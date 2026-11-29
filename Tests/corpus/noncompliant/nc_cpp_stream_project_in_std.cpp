@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_project_in_std.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 — MISRA C++:2023 Rule 30.0.2, and the project's own code added to namespace std.
  * An operation counts as one of the library's stream operations only where it is
  * declared in namespace std and in a system header: an inserter, an extractor and a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.hpp
+* Description: Header of the whole-program case nc_cpp_one_definition.
+********************************************************************************
+*/
+
 /* A second copy of the first header's contents. No unit includes both — that
    would simply fail to compile, and the reason the one-definition rule needs a
    whole-program view is precisely that no single unit can see the pair. */

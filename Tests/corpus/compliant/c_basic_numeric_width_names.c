@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_basic_numeric_width_names.c
+* Description: Compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) compliant: the convention names a project already has, kept the way the
    directive allows -- each defined in terms of a <stdint.h> type that states its width
    and signedness, so the name is the further abstraction the directive's example calls

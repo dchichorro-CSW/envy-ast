@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unterminated_array_read.c
+* Description: Compliant case for MISRA C:2025 Rule 21.17 (R164).
+********************************************************************************
+*/
+
 /* R164 (21.17) compliant: the array has room for its terminator, or something in the
    function may have given it one -- an element written, the array passed to a function that
    may fill it, directly or through a pointer that can write. strchr is not asked: it may stop

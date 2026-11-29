@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_exit.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.8 (R155).
+********************************************************************************
+*/
+
 /* R155 non-compliant: uses the Standard Library termination functions, which
    Rule 21.8 forbids. Each function can still return, so the flow rules stay quiet
    and only the termination calls are reported. */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_library_macro_names.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 non-compliant: macro names the Standard Library describes, defined and undefined.
 
    Rule 20.15 takes its names from Rule 5.10: those beginning with an underscore, and the

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_declarator_forms.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 6.0.1 and 7.11.2 (R326, R354).
+********************************************************************************
+*/
+
+/*
  * R326 / R354 compliant — MISRA C++:2023 Rules 6.0.1 and 7.11.2.
  *
  * For 6.0.1: braces instead of parentheses, which is what the rule's own note

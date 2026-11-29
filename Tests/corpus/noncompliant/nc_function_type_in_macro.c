@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_function_type_in_macro.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.2 (R034).
+********************************************************************************
+*/
+
 /* R034 (8.2) non-compliant: a function type with no prototype, written in a type name
    that a PROJECT macro spells. The type is one piece of text to change -- in the macro's
    definition -- however many times the macro is expanded, so it is reported once, there,

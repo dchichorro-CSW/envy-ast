@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shift_essential_width.c
+* Description: Compliant case for MISRA C:2025 Rule 12.2 (R044).
+********************************************************************************
+*/
+
 /* R044 (12.2) compliant: every shift amount below the width of the left operand's
    ESSENTIAL type. A constant cast or suffixed to a wider type, a composite cast before it
    is shifted, and a constant whose own value already needs the width are all in range --

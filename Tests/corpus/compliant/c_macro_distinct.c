@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_macro_distinct.c
+* Description: Compliant case for MISRA C:2025 Rule 5.4 (R066).
+********************************************************************************
+*/
+
 /* R066 compliant: macro names that differ well inside the significant-character
    limit, and a function-like macro whose parameters are distinct from each other.
    The names below are long, but each pair separates at character 59 — comfortably

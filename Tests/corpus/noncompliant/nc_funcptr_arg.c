@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_funcptr_arg.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.12 (R025).
+********************************************************************************
+*/
+
 /* R025 non-compliant: a function name passed as an argument without '&'. */
 typedef void (*fp_t)(void);
 static void handler(void);

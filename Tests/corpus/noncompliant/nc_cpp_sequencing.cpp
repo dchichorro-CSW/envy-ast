@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_sequencing.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
 /* R313 (4.6.1): a side effect on a memory location, unsequenced against another
    side effect on it or against a read of it.
 

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_valid_skipped.c
+* Description: Compliant case for MISRA C:2025 Rule 20.13 (R147).
+********************************************************************************
+*/
+
 /* R147 compliant: every line beginning with '#' in the excluded region forms a
    valid preprocessing directive, so the exclusion covers exactly what was intended.
 

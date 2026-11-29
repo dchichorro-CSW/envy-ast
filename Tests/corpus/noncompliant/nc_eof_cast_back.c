@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_eof_cast_back.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.7 (R180).
+********************************************************************************
+*/
+
 /* R180 (22.7) non-compliant: the value compared with EOF was converted to something narrower
    or different, and then cast back to int -- explicitly, in the code or in a macro the
    project wrote. The cast back does not restore what the first conversion lost, but its

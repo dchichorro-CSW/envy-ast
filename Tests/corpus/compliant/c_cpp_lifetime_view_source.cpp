@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_view_source.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 //@std c++20
 // R341 (C++ 6.8.1) compliant: a pointer, a reference or an iterator taken through a view
 // or a span -- data(), front(), back(), begin() -- and returned, or kept past the view's

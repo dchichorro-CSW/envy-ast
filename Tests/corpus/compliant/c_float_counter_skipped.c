@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_float_counter_skipped.c
+* Description: Compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 compliant (Rule 14.1): a floating object a loop steps only on the iterations that
    reach the step. A continue before the step, or a goto over it, passes it by on some
    iterations, so the object does not change on each one and is not a loop counter -- the

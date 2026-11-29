@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_ctor_reads.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 in a constructor's initializer list: the
  * object, or what a pointer it holds addresses, is only read there -- a member copied out,
  * a pointer the object holds read through -- and the body does nothing more, so the

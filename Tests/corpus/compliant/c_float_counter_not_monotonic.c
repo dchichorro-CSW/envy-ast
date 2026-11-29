@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_float_counter_not_monotonic.c
+* Description: Compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 compliant (Rule 14.1): a floating object that does not move the same way on every
    iteration is not a loop counter -- stepped one way and then the other, recomputed from
    itself by something other than a constant step, or stepped by zero. */

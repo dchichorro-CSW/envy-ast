@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_defined_unexpanded.c
+* Description: Compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 compliant: identifiers a controlling expression evaluates that ARE #define'd,
    although the preprocessor leaves them unreplaced -- a function-like macro written
    without its argument list, a macro that names itself, two macros that name each

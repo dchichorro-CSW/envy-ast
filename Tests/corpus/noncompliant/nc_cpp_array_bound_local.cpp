@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_array_bound_local.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
+/*
  * R372 non-compliant — MISRA C++:2023 Rule 8.7.1 with an index or an offset held in a
  * local. A local of integer type initialized with a constant, read and never written
  * or tested anywhere in its function, holds that constant wherever it is used, so

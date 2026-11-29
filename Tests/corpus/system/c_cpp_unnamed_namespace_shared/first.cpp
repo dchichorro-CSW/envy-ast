@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: first.cpp
+* Description: Source file of the whole-program case c_cpp_unnamed_namespace_shared.
+********************************************************************************
+*/
+
 #include "shared.hpp"
 
 #include <cstdint>

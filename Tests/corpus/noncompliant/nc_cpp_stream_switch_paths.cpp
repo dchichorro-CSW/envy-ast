@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_switch_paths.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 non-compliant — MISRA C++:2023 Rule 30.0.2 along the paths of a function: a
  * switch of direction is reported where every path into the operation carries the other
  * direction as the stream's last one since a positioning call. A loop reading in its

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_address_beside_truth_value.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 non-compliant — MISRA C++:2023 Rule 6.8.3, the address of a local stored as an
  * address where it outlives the local -- in a static pointer, in the caller's pointer
  * through a pointer and a reference parameter, in a member of the object a member

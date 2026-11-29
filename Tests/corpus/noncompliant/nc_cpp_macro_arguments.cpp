@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_macro_arguments.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 19.3.4 (R448).
+********************************************************************************
+*/
+
+/*
  * R448 non-compliant — MISRA C++:2023 Rule 19.3.4. Parentheses must ensure a
  * macro argument is expanded appropriately.
  *

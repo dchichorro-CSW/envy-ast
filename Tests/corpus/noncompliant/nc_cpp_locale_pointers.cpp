@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_locale_pointers.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 25.5.2 (R469).
+********************************************************************************
+*/
+
+/*
  * R469 non-compliant — MISRA C++:2023 Rule 25.5.2. The pointers these functions
  * return address storage the implementation owns, and modifying it is undefined;
  * the rule asks that they be held as though they pointed at const.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_logical_rhs_side_effect.c
+* Description: Compliant case for MISRA C:2025 Rule 13.5 (R120).
+********************************************************************************
+*/
+
 /* R120 compliant: the right-hand operand of every && and || only reads, so it does
    not matter whether the operator evaluates it. Anything with an effect is done in
    a statement of its own, before the condition. */

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_escaping_member_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 compliant — MISRA C++:2023 Rule 6.8.3 where the object stored into dies no
  * later than the object whose address it takes:
  *

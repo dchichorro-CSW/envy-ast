@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_assign_argument_return.c
+* Description: Compliant case for MISRA C:2025 Rules 10.3 and 10.6 (R098, R101).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) / R101 (Rule 10.6) — the calls and returns that must stay silent, and
    the three contexts where there is no destination type to compare against at all.
 

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pointer_to_vla_parameter.c
+* Description: Compliant case for MISRA C:2025 Rule 18.10 (R131).
+********************************************************************************
+*/
+
 /* R131 (18.10) compliant: array declarators that do not make a pointer to a
    variable-length array. A parameter written as an array of arrays of constant size is
    a pointer to a constant-size array once rewritten; an array of pointers to such an

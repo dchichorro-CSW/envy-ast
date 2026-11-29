@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_undefined_evaluated.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 non-compliant: an identifier the controlling expression EVALUATES while it is
    not defined, as the compiler's own evaluation finds it.
 

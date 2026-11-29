@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_braced_bindings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 through a braced initializer that only
  * reads the object: a reference to const bound with braces, a local or a member, and the
  * object copied into a member of an aggregate, so the parameter's target could be const.

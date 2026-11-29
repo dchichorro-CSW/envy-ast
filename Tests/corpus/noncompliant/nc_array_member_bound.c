@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_array_member_bound.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
 /* R122 (18.1) non-compliant: a constant index or offset outside an array MEMBER, and
    outside a single object. Each member of a structure is an object in its own right, so
    an index past a member's last element is outside its array however much of the

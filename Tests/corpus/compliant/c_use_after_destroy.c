@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_use_after_destroy.c
+* Description: Compliant case for MISRA C:2025 Rule 22.15 (R188).
+********************************************************************************
+*/
+
 /* R188 (22.15) compliant: nothing reaches an object after it was destroyed.
 
    The third function is the shape that has to stay silent — creating the object afresh is

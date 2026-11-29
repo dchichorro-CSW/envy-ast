@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_defined_operator.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 19.1.1 (R439).
+********************************************************************************
+*/
+
+/*
  * R439 non-compliant — MISRA C++:2023 Rule 19.1.1. The 'defined' operator must
  * be written in one of the two forms the language gives it, and must not be
  * produced by expanding a macro inside a conditional-inclusion directive.

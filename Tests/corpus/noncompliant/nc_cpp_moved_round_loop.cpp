@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_moved_round_loop.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 non-compliant — MISRA C++:2023 Rule 28.6.3 round a loop. An object declared
  * outside a loop and moved inside it is still moved from when the loop goes round,
  * unless something on the way back gives it a value again — so the next pass's move

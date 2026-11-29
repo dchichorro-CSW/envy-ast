@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_casts_and_classes.cpp
+* Description: Compliant C++ case: casts and classes.
+********************************************************************************
+*/
+
+/*
  * Compliant for the chapter 8, 13, 16 and 17 rules above, and for each of them a
  * guard against the obvious over-reach:
  *

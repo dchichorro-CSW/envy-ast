@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dtor_implicit_noexcept.cpp
+* Description: Compliant C++ case: destructor implicit noexcept.
+********************************************************************************
+*/
+
+/*
  * Compliant for R432 (MISRA C++:2023 Rule 18.4.1), and a permanent regression case.
  *
  * The rule asks that a destructor *be* noexcept, "whether by declaration or

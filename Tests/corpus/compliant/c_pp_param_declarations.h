@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_param_declarations.h
+* Description: Companion header of c_pp_param_declarations.c.
+********************************************************************************
+*/
+
 /* Companion header for c_pp_param_declarations.c, and the subject of it: macros that
    generate declarations, whose parameters are types and the names declared -- never
    an expression for an operator to bind into. Each shape is told by a keyword no

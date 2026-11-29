@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_identifier_not_macro.c
+* Description: Compliant case for MISRA C:2025 Rule 5.5 (R067).
+********************************************************************************
+*/
+
 /* R067 compliant: macros used the way macros are meant to be used, with no identifier
    anywhere in the unit sharing a name with one.
 

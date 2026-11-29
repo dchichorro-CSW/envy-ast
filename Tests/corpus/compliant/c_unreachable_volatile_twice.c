@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unreachable_volatile_twice.c
+* Description: Compliant case for MISRA C:2025 Rule 2.1 (R051).
+********************************************************************************
+*/
+
 /* R051 compliant (Rule 2.1): code behind a condition that reads a volatile object twice.
    Clang's graph calls '( v < 10) && ( v > 20 )' false by comparing the two tests, which
    holds for any one value; a volatile object may return a different value at each read, so

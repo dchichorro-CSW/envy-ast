@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_conversion_signedness.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5: the usual arithmetic conversions make a signed
  * operand unsigned, or an unsigned one signed.
  *

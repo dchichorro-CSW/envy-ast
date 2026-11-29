@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_vararg_member.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 21.10.1 (R460).
+********************************************************************************
+*/
+
 // R460 non-compliant (C++ Rule 21.10.1): std::va_list in a member, in sizeof and as a pointer
 // parameter is a use of <cstdarg>'s features, as a variable of that type is.
 #include <cstdarg>

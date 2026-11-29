@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_switch_structure.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 9.4.2 (R383).
+********************************************************************************
+*/
+
+/*
  * R383 compliant — MISRA C++:2023 Rule 9.4.2. A switch that satisfies all seven
  * clauses, and then the four cases that separate this rule from MISRA C's
  * chapter 16, which it otherwise restates.

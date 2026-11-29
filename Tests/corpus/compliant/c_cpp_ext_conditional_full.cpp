@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_ext_conditional_full.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 4.1.1 (R310).
+********************************************************************************
+*/
+
 // R310 (C++ Rule 4.1.1) compliant: the same choices written with three operands.
 #include <cstdint>
 

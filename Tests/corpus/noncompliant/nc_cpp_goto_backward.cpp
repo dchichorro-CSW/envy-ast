@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_goto_backward.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 9.6.1 and 9.6.3 (R386, R388).
+********************************************************************************
+*/
+
+/*
  * R386 / R388 non-compliant: a goto used at all (Rule 9.6.1), and jumping
  * backward to a label declared earlier in the function (Rule 9.6.3).
  */

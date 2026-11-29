@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_param_not_expression.c
+* Description: Compliant case for MISRA C:2025 Rule 20.7 (R141).
+********************************************************************************
+*/
+
 /* R141 compliant: macro parameters whose expansion forms no expression, so no
    delimiter is asked of them. Rule 20.7 is about an argument's operators binding into
    the replacement list, which needs the argument to be an expression in the first place.

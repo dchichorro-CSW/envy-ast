@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_param_mixed_use.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.12 (R146).
+********************************************************************************
+*/
+
 /* R146 non-compliant: a parameter is used both as an operand of the stringizing or
    token-pasting operator and on its own (Rule 20.12) — an operand of those operators
    is not macro-expanded first, while the same parameter used ordinarily is. R144

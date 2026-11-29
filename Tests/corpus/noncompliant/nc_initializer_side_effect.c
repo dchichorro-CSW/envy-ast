@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_initializer_side_effect.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.1 (R116).
+********************************************************************************
+*/
+
 /* R116 non-compliant: an initializer list that contains a persistent side effect.
    The order in which the language evaluates the elements of a list is unspecified,
    so where two of them do something the result depends on a choice the compiler

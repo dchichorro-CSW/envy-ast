@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: second.c
+* Description: Source file of the whole-program case c_defining_name_prototype_shared.
+********************************************************************************
+*/
+
 /* Defines g_high and reads first.c's names, so that each object and function with
    external linkage is used beyond its own file. */
 #include <stdint.h>

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_initializers.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 11.6.1 and 6.8.4 (R401, R344).
+********************************************************************************
+*/
+
+/*
  * R401 / R344 non-compliant — MISRA C++:2023 Rules 11.6.1 and 6.8.4.
  *
  * 11.6.1: a variable defined without a value has two states where one would do,

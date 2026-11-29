@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: y.c
+* Description: Source file of the whole-program case nc_align_type.
+********************************************************************************
+*/
+
 /* Aligns the same external object to a different type than x.c does. */
 extern _Alignas(float) int val;   //@ R088 R207
 

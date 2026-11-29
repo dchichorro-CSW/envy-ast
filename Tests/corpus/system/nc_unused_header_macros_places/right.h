@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: right.h
+* Description: Header of the whole-program case nc_unused_header_macros_places.
+********************************************************************************
+*/
+
 /* The other header defining TWICE_DEFINED, with the same replacement list -- which the
    language permits -- and read by both units. */
 #ifndef NC_UNUSED_HEADER_MACROS_RIGHT_H

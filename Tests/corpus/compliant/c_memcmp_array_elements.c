@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_memcmp_array_elements.c
+* Description: Compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 (Rule 21.16) compliant: arrays of integers compared byte by byte, through a
    pointer to the whole array as well as through the decayed array. An array is judged by
    its elements, through every dimension, and has no padding of its own between them: a

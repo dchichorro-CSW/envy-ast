@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_scope_and_form.cpp
+* Description: Compliant C++ case: scope and form.
+********************************************************************************
+*/
+
+/*
  * Compliant for the scope, linkage and form rules, and a guard for each way they
  * could over-reach:
  *

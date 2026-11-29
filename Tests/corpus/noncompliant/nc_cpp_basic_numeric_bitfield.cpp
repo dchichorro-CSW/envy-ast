@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_basic_numeric_bitfield.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.9.2 (R346).
+********************************************************************************
+*/
+
 // R346 (C++ Rule 6.9.2) non-compliant: the C++ rule has no bit-field exception, so a
 // bit-field declared with a standard integer type is reported where MISRA C's Dir 4.6
 // lets it be. R404 is C++ Rule 12.2.1, which advises against bit-fields at all.

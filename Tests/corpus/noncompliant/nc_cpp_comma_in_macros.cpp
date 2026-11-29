@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_comma_in_macros.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.19.1 (R378).
+********************************************************************************
+*/
+
+/*
  * R378 non-compliant -- MISRA C++:2023 Rule 8.19.1. Comma operators the project wrote in a
  * macro, which were passed over with every other comma a macro supplied.
  */

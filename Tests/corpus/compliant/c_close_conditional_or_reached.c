@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_close_conditional_or_reached.c
+* Description: Compliant case for MISRA C:2025 Rule 22.6 (R179).
+********************************************************************************
+*/
+
 /* R179 (22.6) compliant: either the close may not have happened -- it sits in the right of
    &&, in an arm of ?:, in an operand sizeof does not evaluate -- or the use is reached by a
    way the block read in order does not show: a label a goto jumps to, another case of a

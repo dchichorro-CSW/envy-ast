@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_classes.cpp
+* Description: Compliant C++ case: classes.
+********************************************************************************
+*/
+
+/*
  * Compliant for the inheritance and construction rules, and a guard for each
  * exception they carry:
  *

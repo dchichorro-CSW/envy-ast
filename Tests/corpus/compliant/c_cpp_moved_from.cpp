@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_moved_from.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 compliant — MISRA C++:2023 Rule 28.6.3. Every move here is the last thing
  * done with the object, or the object is given a value again afterwards.
  *

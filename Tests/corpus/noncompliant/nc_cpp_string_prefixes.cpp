@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_string_prefixes.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 5.13.7 (R325).
+********************************************************************************
+*/
+
+/*
  * R325 non-compliant — MISRA C++:2023 Rule 5.13.7. String literals carrying
  * different encoding prefixes must not be concatenated.
  *

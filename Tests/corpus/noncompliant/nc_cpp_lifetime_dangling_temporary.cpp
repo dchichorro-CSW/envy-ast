@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_dangling_temporary.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: a local reference, pointer, view or iterator left
 // referring to a temporary that its own initialization -- or the assignment that gave it
 // its value -- destroys, and then reached through. The compiler warns of each of these,

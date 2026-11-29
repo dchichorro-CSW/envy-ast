@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_float_counter_escaped.c
+* Description: Compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 compliant (Rule 14.1): a floating member or element that something the loop calls
    can change, or that stops being one object. The array, the structure or the pointer it is
    reached through leaves the loop -- passed on, or its address taken -- after which nothing

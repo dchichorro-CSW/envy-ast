@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_thread_local.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: the address of a thread-local object stored in an object
    with static storage duration. The static object is still there when the thread ends,
    and from then on the address it holds is indeterminate -- whichever thread reads it,

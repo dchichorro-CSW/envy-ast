@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_increment_category.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 (10.1) non-compliant: ++ and -- applied to the categories their row of the table
    DOES restrict -- a Boolean (rationale 3) and an enumeration (rationale 5) -- which the
    change that let a character through had to leave reported. */

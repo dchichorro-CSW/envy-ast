@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_comment_plain.c
+* Description: Compliant case for MISRA C:2025 Rules 3.1 and 3.2 (R059, R060).
+********************************************************************************
+*/
+
 /* R059 / R060 compliant: the exceptions Rule 3.1 grants, and ordinary comments.
 
    Two things here would be reported by a detector that just searched for two slashes

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_condition_value.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.8 (R142).
+********************************************************************************
+*/
+
 /* R142 non-compliant: a controlling expression that comes out as a value other than
    0 or 1. The preprocessor has no Boolean type and takes anything non-zero as true,
    so an arithmetic value pressed into service as a condition tells a reader less

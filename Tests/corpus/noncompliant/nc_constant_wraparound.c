@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_constant_wraparound.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.4 (R115).
+********************************************************************************
+*/
+
 /* R115 non-compliant: constant expressions that wrap around in an unsigned type.
    Unsigned arithmetic never overflows — it reduces silently modulo the type's
    range, which may be deliberate at run time but almost never is for a value the

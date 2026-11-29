@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_stream_positioned.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 compliant — MISRA C++:2023 Rule 30.0.2, every switch between reading and writing
  * separated by a positioning call: seekg, seekp, tellg and tellp on a file stream,
  * pubseekoff on a file buffer; a close and an open between a write and a read; a loop

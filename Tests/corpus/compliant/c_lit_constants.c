@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_lit_constants.c
+* Description: Compliant case for MISRA C:2025 Rules 7.1, 7.2 and 7.3 (R076, R077, R078).
+********************************************************************************
+*/
+
 /* R076 / R077 / R078 compliant: no octal form, every unsigned constant carries its
    suffix, and every suffix uses the uppercase letters. The single digit zero is
    strictly an octal constant but is the exception Rule 7.1 allows. */

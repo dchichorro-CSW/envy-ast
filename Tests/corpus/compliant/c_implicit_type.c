@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_implicit_type.c
+* Description: Compliant case for MISRA C:2025 Rule 8.1 (R082).
+********************************************************************************
+*/
+
 /* R082 (8.1) compliant: every declaration states its type.
 
    The last two are the shapes that must stay silent for the rule to be sound rather than

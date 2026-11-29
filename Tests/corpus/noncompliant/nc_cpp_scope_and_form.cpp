@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_scope_and_form.cpp
+* Description: Non-compliant C++ case: scope and form.
+********************************************************************************
+*/
+
+/*
  * R328 / R338 / R355 / R359 / R380 / R385 / R393 / R454 non-compliant — MISRA
  * C++:2023 Rules 6.0.3, 6.5.2, 7.11.3, 8.2.1, 9.2.1, 9.5.2, 10.1.2 and 21.2.4.
  * Names declared straight into the global namespace; internal linkage given with

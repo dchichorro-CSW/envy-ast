@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_thread_object_storage.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.13 (R186).
+********************************************************************************
+*/
+
 /* R186 non-compliant: a thread or synchronization object with automatic or thread
    storage duration. Such an object has to outlive every thread that might use it,
    and one on the stack or in thread-local storage does not — the frame returns, or

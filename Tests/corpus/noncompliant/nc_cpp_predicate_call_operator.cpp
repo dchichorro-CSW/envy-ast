@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_call_operator.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, a function object used as a predicate
  * whose call operator is not const, and one whose const call operator still writes
  * something that outlives the call.

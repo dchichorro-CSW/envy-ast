@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_braced_statements.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 9.3.1 and 9.4.1 (R381, R382).
+********************************************************************************
+*/
+
+/*
  * R381 / R382 compliant: every selection- and iteration-statement body is a
  * compound statement, and each if / else-if chain ends with a plain else. The
  * 'else if' form itself must not be flagged — an if that is the statement of an

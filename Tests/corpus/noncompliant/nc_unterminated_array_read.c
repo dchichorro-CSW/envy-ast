@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unterminated_array_read.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.17 (R164).
+********************************************************************************
+*/
+
 /* R164 (21.17) non-compliant: a local character array whose initialiser fills every element
    with a character that is not null, read by a string function to its terminator -- which it
    does not have. Nothing in the function writes the array or lets its address out, so

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_param_writes.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1. Parameters whose target IS changed,
  * through C++'s own ways of writing an object: assigning to a member of class type calls
  * a member operator=; a non-const operator[] hands back a reference that is written; a

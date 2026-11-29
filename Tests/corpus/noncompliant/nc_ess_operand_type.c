@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_operand_type.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 non-compliant: operands whose essential type the operator has no meaning for,
    which Rule 10.1 forbids — a Boolean or an enumeration is not a number, character
    data is not numeric data, and an operand of a logical operator has to be a truth

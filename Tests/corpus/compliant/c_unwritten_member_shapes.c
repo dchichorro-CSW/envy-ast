@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unwritten_member_shapes.c
+* Description: Compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 - MISRA C:2025 Rule 9.1: the member-level reads that must stay silent.
  *
  * A write counts only as what it sets, and three shapes are why it is not finer than

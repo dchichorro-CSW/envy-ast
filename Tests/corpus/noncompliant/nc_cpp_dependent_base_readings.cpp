@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_base_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3, and the shapes passed over by a
  * reading the user may reverse (R336-d). Each unmarked line below is one, and moves to
  * a marker if the reading is reversed; none of them belongs among the compliant

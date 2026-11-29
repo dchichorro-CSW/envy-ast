@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_else_if_chain.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 9.4.1 (R382).
+********************************************************************************
+*/
+
+/*
  * R382 non-compliant: an if / else-if chain with no terminating else. Reported
  * once, at the head of the chain — MISRA C++:2023 Rule 9.4.1.
  */

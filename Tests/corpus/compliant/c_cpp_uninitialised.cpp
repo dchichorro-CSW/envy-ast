@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_uninitialised.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 compliant — MISRA C++:2023 Rule 11.6.2. Every object here is written
  * before it is read, by one of the routes the rule accepts: an initializer at
  * the declaration, an assignment on every path, or a constructor.

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_conformance.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 4.1.1 and 4.1.2 (R310, R311).
+********************************************************************************
+*/
+
+/*
  * R310 / R311 compliant — MISRA C++:2023 Rules 4.1.1 and 4.1.2.
  *
  * Standard C++17 throughout, and the two near-misses a detector should not

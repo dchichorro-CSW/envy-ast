@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_incomplete_implicit.c
+* Description: Compliant case for MISRA C:2025 Rule 11.2 (R105).
+********************************************************************************
+*/
+
 /* R105 (11.2) compliant: a pointer to an incomplete type kept as itself. The handle is
    passed, returned, compared and assigned as a pointer to the same incomplete type, given
    a null pointer constant (exception 1), and discarded with a cast to void (exception

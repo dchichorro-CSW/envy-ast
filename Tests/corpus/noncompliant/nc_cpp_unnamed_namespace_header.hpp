@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnamed_namespace_header.hpp
+* Description: Companion header of nc_cpp_unnamed_namespace_header.cpp.
+********************************************************************************
+*/
+
+/*
  * R397 non-compliant — MISRA C++:2023 Rule 10.3.1. A header must not contain an
  * unnamed namespace: every translation unit including it gets one of its own, so a
  * name declared inside is a separate entity per including file.

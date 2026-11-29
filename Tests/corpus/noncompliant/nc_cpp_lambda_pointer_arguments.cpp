@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lambda_pointer_arguments.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 over a lambda passed where the parameter
  * is not of pointer-to-function type. The parameter is what the standard's example reads as
  * the object being assigned to, so a lambda converted to a pointer and then to bool, for a

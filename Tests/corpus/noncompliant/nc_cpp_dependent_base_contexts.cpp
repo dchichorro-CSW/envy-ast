@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_base_contexts.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3 in every place inside a class where
  * lookup searches the class scope before the enclosing ones: a data member's type, a
  * template name, a default member initializer, a member function's return type,

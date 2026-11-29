@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dependent_base_microsoft.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3 and the Microsoft extension. Nothing of
  * these names is declared outside the classes, so where each template is defined
  * ordinary lookup finds nothing at all; on the Microsoft target, which every fixture is

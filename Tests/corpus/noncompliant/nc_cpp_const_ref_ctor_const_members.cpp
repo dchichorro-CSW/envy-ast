@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_ctor_const_members.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 in a constructor's initializer list: the
  * parameter, or a pointer the object holds, is bound only to members that are a pointer or
  * reference to const, through which nothing can be written, so the parameter's target could

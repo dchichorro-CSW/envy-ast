@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_casts.cpp
+* Description: Non-compliant C++ case: casts.
+********************************************************************************
+*/
+
+/*
  * R361 / R362 / R363 / R364 / R365 / R366 non-compliant — MISRA C++:2023 Rules
  * 8.2.3, 8.2.4, 8.2.5, 8.2.6, 8.2.7 and 8.2.8. A cast that strips const or
  * volatile from what it reaches, through a pointer and through a reference; casts

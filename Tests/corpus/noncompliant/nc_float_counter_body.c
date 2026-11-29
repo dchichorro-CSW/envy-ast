@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_float_counter_body.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 non-compliant (Rule 14.1): the floating counter is stepped in the body rather than
    in the third clause, or scaled by a constant factor -- a value multiplied by a positive
    constant other than one moves the same way on every iteration for as long as it is not

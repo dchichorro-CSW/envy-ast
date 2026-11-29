@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: reader.c
+* Description: Source file of the whole-program case c_decl_only_def.
+********************************************************************************
+*/
+
 /* A second unit that uses the object. solo.c is where it is declared *and* defined,
    which is the arrangement 8.5 excludes from its count — so this file holds the only
    declaration 8.5 counts, and one declaring file is what the rule asks for.

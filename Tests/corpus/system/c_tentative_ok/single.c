@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: single.c
+* Description: Source file of the whole-program case c_tentative_ok.
+********************************************************************************
+*/
+
 /* R040 compliant: a tentative definition followed by a real definition of the
    same object in one file is a single definition — 8.6 counts definitions per
    file, so this is fine. The leading declaration is Rule 8.4's requirement, and

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_eval_order_lambda_body.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
+/*
  * R313 compliant — MISRA C++:2023 Rule 4.6.1 and a lambda written inside an
  * expression. Where the lambda is written only its captures are initialized; its body
  * runs when the lambda is called, and each statement of the body is a full expression

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_conditional_mixed.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.4 (R099).
+********************************************************************************
+*/
+
 /* R099 (10.4) non-compliant: the second and third operands of ?: in different essential
    type categories. The amplification names the two operands outright, and the comment
    on this detector said it covered them while the code asked only binary operators. */

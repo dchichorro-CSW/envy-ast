@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_stream_paths.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 compliant — MISRA C++:2023 Rule 30.0.2 along paths that all reposition: both arms
  * of an if, every case of a switch, a handler and the path through its try block, and
  * a project macro wrapping a seek in do { } while ( 0 ). The standard streams are not

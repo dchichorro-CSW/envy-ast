@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unused_local_object.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.8 (R058).
+********************************************************************************
+*/
+
 /* R058 (2.8) non-compliant: objects declared in a block that nothing in their function
    refers to, so each definition could be deleted and the program would still compile.
    The guideline asks that of any object, whatever its linkage; until 2026-10-17 only a

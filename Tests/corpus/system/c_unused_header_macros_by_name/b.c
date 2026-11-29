@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.c
+* Description: Source file of the whole-program case c_unused_header_macros_by_name.
+********************************************************************************
+*/
+
 /* The second unit, which never reads names.h. */
 #include "tests.h"
 

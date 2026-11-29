@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_param_const_calls.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1. Only const members are called on the
  * object, or it is reached through a reference to const, so its target could be
  * const-qualified: the standard's own non-compliant example calls cbegin(). The pointer

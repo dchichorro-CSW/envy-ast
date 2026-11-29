@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lambda_body.cpp
+* Description: Non-compliant C++ case: lambda body.
+********************************************************************************
+*/
+
+/*
  * Non-compliant — what a lambda's body does, asked of it as of a function's. A closure's
  * call operator is implicit code the traversal never visits, so until 2026-10-19 a
  * lambda was asked only Rules 28.6.3's moved-from walk and 30.0.2 of what a body does:

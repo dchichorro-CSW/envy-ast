@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_length_stated.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.18 (R165).
+********************************************************************************
+*/
+
 /* R165 (21.18) non-compliant: a length the source states that is not positive, or does not
    fit what the pointer has left of its array. Three shapes reported since 2026-10-16: a length
    held in a local the function never writes after its declaration, a length of zero, and an

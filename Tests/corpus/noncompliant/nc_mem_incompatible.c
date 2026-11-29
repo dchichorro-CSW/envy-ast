@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_mem_incompatible.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.15 (R162).
+********************************************************************************
+*/
+
 /* R162 non-compliant: the two pointer arguments of a byte copy, move or compare
    address different types. The operation then runs over objects with different
    representations, which usually means the wrong object or the wrong size is in

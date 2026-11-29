@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_generic_lambda_body.cpp
+* Description: Compliant C++ case: generic lambda body.
+********************************************************************************
+*/
+
+/*
  * Compliant — generic lambdas whose specializations do nothing the rules that read a body
  * report, now that each specialization is asked them: parameters every specialization
  * reads; a parameter whose use varies between specializations declared [[maybe_unused]], as

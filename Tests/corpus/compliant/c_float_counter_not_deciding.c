@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_float_counter_not_deciding.c
+* Description: Compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 compliant (Rule 14.1): a floating object the loop changes but does not test is not a
    loop counter. Until 2026-10-16 the first loop was reported, because its third clause
    changed a floating object; that object decides nothing. The third clause is still Rule

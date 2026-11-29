@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.hpp
+* Description: Header of the whole-program case nc_cpp_odr_inline_bodies.
+********************************************************************************
+*/
+
 /* The second copy, written apart from the first: no unit includes both, which would
    not compile, so only the whole program sees the pair. Each body differs. */
 #ifndef MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H

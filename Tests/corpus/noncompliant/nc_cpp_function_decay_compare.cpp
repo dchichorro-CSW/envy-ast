@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_function_decay_compare.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 where a function becomes a pointer
  * as an operand: compared with a null pointer, as the standard's own example
  * `f == nullptr` is, compared with a pointer to function held elsewhere — the two

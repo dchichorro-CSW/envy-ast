@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unreachable_code.c
+* Description: Compliant case for MISRA C:2025 Rule 2.1 (R051).
+********************************************************************************
+*/
+
 /* R051 compliant: every statement has a path to it.
 
    The last case is the arrangement this chapter's rationale singles out — a default

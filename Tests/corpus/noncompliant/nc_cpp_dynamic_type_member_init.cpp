@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dynamic_type_member_init.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.1 (R417).
+********************************************************************************
+*/
+
+/*
  * R417 non-compliant — MISRA C++:2023 Rule 15.1.1 over a default member initializer
  * that makes a virtual call, in a class where some constructor runs it:
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_write_and_eof.c
+* Description: Non-compliant case for MISRA C:2025 Rules 22.4 and 22.7 (R177, R180).
+********************************************************************************
+*/
+
 /* R177 (22.4) and R180 (22.7), which the same file can show because both are about
    using a stream in a way the Standard does not define.
 

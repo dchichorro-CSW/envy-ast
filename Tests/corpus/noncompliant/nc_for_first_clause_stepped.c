@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_first_clause_stepped.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: a loop whose update clause also moves an object the
    condition does not test and the first clause does not set -- the pointer a character
    is read through, a reader handed on by its address, a position a macro steps -- so

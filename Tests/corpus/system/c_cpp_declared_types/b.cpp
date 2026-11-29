@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.cpp
+* Description: Source file of the whole-program case c_cpp_declared_types.
+********************************************************************************
+*/
+
 #include "b.hpp"
 
 namespace corpus

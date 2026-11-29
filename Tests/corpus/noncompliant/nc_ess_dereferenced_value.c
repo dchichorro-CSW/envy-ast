@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_dereferenced_value.c
+* Description: Non-compliant case for MISRA C:2025 Rules 10.3, 10.4 and 10.6 (R098, R099, R101).
+********************************************************************************
+*/
+
 /* R098/R099/R101 non-compliant: a dereferenced value has an essential type like any
    other. The model used to take a unary operator's category from its operand, which is
    right for unary +, - and ~ within their own categories (Appendix D.7.5-D.7.7) and

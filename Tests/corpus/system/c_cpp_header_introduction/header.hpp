@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: header.hpp
+* Description: Header of the whole-program case c_cpp_header_introduction.
+********************************************************************************
+*/
+
 /* R337 (6.5.1) compliant: everything with external linkage is introduced in this
    header, and everything that is not wanted outside its own file is given
    internal linkage instead — which is the answer the rule itself prefers. */

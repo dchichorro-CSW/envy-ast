@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unused_parameter.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.7 (R057).
+********************************************************************************
+*/
+
 /* R057 non-compliant: a parameter the body never reads. Either the implementation
    has drifted from the interface, or the interface asks callers for something it
    does not use — both are worth a second look. */

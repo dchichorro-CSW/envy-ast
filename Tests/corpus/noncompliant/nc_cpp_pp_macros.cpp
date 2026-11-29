@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_macros.cpp
+* Description: Non-compliant case for R445, R446 and R447.
+********************************************************************************
+*/
+
+/*
  * R445 / R446 / R447 non-compliant — MISRA C++:2023 Rules 19.3.1, 19.3.2, 19.3.3.
  * The stringizing and token-pasting operators are used at all (19.3.1); a
  * parameter following # is immediately followed by ## (19.3.2), where the order

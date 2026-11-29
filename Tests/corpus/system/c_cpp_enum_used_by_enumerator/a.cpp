@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.cpp
+* Description: Source file of the whole-program case c_cpp_enum_used_by_enumerator.
+********************************************************************************
+*/
+
+/*
  * Compliant for R306, and a permanent regression case.
  *
  * MISRA C++ Rule 0.2.3 counts an enumeration as used when *any of its enumerators*

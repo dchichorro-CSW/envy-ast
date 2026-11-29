@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unused_label.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.6 (R056).
+********************************************************************************
+*/
+
 /* R056 non-compliant: a label nothing jumps to. It points at control flow that was
    changed but not finished, and leaves a reader to work out whether the jump was
    removed on purpose or by accident.

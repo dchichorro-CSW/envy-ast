@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_header_scope.h
+* Description: Companion header of nc_pp_header_scope.c.
+********************************************************************************
+*/
+
 /* Companion header for nc_pp_header_scope.c, and the subject of it: a project header,
    so every rule the preprocessor layer carries is asked of it as of the main file.
 

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_locale_string_write.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 25.5.2 (R469).
+********************************************************************************
+*/
+
+/*
  * R469 compliant — MISRA C++:2023 Rule 25.5.2, the write half. The structure written through
  * is the program's own, or a pointer is sometimes pointed at the program's own; the library's
  * strings are only read. Where the structure came from is asked, not assumed from its type.

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_inherited_special_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 compliant — MISRA C++:2023 Rule 15.1.4 over a using-declaration that names a
  * base's constructors and brings none of them. Every constructor the class has is
  * then one it declares, and each initializes the member:

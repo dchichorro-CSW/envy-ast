@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_function_types_named.c
+* Description: Compliant case for MISRA C:2025 Rule 8.2 (R034).
+********************************************************************************
+*/
+
 /* R034 (8.2) compliant: every function type in prototype form with every parameter
    named -- in typedefs, members, callback parameters, a function's return type and an
    object -- and a function declared THROUGH a typedef of a function type. That last one

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_assignment.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6: an assignment between numeric types that changes
  * what the value is. The built-in '=' and the initialization of a variable, judged by the
  * ordinary clauses: one type in all but name, a narrower named source of the same

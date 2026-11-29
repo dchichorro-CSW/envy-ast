@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.h
+* Description: Header of the whole-program case nc_defining_name_prototype_params.
+********************************************************************************
+*/
+
 /* The interface of defs.c, and a function the program declares and never defines, whose
    prototype names its parameter like an external object. */
 #ifndef NC_DEFINING_NAME_PROTOTYPE_PARAMS_DEFS_H

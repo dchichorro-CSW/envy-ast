@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case c_cpp_odr_files_preprocessor.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: inline functions written alike in two files whose bodies hold
    text the preprocessor writes differently in each.
 

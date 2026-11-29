@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_ctor_calls.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's third exception in a constructor's
  * initializer list: a non-const member function called on the object, or the object handed
  * to a parameter that is a reference to non-const, modifies it, as either does in a body.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_array_member_bound.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
 // R372 (C++ 8.7.1) non-compliant: pointer arithmetic, written as a subscript or as an
 // addition, that forms a pointer outside an array member or outside a single object.
 // Each member is an object of its own, and an object that is not an array counts as an

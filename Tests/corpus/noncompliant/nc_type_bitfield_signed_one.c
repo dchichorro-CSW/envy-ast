@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_type_bitfield_signed_one.c
+* Description: Non-compliant case for MISRA C:2025 Rule 6.2 (R074).
+********************************************************************************
+*/
+
 /* R074 non-compliant: named bit-fields one bit wide with a signed type, which Rule
    6.2 forbids — the single bit is the sign bit, so such a field can hold nothing but
    zero and minus one, never the value one the code appears to store. The plainly

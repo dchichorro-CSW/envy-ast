@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_local_partial_select_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, conditionals no arm of which is an object of
  * the function's own frame, beside the ones it reports when some arm is: two statics, a
  * static and a reference parameter, a null pointer and a heap allocation, the caller's

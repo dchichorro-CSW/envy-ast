@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shadowed_identifier.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 non-compliant: an identifier declared in an inner scope hiding one already
    visible from an outer scope. A reference that looks like it names the outer
    identifier silently names the inner one, so a reader has to know the whole scope

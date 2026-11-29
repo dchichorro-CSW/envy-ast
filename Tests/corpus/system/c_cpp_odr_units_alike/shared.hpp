@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_alike.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: one definition in a header that two units compile alike.
 
    The units read this header after different text of their own -- one.cpp includes

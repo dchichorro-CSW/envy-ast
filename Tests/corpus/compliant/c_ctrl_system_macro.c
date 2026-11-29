@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ctrl_system_macro.c
+* Description: Compliant C case: control system macro.
+********************************************************************************
+*/
+
 /* R027/R028/R029/R030/R072 compliant: control statements, and the declarations inside them,
    that a system header's macros spell. Each is expanded on a line of this file, and each is
    the library's writing rather than the project's: FD_SET's 'do { ... } while ( 0, 0 )',

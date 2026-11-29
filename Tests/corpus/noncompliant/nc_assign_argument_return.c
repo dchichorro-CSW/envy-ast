@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_assign_argument_return.c
+* Description: Non-compliant case for MISRA C:2025 Rules 10.3 and 10.6 (R098, R101).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) / R101 (Rule 10.6) — passing an argument and returning a value are
    assignments, which this project judged for neither until 2026-09-17.
 

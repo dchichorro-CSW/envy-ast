@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_library_macro_names.h
+* Description: Companion header of c_pp_library_macro_names.c.
+********************************************************************************
+*/
+
 /* Companion header for c_pp_library_macro_names.c. */
 #ifndef C_PP_LIBRARY_MACRO_NAMES_H
 #define C_PP_LIBRARY_MACRO_NAMES_H

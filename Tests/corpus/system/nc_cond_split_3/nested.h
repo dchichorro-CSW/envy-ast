@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nested.h
+* Description: Header of the whole-program case nc_cond_split_3.
+********************************************************************************
+*/
+
 /* R148 non-compliant: nested conditionals, and only the OUTER one is left open.
  *
  * The inner #if is opened and closed here, so it is fine; the outer one is

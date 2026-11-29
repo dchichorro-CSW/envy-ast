@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_lit_unsigned_suffix.c
+* Description: Non-compliant case for MISRA C:2025 Rule 7.2 (R077).
+********************************************************************************
+*/
+
 /* R077 non-compliant: constants whose type is unsigned, written without the u or U
    suffix that Rule 7.2 requires — without it the type follows from the value and the
    implementation's integer widths, so the same literal can be signed on one target

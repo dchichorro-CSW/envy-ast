@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_shift_standard_type.c
+* Description: Non-compliant C case: essential type shift standard type.
+********************************************************************************
+*/
+
 /* Appendix D.7.4, the category half, the other direction: a shift whose left operand is
    not essentially unsigned yields a signed int, so storing the result back in a
    character, a Boolean or an enumeration object changes its category -- Rule 10.3 --

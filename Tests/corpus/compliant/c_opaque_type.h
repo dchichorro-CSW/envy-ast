@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_opaque_type.h
+* Description: Companion header of c_opaque_type.c.
+********************************************************************************
+*/
+
 /* Companion header for c_opaque_type.c. */
 #ifndef C_OPAQUE_TYPE_H
 #define C_OPAQUE_TYPE_H

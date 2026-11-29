@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_nested.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 compliant: nested loops with distinct counters; neither counter is
    modified outside its own for clauses. */
 static int grid_sum(const int *m, int rows, int cols); //@ R207 R207 R207 R207

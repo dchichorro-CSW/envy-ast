@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.c
+* Description: Source file of the whole-program case nc_dup_object.
+********************************************************************************
+*/
+
 /* R040: this object is defined here and again in two.c — two external definitions
    of the same identifier. Reported at the first definition. */
 extern int shared_config;   //@ R088 R207

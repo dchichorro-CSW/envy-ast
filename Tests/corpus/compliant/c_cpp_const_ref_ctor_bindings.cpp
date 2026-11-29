@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_ctor_bindings.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's second exception, by the route a
  * constructor takes: the parameter is bound to a member that is a pointer or reference to
  * non-const, so its target cannot be const without changing the member too. The

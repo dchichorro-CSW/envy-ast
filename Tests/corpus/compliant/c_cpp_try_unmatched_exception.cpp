@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_try_unmatched_exception.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 9.6.5 and 9.6.4 (R390, R389).
+********************************************************************************
+*/
+
+/*
  * R390 and R389 compliant — MISRA C++:2023 Rules 9.6.5 and 9.6.4 and an exception no
  * handler catches. A try statement whose handlers name a type ends, in Clang's
  * control-flow graph, in a dispatch block with an edge to the exit for the exception

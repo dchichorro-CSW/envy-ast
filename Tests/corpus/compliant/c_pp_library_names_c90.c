@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_library_names_c90.c
+* Description: Compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 compliant in C90: names the library gained in C99, defined where the program is
    written in the earlier edition, whose library does not describe them -- C90 reserved
    the float and long double variants of its mathematical functions only as future

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_string_literal_reach.c
+* Description: Non-compliant case for MISRA C:2025 Rule 7.4 (R079).
+********************************************************************************
+*/
+
 /* R079 (Rule 7.4) — the three places a string literal reaches an object that could modify
    it, other than the assignment and the initialiser that were already covered.
 

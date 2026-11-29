@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unreachable.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.0.1 (R300).
+********************************************************************************
+*/
+
+/*
  * R300 compliant — MISRA C++:2023 Rule 0.0.1. Every statement here is reachable,
  * including four that a plain control-flow graph would say are not.
  *

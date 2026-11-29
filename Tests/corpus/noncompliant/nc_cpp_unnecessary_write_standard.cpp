@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_standard.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1, the shapes the guideline's own example
  * marks, written afresh: a parameter updated and never looked at again; a parameter
  * overwritten on the first pass of a loop that is certainly entered, beside a counter

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.hpp
+* Description: Header of the whole-program case c_cpp_local_entities.
+********************************************************************************
+*/
+
 /* The other half of the pair. Same names as alpha.hpp, different members.
  *
  * Differing members are what separates the two rules: R332 asked only that one

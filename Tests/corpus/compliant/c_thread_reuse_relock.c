@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_thread_reuse_relock.c
+* Description: Compliant case for MISRA C:2025 Rules 22.11 and 22.18 (R184, R191).
+********************************************************************************
+*/
+
 /* R184/R191 compliant: each thread is disposed of once, and a non-recursive mutex is
    unlocked before it is locked again. Unlocking clears the hold, so a lock-unlock-lock
    sequence is exactly what the rule asks for. */

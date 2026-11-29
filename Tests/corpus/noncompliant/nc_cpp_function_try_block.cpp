@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_function_try_block.cpp
+* Description: Non-compliant C++ case: function try block.
+********************************************************************************
+*/
+
+/*
  * Non-compliant — what a function-try-block's body does, asked of it as of any other
  * body. Until 2026-10-18 VisitFunctionDecl left a definition whose body was not a
  * compound statement before any check that reads a body, and a function-try-block's

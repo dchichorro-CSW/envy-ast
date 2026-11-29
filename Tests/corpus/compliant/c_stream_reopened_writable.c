@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_reopened_writable.c
+* Description: Compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) compliant: the variable once held a stream opened for reading, but somewhere
    in its function it is given one that writes -- reopened with fopen, freopen'd to a writing
    mode with or without keeping the result, or handed out by address -- so the write cannot

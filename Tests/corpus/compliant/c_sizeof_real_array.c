@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_sizeof_real_array.c
+* Description: Compliant case for MISRA C:2025 Rule 12.5 (R043).
+********************************************************************************
+*/
+
 /* R043 compliant: sizeof of a genuine array object gives the array size — the rule
    applies only to parameters declared as arrays. */
 

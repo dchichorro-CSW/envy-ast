@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_comment_skipped.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 5.7.1 and 5.7.3 (R315, R317).
+********************************************************************************
+*/
+
+/*
  * R315 R317 non-compliant -- MISRA C++:2023 Rules 5.7.1 and 5.7.3, in regions the
  * preprocessor is excluding. Comments are recognised before conditional inclusion
  * excludes anything, so a comment in excluded code is still a comment, and both rules

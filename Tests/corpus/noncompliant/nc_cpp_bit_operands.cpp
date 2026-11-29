@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_bit_operands.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.4 (R350).
+********************************************************************************
+*/
+
 /* R350 (7.0.4): an operand of a bitwise or shift operator that is not appropriate.
 
    A bit operation is only guaranteed to mean what it looks like while it stays

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.h
+* Description: Header of the whole-program case c_name_unique.
+********************************************************************************
+*/
+
 /* R068 / R069 compliant: the typedef and the tag are declared once, in a header
    that both source files include — which the rules permit explicitly, since there
    is only one declaration of each name in the program.

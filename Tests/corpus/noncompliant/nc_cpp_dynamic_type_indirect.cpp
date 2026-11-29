@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dynamic_type_indirect.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.1 (R417).
+********************************************************************************
+*/
+
+/*
  * R417 non-compliant — MISRA C++:2023 Rule 15.1.1 reached through a member the
  * constructor or destructor calls on 'this'. The member is part of the object under
  * construction, so what it does on every call it does to that object: here a

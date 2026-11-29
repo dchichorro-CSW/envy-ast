@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: decl.c
+* Description: Source file of the whole-program case c_used_type.
+********************************************************************************
+*/
+
 /* R053 / R054 compliant: every type and tag below is written somewhere.
 
    The anonymous struct is the fix Rule 2.4 asks for — no tag at all, so there is

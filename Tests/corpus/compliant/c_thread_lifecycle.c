@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_thread_lifecycle.c
+* Description: Compliant case for MISRA C:2025 Rules 22.14, 22.19 and 22.20 (R187, R192, R193).
+********************************************************************************
+*/
+
 /* R187/R192/R193 compliant: every synchronisation object this unit uses is initialised
    by its own library function, the storage key is created by tss_create, and each
    condition variable is waited on with one mutex only.

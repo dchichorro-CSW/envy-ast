@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.c
+* Description: Source file of the whole-program case nc_cond_branch_included.
+********************************************************************************
+*/
+
 /* R148 non-compliant: an #if and its #endif in this file, and a branch of the same
    conditional written in a header included between them.
 

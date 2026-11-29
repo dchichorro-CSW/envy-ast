@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_define_defined.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 non-compliant: the operator that tests whether a macro is defined, defined or
    undefined itself. The compiler refuses all three directives, so no macro callback
    ever saw one and the name test on the preprocessor layer could not be reached; the

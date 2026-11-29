@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.c
+* Description: Source file of the whole-program case nc_pp_reserved_shared_header.
+********************************************************************************
+*/
+
 /* The second unit reading the same header. */
 #include "reserved_shared.h"
 

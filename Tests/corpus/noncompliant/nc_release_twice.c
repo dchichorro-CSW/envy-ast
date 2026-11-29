@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_release_twice.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.2 (R175).
+********************************************************************************
+*/
+
 /* R175 (22.2) non-compliant: a block released twice, read in order through one block of code
    with nothing between that gives the pointer a new value -- a second free, a realloc of what
    free already took back, a free in a branch after the first -- and storage a declaration

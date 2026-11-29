@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_sizeof_vla_side_effect.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.6 (R121).
+********************************************************************************
+*/
+
 /* R121 non-compliant: sizeof of a variable-length array type. Here the size
    expression IS evaluated, so the same operator behaves one way for an ordinary
    type and another way for this one — which is what makes a side effect in it

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_fake_uintptr.c
+* Description: Non-compliant case for MISRA C:2025 Rules 11.4 and 11.6 (R107, R109).
+********************************************************************************
+*/
+
 /* R107 (11.4) and R109 (11.6) non-compliant: a type NAMED uintptr_t or intptr_t that
    cannot hold a pointer. The exception is for the types the Standard provides so that a
    pointer survives the round trip; a project that declares its own 32-bit uintptr_t on

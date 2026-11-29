@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_switch_clause_after_terminator.c
+* Description: Non-compliant case for MISRA C:2025 Rule 16.1 (R008).
+********************************************************************************
+*/
+
 /* R008 non-compliant (Rule 16.1): a switch-clause is a statement list followed by one
    terminator. These go on after their terminator and end in something else, which the
    grammar does not allow; the code after it is also unreachable, which is Rule 2.1's. */

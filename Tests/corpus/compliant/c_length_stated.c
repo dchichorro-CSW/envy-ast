@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_length_stated.c
+* Description: Compliant case for MISRA C:2025 Rule 21.18 (R165).
+********************************************************************************
+*/
+
 /* R165 (21.18) compliant: the length fits what the pointer has left of its array, or it is
    not a value the source states -- a local written again before the call, or one whose
    address is handed out, holds whatever the paths left in it, and nothing is claimed. Rule

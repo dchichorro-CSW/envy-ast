@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_function_types_unnamed.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.2 (R034).
+********************************************************************************
+*/
+
 /* R034 (8.2) non-compliant: function TYPES that are not in prototype form with named
    parameters, wherever a declarator writes one -- the rule's title is about function
    types, and its second block of examples is exactly a pointer to a function declared

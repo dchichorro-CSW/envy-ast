@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_given_value_after_handoff.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) non-compliant: the stream was handed to a function of the project, which
    ends the read-only claim at that call -- but the variable is given a read-only stream
    again on every way from the call to the write, so the write reaches a stream the call

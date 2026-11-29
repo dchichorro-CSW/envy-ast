@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_promotion_signedness.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 (C++ 7.0.5) compliant: operands whose promotion and usual arithmetic conversions
  * keep their signedness and their type category.
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_eval_order_element.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 non-compliant (Rule 13.2): an array element modified twice, and a member read in the
    subscript of an element whose store also modifies it. Both are undefined in C. */
 #include <stdint.h>

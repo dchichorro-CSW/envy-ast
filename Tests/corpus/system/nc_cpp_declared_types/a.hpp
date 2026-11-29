@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.hpp
+* Description: Header of the whole-program case nc_cpp_declared_types.
+********************************************************************************
+*/
+
 /* R331 (6.2.2): declarations of one entity that give it different types.
 
    Each translation unit compiles against the type it can see and the linker

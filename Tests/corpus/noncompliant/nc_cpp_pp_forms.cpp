@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_forms.cpp
+* Description: Non-compliant C++ case: preprocessor forms.
+********************************************************************************
+*/
+
+/*
  * R436 / R438 / R450 / R452 non-compliant — MISRA C++:2023 Rules 19.0.2, 19.0.4,
  * 19.6.1 and 21.2.2. A function-like macro where a function would do; a #undef
  * releasing a macro that another file defined; a pragma, whose every effect is

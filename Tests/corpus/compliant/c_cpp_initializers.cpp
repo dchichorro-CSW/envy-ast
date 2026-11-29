@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_initializers.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 11.6.1 and 6.8.4 (R401, R344).
+********************************************************************************
+*/
+
+/*
  * R401 / R344 compliant — MISRA C++:2023 Rules 11.6.1 and 6.8.4.
  *
  * Two of 11.6.1's three exemptions are here: a variable of class type, which its

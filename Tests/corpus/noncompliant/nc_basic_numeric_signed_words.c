@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_basic_numeric_signed_words.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) non-compliant: convention names that state a signedness with a 'U' or
    an 'S' and a width only by convention -- 'UWORD', 'SBYTE', 'UBYTE', 'SWORD' -- and two
    whose last part names the convention after a part of their own, 'octet_byte_t' and

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_const_pointer.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 non-compliant: a pointer that nothing writes through, and that is never
    copied into a pointer which could, so it should address a const-qualified type.
 

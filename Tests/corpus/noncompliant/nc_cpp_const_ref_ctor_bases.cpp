@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_ctor_bases.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 in a base or a delegated constructor's
  * initializer: the parameter, or its address, goes to a constructor that takes a pointer
  * or a reference to const, and the body does nothing more, so the parameter's target

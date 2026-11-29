@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_const_pointer_members.c
+* Description: Compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 (8.13) compliant, as the rule is read here: a pointer the object holds, read out
    and written through, counts as the parameter being used to modify an object. Each of
    these would compile with the parameter pointing at const -- C's const covers the

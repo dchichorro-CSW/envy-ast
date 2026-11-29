@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api2.h
+* Description: Header of the whole-program case c_decl_in_def_file.
+********************************************************************************
+*/
+
 /* R041 compliant: calc is declared once here, for the files that use it. The file
    that defines it does not include this header but carries its own copy of the
    prototype next to the definition -- the shape an amalgamation has, which inlines

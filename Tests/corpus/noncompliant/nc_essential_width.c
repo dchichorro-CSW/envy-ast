@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_essential_width.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.3 (R098).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) — the other side of c_essential_width.c: the constants Rule 10.3's
    first exception does NOT cover, and the composites whose result is wider than the
    operands they are written from.

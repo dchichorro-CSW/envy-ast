@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_fenv_types_macros.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.12 (R159).
+********************************************************************************
+*/
+
 /* R159 (21.12) non-compliant: the types and the macros of the floating-point environment
    header are among its features, as its functions are, and none may be used. A declaration,
    a member, a parameter and the operand of sizeof each name one of its types; each exception

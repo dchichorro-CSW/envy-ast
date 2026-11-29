@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_numeric_arguments.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 (C++ 7.0.6) compliant: arguments the rule permits.
  *
  * The standard's own compliant shapes, written afresh: a call through a pointer to

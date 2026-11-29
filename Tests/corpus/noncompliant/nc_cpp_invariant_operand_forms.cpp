@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_invariant_operand_forms.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.0.2 (R301).
+********************************************************************************
+*/
+
+/*
  * R301 non-compliant — MISRA C++:2023 Rule 0.0.2 over the three shapes folding cannot
  * reach, now asked of every controlling expression the C++ rule names:
  *

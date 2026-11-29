@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_partial_subobjects.c
+* Description: Compliant case for MISRA C:2025 Rule 9.3 (R091).
+********************************************************************************
+*/
+
 /* R091 (9.3) compliant: every array, and every array sub-object, initialised in full or
    by one of the three exceptions applied to THAT sub-object -- '{ 0 }' written as the
    digit, a list made only of designators, or a string for an array of characters. The

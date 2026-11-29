@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_release_unallocated.c
+* Description: Compliant case for MISRA C:2025 Rule 22.2 (R175).
+********************************************************************************
+*/
+
 /* R175 compliant: only storage the library allocated is released. What the rule can
    prove is that an address-of, an array or a string literal never came from an
    allocator; a pointer that did is untouched, whatever route it took.

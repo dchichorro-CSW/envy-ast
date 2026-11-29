@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_union_keyword_use.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 12.3.1 (R407).
+********************************************************************************
+*/
+
 // R407 (C++ 12.3.1) non-compliant: the union keyword written for a union this code does
 // not define -- a vendor's union named with the keyword, and a union declared but never
 // defined in the unit. C++ can name a union without the keyword, and that spelling is

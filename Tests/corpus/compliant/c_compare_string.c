@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_compare_string.c
+* Description: Compliant case for MISRA C:2025 Rule 21.14 (R161).
+********************************************************************************
+*/
+
 /* R161 compliant: strings are compared with a string comparison, and the byte
    comparison is kept for what it is for — objects that are not strings. */
 #include <string.h>

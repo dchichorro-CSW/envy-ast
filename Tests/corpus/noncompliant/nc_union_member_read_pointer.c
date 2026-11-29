@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_member_read_pointer.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.3 (R134).
+********************************************************************************
+*/
+
 /* R134 (19.3) non-compliant: a pointer member of a union read after another member was
    written. A store through 'l.slots[ 1 ]' or 'l.item->value' reads the pointer member
    to find where to store, and the member most recently set is the other one -- so the

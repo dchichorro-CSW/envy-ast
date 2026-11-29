@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dir_guard_not_taken.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.10 (R210).
+********************************************************************************
+*/
+
 /* R210 (Dir 4.10) non-compliant: four headers with no include guard, each of which opens
    with a false conditional on a macro another file defined -- and none of which has had a
    guard taken from it. Two are configuration defaults: one closes its conditional before

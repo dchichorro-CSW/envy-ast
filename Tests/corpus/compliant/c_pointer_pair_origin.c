@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pointer_pair_origin.c
+* Description: Compliant case for MISRA C:2025 Rules 18.2 and 18.3 (R123, R124).
+********************************************************************************
+*/
+
 /* R123/R124 compliant: pointers into one object are subtracted and ordered freely, and
    where an origin cannot be told nothing is claimed — that is the undecidable half of
    both rules, and guessing at it would report correct code.

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_include_form.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 19.2.2 (R443).
+********************************************************************************
+*/
+
+/*
  * R443 non-compliant -- MISRA C++:2023 Rule 19.2.2, which, like MISRA C Rule 20.3,
  * applies after macro replacement: what follows the directive is not one header name
  * and nothing more. A macro leaving bare tokens, which the compiler refuses outright;

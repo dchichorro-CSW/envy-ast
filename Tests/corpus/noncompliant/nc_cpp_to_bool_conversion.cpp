@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_to_bool_conversion.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.2 (R348).
+********************************************************************************
+*/
+
 /* R348 (7.0.2): a conversion to bool.
 
    The conversion reads every non-zero value as true, which is the wrong reading

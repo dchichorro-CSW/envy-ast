@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compound_literal_partial.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.3 (R091).
+********************************************************************************
+*/
+
 /* R091 (Rule 9.3) non-compliant: compound literals whose arrays are given some elements
    and leave the rest to the language's zero rule -- an array literal, an array member of
    a structure literal as musl's lookup_name.c writes an address, and an array of arrays.

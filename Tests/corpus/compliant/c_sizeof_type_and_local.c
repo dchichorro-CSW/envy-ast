@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_sizeof_type_and_local.c
+* Description: Compliant case for MISRA C:2025 Rule 12.5 (R043).
+********************************************************************************
+*/
+
 /* R043 compliant: sizeof of a type name, and of a local array object, both measure
    what they name — neither is a parameter declared as an array. */
 

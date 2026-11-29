@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_used_label_and_params.c
+* Description: Compliant case for MISRA C:2025 Rules 2.6 and 2.7 (R056, R057).
+********************************************************************************
+*/
+
 /* R056 / R057 compliant: every parameter is read, and the function declares no
    label at all.
 

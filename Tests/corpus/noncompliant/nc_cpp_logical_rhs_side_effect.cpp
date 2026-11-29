@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_logical_rhs_side_effect.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.14.1 (R375).
+********************************************************************************
+*/
+
+/*
  * R375 non-compliant — MISRA C++:2023 Rule 8.14.1, the right operand of && or || with a
  * persistent side effect, which then happens on some paths and not on others. An
  * assignment and an increment, as in C; and the two kinds the readings R472-D1 and R472-D2

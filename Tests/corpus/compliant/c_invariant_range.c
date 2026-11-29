@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_range.c
+* Description: Compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 (Rule 14.3) — comparisons a type's range does not decide, and the one conversion
    that makes range reasoning unsound.
 

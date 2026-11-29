@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.c
+* Description: Source file of the whole-program case c_cond_branch_own_file.
+********************************************************************************
+*/
+
 /* R148 compliant: headers read inside this file's conditionals, every branch of which
    is in the file of its own #if.
 

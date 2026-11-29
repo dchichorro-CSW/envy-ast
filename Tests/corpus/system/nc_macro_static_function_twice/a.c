@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case nc_macro_static_function_twice.
+********************************************************************************
+*/
+
 /* The first unit to define 'next_value', which the finding in b.c is measured against. */
 #include "handler.h"
 

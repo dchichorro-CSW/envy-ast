@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_undef.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.5 (R139).
+********************************************************************************
+*/
+
 /* R139 non-compliant: removes macro definitions, which Rule 20.5 advises against —
    the set of macros in force then depends on position in the file. */
 #define BUFFER_LIMIT 128

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_forwarding_reference_lambda.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.6.2 (R474).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R474 compliant — MISRA C++:2023 Rule 28.6.2 for lambdas: a generic lambda's

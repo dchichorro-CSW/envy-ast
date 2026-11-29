@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c.c
+* Description: Source file of the whole-program case c_unused_header_macros_spread.
+********************************************************************************
+*/
+
 /* The third unit. */
 #include "spread.h"
 

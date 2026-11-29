@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: tags.c
+* Description: Source file of the whole-program case nc_defining_name_tag_shapes.
+********************************************************************************
+*/
+
 /* R071 (5.9) non-compliant: three tags, each beside a static object of its own unit with
    the same name -- a structure whose tag and object are declared together, musl's
    'static struct builtin_tls { ... } builtin_tls[1];', a union and an enumeration. Each

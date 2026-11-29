@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case nc_cpp_odr_units_differ.
+********************************************************************************
+*/
+
 /* R330 (6.2.1): one definition, written once in this header, that the two units of
    the program compile differently.
 

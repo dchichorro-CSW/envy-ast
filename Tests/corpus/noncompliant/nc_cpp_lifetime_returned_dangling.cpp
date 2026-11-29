@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_returned_dangling.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: a return that hands the caller a way to reach an object
 // the return itself ends -- an object of the function's own frame, or a temporary of the
 // return statement. The standard's own example under Rule 6.8.2 comes first: a local

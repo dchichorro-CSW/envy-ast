@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_includes.cpp
+* Description: Non-compliant case for R437, R443 and R444.
+********************************************************************************
+*/
+
+/*
  * R437 / R443 / R444 non-compliant — MISRA C++:2023 Rules 19.0.3, 19.2.2, 19.2.3.
  * The three ways an #include can be written wrongly: a header name containing a
  * comment-opening sequence, a name produced by macro expansion rather than

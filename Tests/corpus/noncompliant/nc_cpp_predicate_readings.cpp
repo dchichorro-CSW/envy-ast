@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R472 — MISRA C++:2023 Rule 28.3.1: the shapes the detector passes over, each a reading

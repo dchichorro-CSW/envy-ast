@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnamed_namespace_source.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.3.1 (R397).
+********************************************************************************
+*/
+
+/*
  * R397 compliant — MISRA C++:2023 Rule 10.3.1. The unnamed namespace is written in
  * the implementation file, which is where it belongs and what Rule 6.5.1 recommends:
  * a translation unit's own unnamed namespace is its own by definition, so nothing is

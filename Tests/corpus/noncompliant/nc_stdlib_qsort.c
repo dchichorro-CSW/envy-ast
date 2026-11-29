@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_qsort.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.9 (R156).
+********************************************************************************
+*/
+
 /* R156 non-compliant: uses the Standard Library search and sort functions, which
    Rule 21.9 forbids — both call back into user code the library cannot check. */
 #include <stdlib.h>

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compound_assign_essential.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.3 (R098).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) — compound assignment. MISRA reads `x op= y` as `x = x op y`, so the
    value stored is the notional `x op y` and the rule applies to it exactly as it does to
    the written-out form.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_header_scope.c
+* Description: Non-compliant C case: preprocessor header scope.
+********************************************************************************
+*/
+
 /* R059 R060 R062 R066 R080 R081 R135 R138 R139 R140 R141 R142 R143 R144 R145 R147 R149
    non-compliant -- and every finding is in the companion header, nc_pp_header_scope.h.
 

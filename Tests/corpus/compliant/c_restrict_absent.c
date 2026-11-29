@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_restrict_absent.c
+* Description: Compliant case for MISRA C:2025 Rule 8.14 (R031).
+********************************************************************************
+*/
+
 /* R031 (8.14) compliant: no restrict written anywhere in the project's code. Calling a
    library function whose parameters the library declares restrict is not a use, and
    neither is any other qualifier in the positions the rule now looks at. */

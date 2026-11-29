@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_promotion_signedness.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5: integral promotion and the usual arithmetic
  * conversions change an operand's signedness. One finding per converted operand, at the
  * operand, judged against the type its operator finally computes in.

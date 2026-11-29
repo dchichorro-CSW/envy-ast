@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_array_member_bound.c
+* Description: Compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
 /* R122 (18.1) compliant: constant indices that stay inside an array member or a single
    object, and the trailing placeholder of the C90 flexible-array idiom. A pointer one
    past a member's last element, or one past a single object, may be formed though not

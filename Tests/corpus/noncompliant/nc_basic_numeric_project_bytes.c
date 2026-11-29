@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_basic_numeric_project_bytes.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) non-compliant: a project's own byte names, as Lua and SQLite write them
    -- 'lu_byte', 'ls_byte', 'etByte' -- each a part of its name that names a width only by
    convention. Reported since 2026-10-17, the user's decision: a byte is a unit of

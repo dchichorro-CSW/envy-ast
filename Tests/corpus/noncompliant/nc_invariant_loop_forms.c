@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_loop_forms.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant (Rule 14.3): MISRA C:2025 permits exactly four invariant loops -- for
    (;; ), while ( true ), do ... while ( true) and do ... while ( false ), with 1 and 0 for
    true and false. A loop whose condition only folds to one of those values is not among them;

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_conformance.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 4.1.1 and 4.1.2 (R310, R311).
+********************************************************************************
+*/
+
+/*
  * R310 / R311 non-compliant — MISRA C++:2023 Rules 4.1.1 and 4.1.2.
  *
  * 4.1.1: a program shall conform to C++17, and the clause this analyser can

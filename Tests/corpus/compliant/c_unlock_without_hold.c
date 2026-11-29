@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unlock_without_hold.c
+* Description: Compliant case for MISRA C:2025 Rule 22.17 (R190).
+********************************************************************************
+*/
+
 /* R190 (22.17) compliant: every unlock this block can see follows a lock of the same
    mutex, and every wait names one the block holds.
 

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unused_parameter_instantiations.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.2.2 (R305).
+********************************************************************************
+*/
+
+/*
  * R305 compliant — MISRA C++:2023 Rule 0.2.2 asked of each instantiation of a template:
  * a parameter whose use varies between instantiations declared [[maybe_unused]], as the
  * rationale says; a parameter every instantiation reads, whichever 'if constexpr' branch

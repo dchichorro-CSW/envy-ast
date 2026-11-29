@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.c
+* Description: Source file of the whole-program case nc_dup_object.
+********************************************************************************
+*/
+
 /* The second definition of shared_config — the duplicate that Rule 8.6 forbids. */
 extern int shared_config;   //@ R088 R207
 int shared_config = 2;                      //@ R207

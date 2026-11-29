@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_unknown_offset.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, the address of a local array moved by an
  * amount mind-the-ast cannot compute, read as the subscript it spells: 'a + i' is '&a[ i ]' and
  * 'a - i' is '&a[ -i ]', which R342 has always reported, so the caller is handed a pointer

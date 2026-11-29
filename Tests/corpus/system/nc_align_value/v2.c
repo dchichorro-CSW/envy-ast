@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: v2.c
+* Description: Source file of the whole-program case nc_align_value.
+********************************************************************************
+*/
+
 /* Declares the same external object with a different explicit alignment. Each
    file compiles on its own; only comparing them reveals the inconsistency. */
 extern _Alignas(8) int cache[8];   //@ R088 R207

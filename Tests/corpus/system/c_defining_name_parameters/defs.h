@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.h
+* Description: Header of the whole-program case c_defining_name_parameters.
+********************************************************************************
+*/
+
 /* The interface of defs.c, and a function the program declares and never defines, whose
    prototype names its parameter like nothing the program defines with linkage. */
 #ifndef C_DEFINING_NAME_PARAMETERS_DEFS_H

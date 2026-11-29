@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_promotion_templates.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5 in templates. A template's pattern is judged nowhere:
  * an operand there may have a fixed type and a value that depends on a parameter, so the
  * exceptions for a constant cannot be decided, and the instantiations are judged

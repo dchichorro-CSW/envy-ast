@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_float_counter_member.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 non-compliant (Rule 14.1): the counter is a member of a structure, or an array
    element -- the definition before chapter 14 names both -- and it may decide the end of the
    loop through a break rather than through the controlling expression. */

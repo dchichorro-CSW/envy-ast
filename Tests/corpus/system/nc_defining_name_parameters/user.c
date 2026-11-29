@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case nc_defining_name_parameters.
+********************************************************************************
+*/
+
 /* Refers to every object and function the other files define with external linkage,
    so that each is used beyond its own file. */
 #include <stdint.h>

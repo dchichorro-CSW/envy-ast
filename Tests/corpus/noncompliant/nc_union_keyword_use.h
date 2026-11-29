@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_keyword_use.h
+* Description: Companion header of nc_union_keyword_use.c.
+********************************************************************************
+*/
+
 /* A vendor header, made a system header the way a compiler's search path would make it.
    The union it defines is the library's, and so is the macro that names it. */
 #ifndef NC_UNION_KEYWORD_USE_H

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_override_shapes.c
+* Description: Compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 (9.4) compliant: every element given one value, whatever the designators and left-out
    braces do to the position. `{ 0, 1, 2, .z = 3 }` fills w, s.x, s.y and then z, and
    `{ 1, 2, [ 1 ] = { 3, 4 } }` fills the first row and then the second -- both were

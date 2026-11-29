@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_scope_distinct.c
+* Description: Compliant case for MISRA C:2025 Rule 5.2 (R064).
+********************************************************************************
+*/
+
 /* R064 compliant: the cases a looser reading of Rule 5.2 would report.
 
    The long names here separate at character 59, comfortably inside the 63 a C99

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shared_library_buffer.c
+* Description: Compliant case for MISRA C:2025 Rule 21.20 (R167).
+********************************************************************************
+*/
+
 /* R167 (21.20) compliant: each result is finished with before anything calls back into
    the same group.
 

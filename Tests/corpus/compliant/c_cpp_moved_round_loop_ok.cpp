@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_moved_round_loop_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 compliant — MISRA C++:2023 Rule 28.6.3 round a loop. A move inside a loop
  * body is followed back to the top of the loop, and none of these objects reaches
  * the next pass still moved from:

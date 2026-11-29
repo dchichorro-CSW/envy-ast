@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_parameter.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 non-compliant — MISRA C++:2023 Rule 6.8.3 into an object the function did not
  * declare, or declared further out. The address of a local stored through a pointer
  * parameter the function never retargets, or through a reference parameter, lands in

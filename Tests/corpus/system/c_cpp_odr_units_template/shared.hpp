@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_template.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: templates two units use differently and compile alike.
 
    one.cpp makes Slot<std::int32_t> and calls its member template as<>(); two.cpp

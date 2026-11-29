@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: exempt.hpp
+* Description: Header of the whole-program case c_cpp_recursion_exempt.
+********************************************************************************
+*/
+
 // R368 compliant (C++ Rule 8.2.10): overloads that call one another are different
 // functions and no cycle; a lambda that names the function enclosing it is a function of its
 // own, never invoked here; and a pair of constexpr functions evaluated only during

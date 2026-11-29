@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_bitfield_width.c
+* Description: Compliant case for MISRA C:2025 Rule 10.3 (R098).
+********************************************************************************
+*/
+
 /* R098 compliant: reading a narrow bit-field into an object wide enough to hold it.
    Appendix D.4 gives a bit-field the essential type of the lowest-rank type able to
    represent it -- the UTLR for an unsigned field -- not the type it was declared with.

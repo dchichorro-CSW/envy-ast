@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unwritten_member_guarded.c
+* Description: Compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 compliant — MISRA C:2025 Rule 9.1, the member-level clause, where a member of
  * the same aggregate decides whether the unwritten member is read: a flag tested by
  * an if, by a macro accessor's '?:', and by an if with an else. Each flag is

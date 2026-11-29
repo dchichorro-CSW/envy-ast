@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_enum_boolean_tagged.c
+* Description: Compliant case for MISRA C:2025 Rules 14.3, 14.4 and 10.3 (R029, R030, R098).
+********************************************************************************
+*/
+
 //@boolean-type bool_t
 /* R029/R030/R098 compliant: the same Boolean enumeration with a tag, the typedef written in
    the same declaration. That declaration is what defines the Boolean type, so the

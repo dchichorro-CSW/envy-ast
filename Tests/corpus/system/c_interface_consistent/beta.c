@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case c_interface_consistent.
+********************************************************************************
+*/
+
 /* A second unit that reads the shared array, so it is genuinely shared across the
    program and Rules 8.7 and 8.9 stay out of a fixture about Rule 8.3. */
 #include "api.h"

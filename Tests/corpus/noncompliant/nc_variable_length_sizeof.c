@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_variable_length_sizeof.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.8 (R129).
+********************************************************************************
+*/
+
 /* R129 (18.8) non-compliant: a variable-length array type named as the operand of
    sizeof or _Alignof. The rule is about the type, and a type name in sizeof uses it as
    plainly as a declaration does -- its size is then worked out while the program runs.

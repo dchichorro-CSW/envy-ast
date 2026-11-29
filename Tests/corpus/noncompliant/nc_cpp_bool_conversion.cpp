@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_bool_conversion.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.1 (R347).
+********************************************************************************
+*/
+
 /* R347 (7.0.1): a conversion from bool.
 
    A Boolean does take part in integral promotion, so all of this compiles — and

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_to_bool_conversion.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.2 (R348).
+********************************************************************************
+*/
+
 /* R348 (7.0.2) compliant: every expression that reaches a conversion to bool
    already has type bool, produced by an explicit test.
 

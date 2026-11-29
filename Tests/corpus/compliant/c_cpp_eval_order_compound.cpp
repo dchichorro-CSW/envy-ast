@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_eval_order_compound.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
 // R313 compliant (C++ Rule 4.6.1): forms C++17 sequences that C leaves unsequenced. A
 // compound assignment orders its right operand before its left, as '=' does, and an
 // overloaded operator orders its operands as the built-in one it stands for, so a stream's

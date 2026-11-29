@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case c_cpp_odr_inline_alike.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: inline definitions written twice that are the same.
 
    Rule 6.2.3 (R332) reports every repetition, as it always has. Rule 6.2.1 reports

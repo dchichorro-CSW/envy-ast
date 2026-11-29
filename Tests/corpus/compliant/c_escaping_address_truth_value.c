@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_address_truth_value.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: the address of a local converted to a truth value, which is
    what leaves -- returned as a bool, as a _Bool, or as an array that decays first, and
    stored in a static flag, in a member of a static structure, in the caller's flag

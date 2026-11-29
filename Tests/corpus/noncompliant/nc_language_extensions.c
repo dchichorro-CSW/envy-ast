@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_language_extensions.c
+* Description: Non-compliant case for MISRA C:2025 Dir 1.2 (R202).
+********************************************************************************
+*/
+
 /* R202 (Dir 1.2) — constructs the compiler provides that the C Standard does not.
 
    Knowing which toolchain is in use is not what this needs: an extension is visible in the

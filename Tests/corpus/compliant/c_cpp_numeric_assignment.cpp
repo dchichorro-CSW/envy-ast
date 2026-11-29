@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_numeric_assignment.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 (C++ 7.0.6) compliant: assignments and initializations between numeric types the
  * rule permits -- one type in all but name, a narrower named source of the same category
  * and signedness, or an integer constant expression the target can hold.

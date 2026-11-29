@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_macro_system_parameter.c
+* Description: Compliant case for MISRA C:2025 Rule 5.4 (R066).
+********************************************************************************
+*/
+
 /* R066 compliant, and a permanent guard against a false positive that a literal
    reading of Rule 5.4 produces.
 

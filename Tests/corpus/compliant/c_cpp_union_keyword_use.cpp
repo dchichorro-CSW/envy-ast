@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_union_keyword_use.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 12.3.1 (R407).
+********************************************************************************
+*/
+
 // R407 (C++ 12.3.1): the uses of a union that raise no finding of their own. A union
 // the unit defines is reported once, at its definition, whatever spells its name later
 // -- with the keyword or without it. A vendor's union named without the keyword, or

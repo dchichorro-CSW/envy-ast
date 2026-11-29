@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_assembly_isolation.c
+* Description: Compliant case for MISRA C:2025 Dir 4.3 (R204).
+********************************************************************************
+*/
+
 /* R204 (Dir 4.3) compliant: every assembly instruction is what its function exists to
    execute, or is written inside a macro.
 

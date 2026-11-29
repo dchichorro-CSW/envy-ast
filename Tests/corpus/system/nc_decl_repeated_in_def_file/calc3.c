@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: calc3.c
+* Description: Source file of the whole-program case nc_decl_repeated_in_def_file.
+********************************************************************************
+*/
+
 #include "api3.h"
 
 /* The header has already declared both of these in this unit. */

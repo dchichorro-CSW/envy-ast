@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_restrict_generic.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.14 (R031).
+********************************************************************************
+*/
+
 /* R031 (8.14) non-compliant: the type an association of a generic selection names is a
    type name written in an expression, like the one in a cast or sizeof, and restrict
    there is a use of the qualifier the rule forbids. Until 2026-10-16 only casts, sizeof,
