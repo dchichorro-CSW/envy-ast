@@ -17,6 +17,7 @@
 * 10.09.2026    Zaikin I.            The project page's own dialog, drawn after the pane
 * 26.09.2026    Zaikin I.            The evidence report: asked for, run, and answered
 * 28.11.2026    Zaikin I.            Zoom: Ctrl with the wheel, =, - and 0; the caption scales
+* 29.11.2026    Zaikin I.            The caption: the mark and a quieter name, no version
 * ****************************************************************************
 */
 
@@ -27,6 +28,8 @@
 #include <imgui.h>
 
 #include <algorithm>
+#include <cfloat>
+#include <cmath>
 #include <cstdio>
 
 namespace mind_the_ast::ui
@@ -44,6 +47,83 @@ namespace mind_the_ast::ui
 
         /** @brief How long the zoom is shown after it changes, in seconds. */
         constexpr double kZoomNoteSeconds = 1.2;
+
+        /** @brief Side of the program's mark in the caption, in design pixels. */
+        constexpr float kMarkSide = 22.0f;
+
+        /*
+         *   The mark's two colours: the README's, an amber square holding `{•}`
+         *   in dark ink. The same in both themes, because a mark is a name and
+         *   not a meaning — which is also why they are not Palette accents.
+         */
+        constexpr unsigned int kMarkFill = IM_COL32(0xFF, 0xB0, 0x20, 0xFF); ///< #ffb020
+        constexpr unsigned int kMarkInk  = IM_COL32(0x1A, 0x12, 0x06, 0xFF); ///< #1a1206
+
+        /**
+         * @brief Draw one character centred on its own ink rather than its line box.
+         *
+         * A brace's line box holds room for accents above and descenders below,
+         * and centring that box puts the brace visibly low in a square.
+         *
+         * @param draw   Draw list to append to.
+         * @param font   The face.
+         * @param size   Font size, in screen pixels.
+         * @param letter The character; ASCII.
+         * @param centre Where its ink is centred.
+         * @param ink    Packed colour.
+         */
+        void centred_letter(ImDrawList* draw, ImFont* font, float size, char letter,
+                            const ImVec2& centre, unsigned int ink)
+        {
+            ImFontBaked*       baked = font->GetFontBaked(size);
+            const ImFontGlyph* glyph =
+                (baked != nullptr) ? baked->FindGlyphNoFallback(static_cast<ImWchar>(letter))
+                                   : nullptr;
+
+            const char text[2] = { letter, '\0' };
+
+            if ((glyph == nullptr) || (glyph->X1 <= glyph->X0) || (glyph->Y1 <= glyph->Y0))
+            {
+                const ImVec2 box = font->CalcTextSizeA(size, FLT_MAX, 0.0f, text);
+
+                draw->AddText(font, size,
+                              ImVec2(centre.x - (box.x * 0.5f), centre.y - (box.y * 0.5f)), ink,
+                              text);
+
+                return;
+            }
+
+            const float  scale = size / baked->Size;
+            const ImVec2 pen   = ImVec2(centre.x - (((glyph->X0 + glyph->X1) * 0.5f) * scale),
+                                        centre.y - (((glyph->Y0 + glyph->Y1) * 0.5f) * scale));
+
+            draw->AddText(font, size, pen, ink, text);
+        }
+
+        /**
+         * @brief Where the middle of a lowercase word's ink sits below its line top.
+         *
+         * Taken from 'd', which runs from the ascender to the baseline: the
+         * part of "mind-the-ast" the eye reads as the word's height.
+         *
+         * @param font The face.
+         * @param size Font size, in screen pixels.
+         * @return The offset, in screen pixels.
+         */
+        float word_middle(ImFont* font, float size)
+        {
+            ImFontBaked*       baked = font->GetFontBaked(size);
+            const ImFontGlyph* glyph =
+                (baked != nullptr) ? baked->FindGlyphNoFallback(static_cast<ImWchar>('d'))
+                                   : nullptr;
+
+            if ((glyph == nullptr) || (glyph->Y1 <= glyph->Y0))
+            {
+                return size * 0.5f;
+            }
+
+            return ((glyph->Y0 + glyph->Y1) * 0.5f) * (size / baked->Size);
+        }
     } // namespace
 
     float Ui::Scale() const
@@ -370,31 +450,59 @@ namespace mind_the_ast::ui
                       ImVec2(start.x + width, start.y + caption),
                       Palette::Color(Accent::Line, dark_theme));
 
-        /* ---- identity ---- */
-        float title_ascent = 0.0f;
-        float title_top    = 0.0f;
-
-        if (window != nullptr)
+        /* ---- identity ----
+           The mark, and the name beside it in the body face a step quieter than
+           the text. The project's own name is the bold line right under this
+           strip, and a bold name here at a larger size read as two headings
+           stacked on each other — the user's finding, 2026-11-29. The version
+           is not up here at all: it is in the page's footer and on the
+           settings page, where a reader looking for it looks. */
         {
-            ImGui::PushFont(window->FontHead(), Window::kHeadSize);
+            const float  side   = kMarkSide * scale;
+            const ImVec2 corner = ImVec2(start.x + (16.0f * scale),
+                                         start.y + std::floor((caption - side) * 0.5f));
+            const ImVec2 centre = ImVec2(corner.x + (side * 0.5f), corner.y + (side * 0.5f));
+
+            draw->AddRectFilled(corner, ImVec2(corner.x + side, corner.y + side), kMarkFill,
+                                5.0f * scale);
+
+            ImFont* const brace_face =
+                (window != nullptr) ? window->FontHead() : ImGui::GetFont();
+            const float brace_size = std::round(side * 0.74f);
+            const float reach      = side * 0.29f;
+
+            centred_letter(draw, brace_face, brace_size, '{',
+                           ImVec2(centre.x - reach, centre.y), kMarkInk);
+            centred_letter(draw, brace_face, brace_size, '}',
+                           ImVec2(centre.x + reach, centre.y), kMarkInk);
+            draw->AddCircleFilled(centre, std::max(1.5f, side * 0.075f), kMarkInk, 12);
+
+            if (window != nullptr)
+            {
+                ImGui::PushFont(window->FontBody(), Window::kBodySize);
+            }
+
+            /* Between the text and the disabled grey, which the theme does not
+               name: present, and not competing with the project's name. */
+            const ImVec4 full = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+            const ImVec4 dim  = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+            const ImVec4 word =
+                ImVec4((full.x * 0.6f) + (dim.x * 0.4f), (full.y * 0.6f) + (dim.y * 0.4f),
+                       (full.z * 0.6f) + (dim.z * 0.4f), 1.0f);
+
+            ImFont* const face = ImGui::GetFont();
+            const float   size = ImGui::GetFontSize();
+
+            draw->AddText(face, size,
+                          ImVec2(corner.x + side + (9.0f * scale),
+                                 std::round(centre.y - word_middle(face, size))),
+                          ImGui::GetColorU32(word), build::app_title);
+
+            if (window != nullptr)
+            {
+                ImGui::PopFont();
+            }
         }
-
-        title_ascent = ImGui::GetFontBaked()->Ascent;
-        title_top    = (caption - ImGui::GetTextLineHeight()) * 0.5f;
-
-        ImGui::SetCursorPos(ImVec2(18.0f * scale, title_top));
-        ImGui::TextUnformatted(build::app_title);
-
-        if (window != nullptr)
-        {
-            ImGui::PopFont();
-        }
-
-        /* The version sits on the title's baseline: the two faces are aligned
-           by their tops otherwise, which puts the smaller one visibly high. */
-        ImGui::SameLine(0.0f, 10.0f * scale);
-        ImGui::SetCursorPosY(title_top + title_ascent - ImGui::GetFontBaked()->Ascent);
-        ImGui::TextDisabled("%s", build::version);
 
         /* ---- window buttons, right to left ---- */
         const bool maximized = (window != nullptr) && window->IsMaximized();

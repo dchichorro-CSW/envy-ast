@@ -13,6 +13,7 @@
 * 12.09.2026    Zaikin I.            The settings page, and the way in to it
 * 15.09.2026    Zaikin I.            The bar and the panel under it share one edge
 * 26.09.2026    Zaikin I.            The evidence report, asked for from the page
+* 29.11.2026    Zaikin I.            One height for the bar; a familiar tree; Deviated alone
 * ****************************************************************************
 */
 
@@ -218,18 +219,22 @@ namespace mind_the_ast::ui
         /**
          * @brief Draw the folder or file glyph beside a tree row.
          *
-         * Drawn from line segments for the reason the caption buttons are: the
-         * glyph is not in an interface font, and a font that lacks one renders a
-         * replacement box.
+         * Drawn from shapes for the reason the caption buttons are: the glyph
+         * is not in an interface font, and a font that lacks one renders a
+         * replacement box. The shapes are the ones a reader knows from the
+         * system's own file explorer — a two-tone folder that opens, a sheet
+         * with its corner turned — in the theme's neutral grey, because colour
+         * on this page means a category.
          *
          * @param draw      Draw list to append to.
          * @param centre    Where the glyph is centred.
+         * @param side      How big its box is, in screen pixels.
          * @param directory Whether it is a folder rather than a file.
          * @param open      Whether that folder is expanded.
-         * @param colour    Packed colour.
+         * @param dark      Whether the dark theme is active.
          */
-        static void DrawNodeIcon(ImDrawList* draw, const ImVec2& centre, bool directory,
-                                 bool open, unsigned int colour);
+        static void DrawNodeIcon(ImDrawList* draw, const ImVec2& centre, float side,
+                                 bool directory, bool open, bool dark);
 
         /**
          * @brief The metrics band for the selected scope.
@@ -310,9 +315,13 @@ namespace mind_the_ast::ui
          *                 opacity instead, because a neutral fill beside dimmed
          *                 text is the one shape a reader scanning a thousand
          *                 rows does not see.
+         * @param height   How tall it is. Zero means a line and five pixels over
+         *                 and under, which is what a plate on a findings row
+         *                 fits in; the bar passes a frame's height, so its
+         *                 pills and its buttons are one height.
          */
         void DrawChip(const char* text, unsigned int ink, unsigned int letters, bool with_dot,
-                      bool dark, unsigned int fill = 0U);
+                      bool dark, unsigned int fill = 0U, float height = 0.0f);
 
         /**
          * @brief One pill that can be switched off, for a category count.
@@ -421,6 +430,11 @@ namespace mind_the_ast::ui
 
         float finding_row = 0.0f; ///< Height of one row of the finding list, this frame.
 
+        /* The folder the latest single click newly selected, so the second
+           click of a double-click opens it rather than undoing what the first
+           one did. kNoNode once that click toggled something instead. */
+        uint32_t fresh_select = Tree::kNoNode; ///< Folder the last click selected.
+
         std::string root;              ///< The project root, forward-slashed.
         std::string name;              ///< Its last component, for the bar.
         std::string relative;          ///< A short path shown under the name.
@@ -447,7 +461,8 @@ namespace mind_the_ast::ui
         /* The fourth switch, and not a category: it hides findings a deviation
            record covers. On by default and deliberately so — an unapproved
            record excuses nothing, so the findings it names still fail the build,
-           and a list that hid them by default would be hiding live failures. */
+           and a list that hid them by default would be hiding live failures.
+           Left on with every category switched off, it lists only them. */
         bool show_deviated = true; ///< Findings a record covers are listed.
 
         uint32_t scoped_mask  = 0xFFFFFFFFU; ///< Which switches `scoped` was built with.

@@ -13,6 +13,7 @@
 * Change history:
 * Date        | Author             | Change
 * 07.09.2026    Zaikin I.            Draft
+* 29.11.2026    Zaikin I.            The caption carries the mark and no version
 * ****************************************************************************
 */
 
@@ -78,7 +79,7 @@ namespace mind_the_ast::ui
         }
 
     private: // Sections
-        /** @brief Caption strip: title, version, theme switch and window buttons. */
+        /** @brief Caption strip: the mark and the name, theme switch and window buttons. */
         void DrawCaption();
 
         /** @brief Ctrl with =, - or 0: zoom in, out, or back to the design's size. */
