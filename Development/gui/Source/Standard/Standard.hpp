@@ -11,6 +11,7 @@
 * Date        | Author             | Change
 * 10.09.2026    Zaikin I.            Draft
 * 25.09.2026    Zaikin I.            Retarget: the plans on offer, for another project root
+* 29.11.2026    Zaikin I.            Wanted: the height the dialog needs, for the host window
 * ****************************************************************************
 */
 
@@ -29,9 +30,10 @@ namespace mind_the_ast::ui
     /*
      *   What a run is judged against.
      *
-     *   `plan` is empty for the standard exactly as written, which is what the
-     *   shipped `strict` also is; otherwise it is the name of a shipped plan or
-     *   the path to one, which is exactly what `--profile=` takes.
+     *   `plan` is empty for no plan named — the project's own where it has one,
+     *   and otherwise the standard exactly as written, which is what the shipped
+     *   `strict` also is; otherwise it is the name of a shipped plan or the path
+     *   to one, which is exactly what `--profile=` takes.
      */
     struct Judgement
     {
@@ -74,6 +76,16 @@ namespace mind_the_ast::ui
         {
             return open;
         }
+
+        /**
+         * @brief How tall the host window has to be to show this one whole.
+         *
+         * The dialog's own height, as its columns measured it on the last frame
+         * it was drawn, and the margin it keeps from the window's edges.
+         *
+         * @return Interface units; zero while it is closed or not yet measured.
+         */
+        float Wanted() const;
 
     public: // What this installation carries
         /**
@@ -157,5 +169,7 @@ namespace mind_the_ast::ui
         std::vector<PlanChoice> plans;         ///< What this installation offers.
         std::filesystem::path   shipped;       ///< Where the shipped plans were found.
         bool                    found = false; ///< Whether any were.
+
+        float natural = 0.0f; ///< The height its columns asked for, last drawn.
     };
 } // namespace mind_the_ast::ui

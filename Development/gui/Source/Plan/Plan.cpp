@@ -11,6 +11,7 @@
 * 10.09.2026    Zaikin I.            Draft
 * 10.09.2026    Zaikin I.            The plans this installation ships
 * 28.11.2026    Zaikin I.            No $schema supplied; one the file carries is kept
+* 29.11.2026    Zaikin I.            The project's own plan offered first, written or not
 * ****************************************************************************
 */
 
@@ -128,6 +129,36 @@ namespace mind_the_ast::ui
 
         PlanChoice choice;
 
+        /* The project's own, first: it is the reader's own and the one a
+           committed decision belongs in, and it is what a run gets with no plan
+           named. Offered before it is written too — the user's instruction of
+           2026-11-29, that the list offer the reader's plan and not only the
+           shipped ones. Choosing it then names no plan, and the analyser judges
+           against the standard as written until a decision writes the file. */
+        if (!project_root.empty())
+        {
+            const std::filesystem::path own = FileIn(Platform::FromUtf8(project_root));
+
+            choice = PlanChoice();
+
+            choice.path    = own;
+            choice.project = true;
+            choice.exists  = std::filesystem::is_regular_file(own, error);
+
+            if (choice.exists)
+            {
+                choice.readable = Describe(own, choice);
+            }
+
+            /* Named by its file rather than by what it calls itself. A
+               reader recognises `mind-the-ast-profile.json` — it is the name the
+               analyser auto-loads and the name in their repository — where
+               the `name` inside it is whatever somebody once typed. */
+            choice.name = kFileName;
+
+            offered.push_back(choice);
+        }
+
         if (!shipped.empty())
         {
             std::vector<std::filesystem::path> files;
@@ -156,33 +187,6 @@ namespace mind_the_ast::ui
                 {
                     offered.push_back(choice);
                 }
-            }
-        }
-
-        /* The project's own, last, because it is the one a reader recognises
-           without being told and the shipped ones are what they choose between.
-           Offered only when it is there: a plan that does not exist cannot be
-           chosen, and the analyser would refuse the path. */
-        if (!project_root.empty())
-        {
-            const std::filesystem::path own = FileIn(Platform::FromUtf8(project_root));
-
-            if (std::filesystem::is_regular_file(own, error))
-            {
-                choice = PlanChoice();
-
-                choice.path    = own;
-                choice.project = true;
-
-                choice.readable = Describe(own, choice);
-
-                /* Named by its file rather than by what it calls itself. A
-                   reader recognises `mind-the-ast-profile.json` — it is the name the
-                   analyser auto-loads and the name in their repository — where
-                   the `name` inside it is whatever somebody once typed. */
-                choice.name = kFileName;
-
-                offered.push_back(choice);
             }
         }
 

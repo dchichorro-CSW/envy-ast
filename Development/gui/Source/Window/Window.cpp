@@ -12,6 +12,7 @@
 * 17.09.2026    Zaikin I.            MIND_THE_AST_UI_SCALE, so the interface can be
 *                                    photographed at a size the screen cannot
 *                                    otherwise give it
+* 29.11.2026    Zaikin I.            Opens at its content's height; a caret in both themes
 * ****************************************************************************
 */
 
@@ -543,7 +544,8 @@ namespace mind_the_ast::ui
          * @param lparam Message lparam.
          * @return The message result.
          */
-        LRESULT CALLBACK mind_the_ast_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
+        LRESULT CALLBACK mind_the_ast_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam,
+                                               LPARAM lparam)
         {
             switch (msg)
             {
@@ -673,6 +675,65 @@ namespace mind_the_ast::ui
             SetWindowPos(hwnd, nullptr, 0, 0, 0, 0,
                          SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER |
                              SWP_NOACTIVATE);
+        }
+
+        /**
+         * @brief Give the window exactly this size, frame and all.
+         *
+         * GLFW turns a requested size into a window rectangle by adding the
+         * native frame's borders and title bar, which install_custom_frame has
+         * taken away: every request came out 16 x 39 px larger than asked at
+         * 100 %, and a size asked for again on the next frame grew again. The
+         * difference is read back and taken off, which keeps this GLFW's
+         * business rather than a second copy of the frame arithmetic. The
+         * window's size limits still apply to the result.
+         *
+         * @param window The GLFW window.
+         * @param width  Wanted width, screen px.
+         * @param height Wanted height, screen px.
+         */
+        void resize_exactly(GLFWwindow* window, int width, int height)
+        {
+            glfwSetWindowSize(window, width, height);
+
+            int got_w = 0;
+            int got_h = 0;
+
+            glfwGetWindowSize(window, &got_w, &got_h);
+
+            if ((got_w != width) || (got_h != height))
+            {
+                glfwSetWindowSize(window, width - (got_w - width), height - (got_h - height));
+            }
+        }
+
+        /**
+         * @brief Put the window exactly here.
+         *
+         * The same trap as resize_exactly, in position: GLFW places the client
+         * area and works the window's corner out by taking the native frame
+         * off, so the window landed 8 px left of and 31 px above the point
+         * asked for — the project page opened with its caption past the top of
+         * the screen — and a position read and set again crept by as much each
+         * time. Read back and corrected the same way.
+         *
+         * @param window The GLFW window.
+         * @param x      Wanted left edge, screen px.
+         * @param y      Wanted top edge, screen px.
+         */
+        void move_exactly(GLFWwindow* window, int x, int y)
+        {
+            glfwSetWindowPos(window, x, y);
+
+            int got_x = 0;
+            int got_y = 0;
+
+            glfwGetWindowPos(window, &got_x, &got_y);
+
+            if ((got_x != x) || (got_y != y))
+            {
+                glfwSetWindowPos(window, x - (got_x - x), y - (got_y - y));
+            }
         }
 
         /**
@@ -880,10 +941,11 @@ namespace mind_the_ast::ui
                    The intake column is 760 wide and fits inside it comfortably.
                    In screen pixels at the monitor's scale, and never larger than
                    the window itself, so a small screen still works. */
+                least_height = std::min(static_cast<int>(kLeastHeight * monitor_y), actual_h);
+
                 glfwSetWindowSizeLimits(
                     handle, std::min(static_cast<int>(kLeastWidth * monitor_x), actual_w),
-                    std::min(static_cast<int>(kLeastHeight * monitor_y), actual_h),
-                    GLFW_DONT_CARE, GLFW_DONT_CARE);
+                    least_height, GLFW_DONT_CARE, GLFW_DONT_CARE);
 
                 if (work_w > 0 && work_h > 0)
                 {
@@ -893,6 +955,11 @@ namespace mind_the_ast::ui
             }
 
             install_custom_frame(handle);
+
+            /* Read after the frame is replaced, not before: the client then
+               covers what the title bar and borders did, and a size read earlier
+               would be taken by FitHeight for one the reader chose. */
+            glfwGetWindowSize(handle, &fitted_width, &fitted_tall);
 
             /* The first honest signal that this machine has no display driver:
                without one, neither VK_KHR_surface nor VK_KHR_win32_surface is
@@ -969,7 +1036,10 @@ namespace mind_the_ast::ui
             init_info.CheckVkResultFn              = report_vk;
             ImGui_ImplVulkan_Init(&init_info);
 
-            glfwShowWindow(handle); /* everything is ready: reveal the window */
+            /* Not shown yet. The intake screen sizes the window to what it draws,
+               and it can only measure that by drawing it; shown here, the window
+               would open at the size asked for above and visibly jump a frame
+               later. EndFrame shows it once the first frames have settled it. */
         }
         catch (...)
         {
@@ -1078,6 +1148,105 @@ namespace mind_the_ast::ui
 
         frame_render(wd, draw_data);
         frame_present(wd);
+
+        /* Shown after the frames that measure the screen and the dialog that
+           opens over it: the screen asks for its height on its first frame, and
+           a dialog whose children size themselves to their content knows its
+           own height a frame after that. */
+        if (!revealed)
+        {
+            ++frames_drawn;
+
+            if (frames_drawn >= kRevealFrames)
+            {
+                revealed = true;
+
+                glfwShowWindow(handle);
+            }
+        }
+    }
+
+    void Window::FitHeight(float height)
+    {
+        if (!fitting || (height <= 0.0f) ||
+            (glfwGetWindowAttrib(handle, GLFW_MAXIMIZED) != 0) ||
+            (glfwGetWindowAttrib(handle, GLFW_ICONIFIED) != 0))
+        {
+            return;
+        }
+
+        int current_w = 0;
+        int current_h = 0;
+
+        glfwGetWindowSize(handle, &current_w, &current_h);
+
+        /* A size this class did not set is the reader's — dragged, snapped, or
+           changed by a move to a monitor of another scale — and from then on the
+           window stays as they left it. */
+        if ((current_w != fitted_width) || (current_h != fitted_tall))
+        {
+            fitting = false;
+
+            return;
+        }
+
+        int work_x = 0;
+        int work_y = 0;
+        int work_w = 0;
+        int work_h = 0;
+
+        glfwGetMonitorWorkarea(glfwGetPrimaryMonitor(), &work_x, &work_y, &work_w, &work_h);
+
+        /* The height is in the interface's units, and the zoom is what the
+           frame is drawn at, so the window needs the height times the zoom. */
+        int wanted = static_cast<int>(std::ceil(height * zoom));
+
+        wanted = std::max(wanted, least_height);
+
+        if (revealed)
+        {
+            wanted = std::max(wanted, current_h);
+        }
+
+        /* The margin Enlarge keeps, so the two never disagree about how much of
+           the work area a window may take. */
+        const int margin = 40;
+
+        if (work_h > margin)
+        {
+            wanted = std::min(wanted, work_h - margin);
+        }
+
+        if (wanted == current_h)
+        {
+            return;
+        }
+
+        int at_x = 0;
+        int at_y = 0;
+
+        glfwGetWindowPos(handle, &at_x, &at_y);
+        resize_exactly(handle, current_w, wanted);
+        glfwGetWindowSize(handle, &current_w, &wanted);
+
+        if ((work_w > 0) && (work_h > 0))
+        {
+            /* Still hidden: centred, exactly as creation centres it. Shown: the
+               top stays where the reader sees it, and the window moves up only
+               as far as it must to keep its foot on the work area. */
+            if (!revealed)
+            {
+                at_y = work_y + ((work_h - wanted) / 2);
+            }
+            else if ((at_y + wanted) > (work_y + work_h))
+            {
+                at_y = std::max(work_y, work_y + work_h - wanted);
+            }
+
+            move_exactly(handle, at_x, at_y);
+        }
+
+        glfwGetWindowSize(handle, &fitted_width, &fitted_tall);
     }
 
     void Window::Minimize()
@@ -1133,13 +1302,16 @@ namespace mind_the_ast::ui
             return;
         }
 
-        glfwSetWindowSize(handle, wanted_w, wanted_h);
+        resize_exactly(handle, wanted_w, wanted_h);
 
         if ((work_w > 0) && (work_h > 0))
         {
-            glfwSetWindowPos(handle, work_x + ((work_w - wanted_w) / 2),
-                             work_y + ((work_h - wanted_h) / 2));
+            move_exactly(handle, work_x + ((work_w - wanted_w) / 2),
+                         work_y + ((work_h - wanted_h) / 2));
         }
+
+        /* Set by this class, so FitHeight does not take it for the reader's. */
+        glfwGetWindowSize(handle, &fitted_width, &fitted_tall);
     }
 
     void Window::ToggleMaximize()
@@ -1604,6 +1776,10 @@ namespace mind_the_ast::ui
                window (it has no post-processing stage and no copy of the frame),
                so depth is bought with opacity instead. */
             c[ImGuiCol_ModalWindowDimBg] = ImVec4(0.000f, 0.000f, 0.000f, 0.72f);
+            /* The caret is the text's own colour. Set in both themes because
+               neither inherits it: Dear ImGui's default is its dark style's,
+               which left a white caret on the light theme's white field. */
+            c[ImGuiCol_InputTextCursor] = c[ImGuiCol_Text];
 
             g_clear[0] = 0.098f;
             g_clear[1] = 0.106f;
@@ -1664,6 +1840,7 @@ namespace mind_the_ast::ui
                black, so the page behind reads as set back rather than as
                switched off. Same reasoning as the dark one above. */
             c[ImGuiCol_ModalWindowDimBg] = ImVec4(0.180f, 0.196f, 0.224f, 0.55f);
+            c[ImGuiCol_InputTextCursor]  = c[ImGuiCol_Text];
 
             g_clear[0] = 0.945f;
             g_clear[1] = 0.949f;
