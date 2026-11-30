@@ -1,0 +1,50 @@
+name: mind-the-ast
+description: Analyse a compilation database with mind-the-ast on Windows x64
+author: Iaroslav Zaikin
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  version:
+    description: Product version to download from the v<version> GitHub release
+    required: true
+    default: 1.0.0
+  compile-db:
+    description: Path to the compilation database
+    required: true
+  format:
+    description: Comma-separated report formats passed to --format
+    required: true
+    default: sarif,metrics
+  out:
+    description: Directory for reports passed to --out
+    required: true
+    default: reports
+  args:
+    description: Additional analyser arguments, using Windows command-line quoting
+    required: false
+    default: ''
+
+outputs:
+  exit-code:
+    description: The analyser's exit code
+    value: ${{ steps.analyse.outputs.exit-code }}
+  report-dir:
+    description: Absolute path to the report directory
+    value: ${{ steps.analyse.outputs.report-dir }}
+
+runs:
+  using: composite
+  steps:
+    - id: analyse
+      shell: pwsh
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_COMPILE_DB: ${{ inputs.compile-db }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        & "${{ github.action_path }}/Release/Invoke-MindTheAstAction.ps1"
+        exit $LASTEXITCODE

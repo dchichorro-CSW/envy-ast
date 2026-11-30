@@ -184,11 +184,13 @@ Every capability is reachable from the command line, because the command line is
 **GitHub Actions**
 
 ```yaml
-- name: Compliance gate
-  run: >
-    mind-the-ast analyse
-    --compile-db=compile_commands.json
-    --format=sarif --out=reports
+- uses: ragjarik/mind-the-ast@v1
+  with:
+    version: 1.0.0
+    compile-db: build/compile_commands.json
+    format: sarif,metrics
+    out: reports
+    args: --jobs=4
 
 - uses: actions/upload-artifact@v4
   if: always()
@@ -196,6 +198,8 @@ Every capability is reachable from the command line, because the command line is
     name: mind-the-ast-sarif
     path: reports/mind-the-ast.sarif
 ```
+
+Use a Windows runner such as `windows-latest`. The Action downloads the selected release, verifies its SHA-256, and returns the analyser's own exit code. `version` selects the `v<version>` release; `args` accepts any additional `analyse` flags. The `report-dir` and `exit-code` outputs are available to later steps.
 
 </td>
 <td width="50%" valign="top">
@@ -218,7 +222,7 @@ compliance:
 </tr>
 </table>
 
-No service to stand up, no daemon, no licence server, no network call. Add `--incremental` on a branch build to reuse every unit whose source, headers, command, catalog and plan are unchanged, and `--jobs=<n>` to take less of a shared runner.
+The analyser needs no service, daemon, licence server or network call; the GitHub Action's only download is the selected release archive. Add `--incremental` on a branch build to reuse every unit whose source, headers, command, catalog and plan are unchanged, and `--jobs=<n>` to take less of a shared runner.
 
 <br>
 
@@ -316,6 +320,23 @@ cmake --build Development/gui/out --config RelWithDebInfo
 ```
 
 Build `RelWithDebInfo` or `Release`, never `Debug`: the prebuilt Clang libraries use the release static C runtime (`/MT`), and a Debug build cannot link against them. The test suite is the rule corpus — 1 336 cases, each a C or C++ file marking the findings it expects on the lines they belong to. [`CLAUDE.md`](CLAUDE.md) describes the layout and how a rule is added.
+
+### Packaging a Windows release
+
+The product version comes from `Development/cli/CMakeLists.txt`. With the prerequisites above installed, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Release/Build-WindowsRelease.ps1
+```
+
+The script configures and builds both executables in `Release`, runs the full corpus, verifies the CLI's reported version, and assembles both programs, the rule catalogs, profiles, PDF fonts, Clang resource headers, licences and notices. It writes these files under `Release/windows/`:
+
+```text
+mind-the-ast-1.0.0-windows-x64.zip
+mind-the-ast-1.0.0-windows-x64.zip.sha256
+```
+
+Publish both as assets of the GitHub Release tagged `v1.0.0`. The consumer Action in the root `action.yml` downloads exactly that archive and checksum; no release workflow is required. `-SkipTests` is available for local packaging iterations, not for a release candidate.
 
 <br>
 
