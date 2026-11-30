@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_type_bitfields_union_member.c
+* Description: Non-compliant case for MISRA C:2025 Rules 6.1, 6.2 and 6.3 (R073, R074, R075).
+********************************************************************************
+*/
+
 /* R073 / R074 / R075 must-not-flag: every bit-field states its signedness — directly
    or through a typedef, which the rule permits — no named single-bit field is signed,
    and the bit-fields belong to a structure rather than to the union itself. Rule 6.3

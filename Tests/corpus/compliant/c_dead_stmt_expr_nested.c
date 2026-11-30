@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_dead_stmt_expr_nested.c
+* Description: Compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (2.2) compliant: a statement expression that is the last statement of another
    one hands its value on to it, so it is used exactly when the outer one is -- and the
    outer one here is stored, passed, returned or cast to void. Composing two GNU macros

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.c
+* Description: Source file of the whole-program case nc_interface_mismatch.
+********************************************************************************
+*/
+
 /* R083: the definition disagrees with the header on parameter names -- and worse,
    it swaps them, so a reader matching them up by name matches the wrong ones. This
    is the standard's own example. */

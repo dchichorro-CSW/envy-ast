@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_emergent_features.c
+* Description: Non-compliant case for MISRA C:2025 Rule 1.4 (R049).
+********************************************************************************
+*/
+
 /* R049 (1.4) — the bounds-checking interfaces of the Standard's optional annex.
 
    Two halves. The feature-test macro asks an implementation for them, and defining it to

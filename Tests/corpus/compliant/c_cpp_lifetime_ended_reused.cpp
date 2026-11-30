@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_ended_reused.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: an object a block ends, where nothing after the end reaches
 // it through the variable that named it. The variable is given a new value first -- by
 // name, through a reference bound to it or by a lambda that captures it -- or the object

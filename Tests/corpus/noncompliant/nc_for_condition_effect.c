@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_condition_effect.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 non-compliant (Rule 14.2): the second clause must have no persistent side effect --
    no modification, and no access to a volatile object, which the glossary counts the same
    way. */

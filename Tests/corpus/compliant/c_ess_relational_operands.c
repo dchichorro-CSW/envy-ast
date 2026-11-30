@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_relational_operands.c
+* Description: Compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 compliant: ordering values of the same kind. Rule 10.1's objection to an
    enumeration or a character is that it is being used *as a number* -- in arithmetic, a
    bitwise operation or a shift. Comparing two enumerated values, or two characters, is

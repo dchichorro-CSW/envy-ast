@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case c_macro_static_function_once.
+********************************************************************************
+*/
+
 #include "handler.h"
 
 HANDLER( next_value )

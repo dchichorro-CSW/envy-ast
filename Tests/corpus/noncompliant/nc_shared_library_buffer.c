@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shared_library_buffer.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.20 (R167).
+********************************************************************************
+*/
+
 /* R167 (21.20) — a pointer into storage the library owns, used after a later call that is
    entitled to overwrite it. An implementation may serve every such call from a single
    static buffer, so what an earlier call returned is no longer the earlier call's answer.

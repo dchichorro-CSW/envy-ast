@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_file_dereference.c
+* Description: Compliant case for MISRA C:2025 Rule 22.5 (R178).
+********************************************************************************
+*/
+
 /* R178 compliant: a stream pointer is passed around and handed on, never dereferenced.
    Copying the *pointer* is the standard's own compliant line, and the distinction
    between copying the pointer and copying the object is the whole of the rule.

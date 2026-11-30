@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_conversions.c
+* Description: Compliant C case: pointer conversions.
+********************************************************************************
+*/
+
 /* Chapter 11 compliant: a pointer converted only to a pointer to a character type,
    which the Standard permits so that an object's bytes may be read; a qualifier added
    rather than dropped; a function pointer converted only to a compatible one; and null

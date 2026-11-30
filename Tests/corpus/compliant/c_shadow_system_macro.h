@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shadow_system_macro.h
+* Description: Companion header of c_shadow_system_macro.c.
+********************************************************************************
+*/
+
 /* A library header, made a system header the way a compiler's search path would make it.
    Its macros write a function definition and a local in a block of its own, each with a
    name the library chose. */

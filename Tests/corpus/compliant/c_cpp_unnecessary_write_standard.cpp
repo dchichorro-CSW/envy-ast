@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_standard.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1, the shapes the guideline's own example
  * calls compliant, written afresh: a parameter written through a reference and then
  * returned; a loop counter observed by its own test; a value written on a loop's last

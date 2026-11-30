@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_exceptions.cpp
+* Description: Compliant C++ case: exceptions.
+********************************************************************************
+*/
+
+/*
  * Compliant for the exception, expression and library rules above, and a guard
  * for each exception those rules carry:
  *

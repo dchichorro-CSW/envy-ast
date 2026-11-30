@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: measure.c
+* Description: Source file of the whole-program case c_recursion_unevaluated.
+********************************************************************************
+*/
+
 /* R016 compliant (Rule 17.2): a call in the operand of sizeof, or in an association a
    generic selection does not choose, is never made -- so neither the function naming itself
    there nor the pair naming each other there recurses. Rule 13.6 has its own finding for

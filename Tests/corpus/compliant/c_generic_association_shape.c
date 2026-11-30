@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_generic_association_shape.c
+* Description: Compliant C case: generic association shape.
+********************************************************************************
+*/
+
 /* Compliant, and the missing half of three chapter 23 rules: each had a
    non-compliant fixture and no compliant one, so nothing had ever checked them
    for false positives. Chapter 23 fires 0 on all eight C reference builds — no

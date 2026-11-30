@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.c
+* Description: Source file of the whole-program case c_name_unique.
+********************************************************************************
+*/
+
 #include "shared.h"
 
 int alpha_area(void)   //@ R207

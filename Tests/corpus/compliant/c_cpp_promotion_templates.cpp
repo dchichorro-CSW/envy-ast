@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_promotion_templates.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 (C++ 7.0.5) compliant: templates whose operands are constants in every
  * instantiation. In a template's pattern a non-type parameter, sizeof( T) and a static
  * member computed from T have a fixed type and a value that depends on a parameter, so

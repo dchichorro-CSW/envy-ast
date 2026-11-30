@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_vla_pointer.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.10 (R131).
+********************************************************************************
+*/
+
 /* R131 non-compliant: an object and a parameter declared as a pointer to an array
    whose size is not a constant expression, which Rule 18.10 forbids — two such
    pointers are compatible only if the sizes are equal, and a size fixed at run time

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.hpp
+* Description: Header of the whole-program case c_cpp_odr_inline_alike.
+********************************************************************************
+*/
+
 /* The second copy of each definition in one.hpp, written apart from it: no unit
    includes both. Every definition is the same; only where it was compiled
    differs, which is what the preprocessor's literals say. */

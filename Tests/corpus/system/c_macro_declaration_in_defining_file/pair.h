@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: pair.h
+* Description: Header of the whole-program case c_macro_declaration_in_defining_file.
+********************************************************************************
+*/
+
 /* A macro that declares and defines two objects at the one place it is expanded, both
    of which another unit uses through pair_api.h. Every one of the four declarations is
    a fact of its own now: none is unused, none is referenced by one unit only, and Rule

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_generic_argument_once.c
+* Description: Non-compliant case for MISRA C:2025 Rule 23.7 (R200).
+********************************************************************************
+*/
+
 /* R200 non-compliant: a macro that hands one of its own arguments to a generic
    selection, but does not expand that argument exactly once in every branch.
 

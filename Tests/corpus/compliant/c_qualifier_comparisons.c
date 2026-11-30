@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_qualifier_comparisons.c
+* Description: Compliant case for MISRA C:2025 Rule 11.8 (R110).
+********************************************************************************
+*/
+
 /* R110 (11.8) compliant: nothing dropped where a value is assigned. Comparing pointers
    of differently qualified types makes Clang convert one operand to the other's type,
    with no diagnostic and nothing assigned through the result -- that is not a

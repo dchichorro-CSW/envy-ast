@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_function_type_in_macro.c
+* Description: Compliant case for MISRA C:2025 Rule 8.2 (R034).
+********************************************************************************
+*/
+
 /* R034 (8.2) compliant: function types written in type names that a project macro
    spells, each in prototype form -- a cast, a sizeof and a compound literal. A type name
    in an expression is asked the prototype facet only; an unnamed parameter there is not

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unwritten_member.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 - MISRA C++:2023 Rule 11.6.2: the same member-level clause, which the C++
  * amplification states as the C one does. A member never written, beside one that is.
  */

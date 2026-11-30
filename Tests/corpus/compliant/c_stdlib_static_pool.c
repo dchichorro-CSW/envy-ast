@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stdlib_static_pool.c
+* Description: Compliant case for MISRA C:2025 Rule 21.3 (R150).
+********************************************************************************
+*/
+
 /* R150 compliant: storage carved out of a statically sized pool, which is what
    Rule 21.3 leaves in place of the library's allocator. */
 #include <stddef.h>

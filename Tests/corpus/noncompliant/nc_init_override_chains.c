@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_override_chains.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 (9.4) non-compliant: an element given a value twice through CHAINED designators,
    which this rule did not follow at all until 2026-10-16 -- it gave up on the whole list
    at the first one. A structure copied whole and then partly re-initialised through a

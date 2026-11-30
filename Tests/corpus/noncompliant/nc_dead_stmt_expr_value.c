@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dead_stmt_expr_value.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (2.2) non-compliant: a statement expression's value is the value of its last
    expression only where something takes it. Discarded whole, the construct computes a
    value nobody reads, and so does its last expression -- both are reported, the

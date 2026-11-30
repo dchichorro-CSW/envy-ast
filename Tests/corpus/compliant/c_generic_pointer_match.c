@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_generic_pointer_match.c
+* Description: Compliant case for MISRA C:2025 Rule 23.5 (R198).
+********************************************************************************
+*/
+
 /* R198 compliant: a pointer that matches an association exactly, and a pointer
    whose qualified form is listed alongside the plain one — so nothing falls
    through to the default unexpectedly.

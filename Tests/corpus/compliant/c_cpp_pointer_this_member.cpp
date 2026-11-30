@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_this_member.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 8.9.1 and 8.7.2 (R374, R373).
+********************************************************************************
+*/
+
 // R374 and R373 (C++ 8.9.1, 8.7.2) compliant: two pointers into one array member of the
 // object a member function was called on. Both name the same member of '*this' --
 // implicitly, through 'this->', or as the member's own decayed address -- so they are

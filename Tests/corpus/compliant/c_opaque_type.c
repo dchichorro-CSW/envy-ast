@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_opaque_type.c
+* Description: Compliant case for MISRA C:2025 Dir 4.8 (R208).
+********************************************************************************
+*/
+
 /* R208 (Dir 4.8) compliant: the type this file only points to is incomplete here, and the
    type whose definition it can see is one it actually reaches into.
 

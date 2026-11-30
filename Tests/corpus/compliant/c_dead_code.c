@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_dead_code.c
+* Description: Compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 compliant: every statement either does something, or says in the code that
    its value is deliberately unused. */
 static int          g_total;                //@ R207

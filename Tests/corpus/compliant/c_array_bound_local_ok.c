@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_array_bound_local_ok.c
+* Description: Compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
+/*
  * R122 compliant — MISRA C:2025 Rule 18.1. Each index below is a local that does not
  * certainly hold its initial value where it is used -- it is assigned, incremented,
  * has its address taken, is volatile, or is read by the condition that guards the

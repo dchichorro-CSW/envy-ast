@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_unobserved.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1, values nothing observes before the
  * object ends: the last write to a local after its last use; the last step of a cursor;
  * a pointer cleared after its last use; a chain of updates that only ever feed the object

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_boolean_casts.c
+* Description: Compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 //@boolean-type bool_t
 /* R029 compliant (Rule 14.3): the Boolean true and false of a project without <stdbool.h>.
    Appendix D.6.4 says such a project writes a Boolean constant as an explicit cast to a

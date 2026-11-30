@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: parity.c
+* Description: Source file of the whole-program case nc_recursion_in_unit.
+********************************************************************************
+*/
+
 /* R016 non-compliant (Rule 17.2): recursion through other functions inside one unit -- a
    pair, and a cycle of three. Every function in a cycle is reported, at its definition. */
 #include <stdint.h>

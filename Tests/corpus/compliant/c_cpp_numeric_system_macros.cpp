@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_numeric_system_macros.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 7.0.5 and 7.0.6 (R351, R352).
+********************************************************************************
+*/
+
+/*
  * R351 and R352 (C++ 7.0.5 and 7.0.6) compliant: conversions a system header's macro
  * writes whole are the library's, not the project's.
  *

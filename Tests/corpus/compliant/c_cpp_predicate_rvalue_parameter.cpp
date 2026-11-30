@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_rvalue_parameter.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, a predicate whose parameter is an rvalue
  * reference -- written so, or a forwarding reference the library's call makes one. Over
  * an iterator whose operator* returns by value, the library calls the predicate with a

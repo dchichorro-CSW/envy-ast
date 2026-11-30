@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_shadowing_global.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.1 (R334).
+********************************************************************************
+*/
+
+/*
  * R334 non-compliant — MISRA C++:2023 Rule 6.4.1 against the global scope, which
  * the amplification makes the outermost of all and whose rationale names: the rule
  * stops a global variable's name being reused for a local one.

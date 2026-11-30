@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_basic_numeric_convention_names.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) non-compliant: typedefs of basic numerical types named for a width by
    the Windows convention -- 'BYTE', 'WORD', 'DWORD', 'QWORD'. The convention is not the
    C Standard's, and none of these names states a width in figures or a signedness at

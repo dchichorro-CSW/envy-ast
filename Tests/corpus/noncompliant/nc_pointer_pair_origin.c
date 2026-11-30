@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pointer_pair_origin.c
+* Description: Non-compliant case for MISRA C:2025 Rules 18.2 and 18.3 (R123, R124).
+********************************************************************************
+*/
+
 /* R123 (18.2) and R124 (18.3): two pointers that address different objects, subtracted
    or ordered. The difference and the ordering of two unrelated addresses have no defined
    meaning — an implementation may hold the objects in unrelated parts of the address

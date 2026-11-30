@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_switch_chain.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 non-compliant — MISRA C++:2023 Rule 30.0.2 through a chain of the library's
  * operations, each handing back the stream it was given: a chain whose head repositions
  * and whose tail reads leaves the stream reading, so the write after it is reported; two

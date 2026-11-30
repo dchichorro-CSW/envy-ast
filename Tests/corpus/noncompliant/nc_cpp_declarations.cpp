@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_declarations.cpp
+* Description: Non-compliant C++ case: declarations.
+********************************************************************************
+*/
+
+/*
  * R403 / R400 / R406 / R407 non-compliant — MISRA C++:2023 Rules 11.6.3, 11.3.2,
  * 12.2.3 and 12.3.1. An implicit enumerator repeating a value given explicitly
  * elsewhere in the same list; a declaration with three levels of pointer

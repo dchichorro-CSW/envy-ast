@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case c_external_distinct.
+********************************************************************************
+*/
+
 /* The second name, and a use of the first. Note also that alpha.c declares and then
    defines its object: two declarations of one identifier, which Rule 5.1 must not
    mistake for two names a linker could confuse.

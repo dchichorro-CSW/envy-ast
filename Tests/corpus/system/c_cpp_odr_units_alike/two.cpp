@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.cpp
+* Description: Source file of the whole-program case c_cpp_odr_units_alike.
+********************************************************************************
+*/
+
 #define CORPUS_UNIT_NUMBER 2
 #include "shared.hpp"
 

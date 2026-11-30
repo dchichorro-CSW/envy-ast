@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_ctor_const_calls.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 in a constructor's initializer list: a
  * const member function called on the object, or the object handed to a parameter that is
  * a reference to const, reads it and modifies nothing, so the parameter's target could be

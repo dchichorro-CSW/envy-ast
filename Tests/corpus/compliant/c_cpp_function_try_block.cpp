@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_function_try_block.cpp
+* Description: Compliant C++ case: function try block.
+********************************************************************************
+*/
+
+/*
  * Compliant — function-try-blocks whose bodies do nothing the rules that read a body
  * report, beside the non-compliant file's shapes: every handler returns or throws
  * again, a [[noreturn]] function's handler throws, a parameter read only in a

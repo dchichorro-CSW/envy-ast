@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case nc_macro_two_definitions.
+********************************************************************************
+*/
+
 /* Neither of the first two objects is used: Rule 2.8 for each, at the one place both
    are written. Of the second two, b.c uses the first: Rule 2.8 for the other. */
 #include "pair.h"

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_pure.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, predicates that only compute their answer.
  * Lambdas that read what they capture, by reference, by copy and through this; one that
  * calls begin() and end() on a vector it captures by reference, which are not const and

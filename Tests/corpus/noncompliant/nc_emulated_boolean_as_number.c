@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_emulated_boolean_as_number.c
+* Description: Non-compliant case for MISRA C:2025 Rules 10.1 and 10.3 (R096, R098).
+********************************************************************************
+*/
+
 /* R096/R098 non-compliant: an emulated Boolean used as a number. Naming the project's
    Boolean typedef does not only silence findings — it also lets the rules see breaches
    that were invisible while the type read as plain unsigned. A truth value has two

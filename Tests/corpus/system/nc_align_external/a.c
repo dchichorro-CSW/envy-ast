@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case nc_align_external.
+********************************************************************************
+*/
+
 /* R039: this file aligns shared_buf to 16; b.c declares it without alignment.
    The finding is reported at the definition (here). */
 extern _Alignas(16) int shared_buf[64];   //@ R088 R207

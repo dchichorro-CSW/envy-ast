@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_switch_fallthrough2.c
+* Description: Non-compliant case for MISRA C:2025 Rule 16.3 (R010).
+********************************************************************************
+*/
+
 /* R010 non-compliant: the default clause has no terminating break. */
 static int pick(int x);                     //@ R207 R207
 static int pick(int x)                      //@ R207 R207

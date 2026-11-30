@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_opaque_type.h
+* Description: Companion header of nc_opaque_type.c.
+********************************************************************************
+*/
+
 /* Companion header for nc_opaque_type.c — the definitions the unit can see. */
 #ifndef NC_OPAQUE_TYPE_H
 #define NC_OPAQUE_TYPE_H

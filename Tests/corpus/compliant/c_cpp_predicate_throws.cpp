@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_throws.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, predicates whose exceptions do not leave
  * them (the reading R472-D1): a throw a try block of the body encloses and a handler
  * there catches, a throw in a nested lambda the predicate never calls, and a throw in an

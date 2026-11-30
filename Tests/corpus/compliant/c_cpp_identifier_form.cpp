@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_identifier_form.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 5.10.1 (R318).
+********************************************************************************
+*/
+
+/*
  * R318 compliant — MISRA C++:2023 Rule 5.10.1.
  *
  * Ordinary identifiers, and the four near-misses a detector should not report:

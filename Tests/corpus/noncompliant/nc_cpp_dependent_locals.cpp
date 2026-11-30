@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_locals.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 11.6.1 (R401).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R401 non-compliant — MISRA C++:2023 Rule 11.6.1 for a local of dependent type

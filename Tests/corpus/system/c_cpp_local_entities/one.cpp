@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case c_cpp_local_entities.
+********************************************************************************
+*/
+
 /* The unit that includes both headers, which is what makes the pair meet.
  *
  * ONE translation unit, deliberately. Across two units the two local classes

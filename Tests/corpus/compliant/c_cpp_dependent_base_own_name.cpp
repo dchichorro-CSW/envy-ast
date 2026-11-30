@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dependent_base_own_name.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3 and a class's own name. Inside a class
  * its name is found in its own scope, as the injected-class-name, before any base is
  * searched -- from its members and its member classes alike -- so a dependent base

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_structured.c
+* Description: Compliant case for MISRA C:2025 Rule 15.1 (R002).
+********************************************************************************
+*/
+
 /* R002 compliant: structured control flow only, no goto. */
 static int first_even(int n);               //@ R207 R207
 static int first_even(int n)                //@ R207 R207

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_address.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 non-compliant — MISRA C++:2023 Rule 6.8.3. An assignment must not store
  * the address of an automatic object in an object that outlives it. Once the
  * object is destroyed the stored address is indeterminate, and any use of it —

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1): the shapes the detector passes over, unmarked, beside one shape it
 // reports. Each unmarked line reaches an object outside its lifetime on at least one
 // execution, and each is left alone for a reason:

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: file2.c
+* Description: Source file of the whole-program case c_defining_name_unique.
+********************************************************************************
+*/
+
 /* The same local name again, and a static one, both with no linkage anywhere. */
 
 extern int total_count;   //@ R088 R207

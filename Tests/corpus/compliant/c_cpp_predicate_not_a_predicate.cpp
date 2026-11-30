@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_not_a_predicate.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, stateful callables in positions the
  * library clause does not name as a predicate or a comparison: the function of
  * for_each, the operation of transform and of accumulate, and the generator of generate

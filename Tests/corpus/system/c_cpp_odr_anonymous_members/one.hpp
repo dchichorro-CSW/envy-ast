@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case c_cpp_odr_anonymous_members.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: four types defined alike in two files, each with a member of
    a type that has no name -- an anonymous union, a member of an unnamed structure
    type, an array of one, and a member of an unnamed enumeration.

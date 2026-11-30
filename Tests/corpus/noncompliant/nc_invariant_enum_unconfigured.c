@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_enum_unconfigured.c
+* Description: Non-compliant case for MISRA C:2025 Rules 14.3 and 14.4 (R029, R030).
+********************************************************************************
+*/
+
 /* R029/R030 non-compliant (Rules 14.3 and 14.4): a Boolean enumeration the analyser has not
    been told is Boolean. Without that, B_TRUE and B_FALSE are constants of an enumeration of
    their own (Appendix D.5), so neither is the true or the false of C:2025's exceptions, and

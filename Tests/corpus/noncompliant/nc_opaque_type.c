@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_opaque_type.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.8 (R208).
+********************************************************************************
+*/
+
 /* R208 (Dir 4.8) — a structure this file only ever points to, whose definition it can
    nevertheless see.
 

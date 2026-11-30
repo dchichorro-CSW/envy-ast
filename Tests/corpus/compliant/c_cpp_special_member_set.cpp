@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_special_member_set.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.0.1 (R415).
+********************************************************************************
+*/
+
 /* R415 (15.0.1) compliant.
 
    The standard's own compliant examples, and each is a different way of being

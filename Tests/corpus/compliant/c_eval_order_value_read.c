@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_eval_order_value_read.c
+* Description: Compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 compliant (Rule 13.2): a member read that is part of computing the value stored into
    it is what the rule allows, as it allows 'x = x + 1'. */
 #include <stdint.h>

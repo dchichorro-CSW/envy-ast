@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_restrict_return.h
+* Description: Companion header of nc_restrict_return.c.
+********************************************************************************
+*/
+
 /* Declarations for nc_restrict_return.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

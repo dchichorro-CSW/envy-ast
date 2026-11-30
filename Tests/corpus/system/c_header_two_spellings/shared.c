@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.c
+* Description: Source file of the whole-program case c_header_two_spellings.
+********************************************************************************
+*/
+
 /* The single definition. */
 #include "sub/shared.h"
 

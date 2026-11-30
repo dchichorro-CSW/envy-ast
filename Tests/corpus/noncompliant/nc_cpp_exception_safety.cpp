@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_exception_safety.cpp
+* Description: Non-compliant C++ case: exception safety.
+********************************************************************************
+*/
+
+/*
  * R319 / R431 / R432 / R458 non-compliant — MISRA C++:2023 Rules 5.13.1, 18.3.3,
  * 18.4.1 and 21.6.4. An escape sequence the language does not define; a
  * function-try-block handler on a constructor and on a destructor reaching for a

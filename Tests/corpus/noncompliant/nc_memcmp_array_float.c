@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_memcmp_array_float.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 (Rule 21.16) non-compliant: arrays of a floating type compared byte by byte -- a
    matrix through a pointer to the whole array, a typedef of a vector, and an array of
    arrays. An array is judged by its elements, and one floating value can have more than

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_translation_limits.c
+* Description: Compliant case for MISRA C:2025 Rule 1.1 (R047).
+********************************************************************************
+*/
+
 /* R047 (1.1) compliant: every construct sits inside what a conforming implementation
    guarantees. Each one is deliberately just under its limit, so that an off-by-one in the
    comparison would show up here rather than in silence.

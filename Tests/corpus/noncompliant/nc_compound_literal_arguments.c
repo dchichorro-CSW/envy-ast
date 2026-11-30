@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compound_literal_arguments.c
+* Description: Non-compliant case for MISRA C:2025 Rules 9.2 and 9.3 (R090, R091).
+********************************************************************************
+*/
+
 /* R090 (Rule 9.2) and R091 (Rule 9.3) non-compliant: compound literals where a value is
    wanted -- an argument, a returned value and an assigned one. '{ 0U }' is not Rule 9.3's
    '{ 0 }', which is the digit alone, so a partly given array is reported there too

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_scope_not_distinct.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.2 (R064).
+********************************************************************************
+*/
+
 /* R064 non-compliant: pairs of identifiers declared in the same scope and the same
    name space that agree for the first 63 characters — as many as a C99 implementation
    is obliged to treat as significant. Each pair is a different scope or name space, so

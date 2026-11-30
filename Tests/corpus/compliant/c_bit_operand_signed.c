@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_bit_operand_signed.c
+* Description: Compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 (Rule 10.1) — the shift and bitwise forms rationales 6, 7 and 8 leave alone, and
    the exception that is the whole reason this clause needed care.
 

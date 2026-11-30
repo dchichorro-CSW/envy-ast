@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case nc_external_not_distinct.
+********************************************************************************
+*/
+
 /* The second external name. 'sensor_reading_from_the_forward_scaled' differs from
    'sensor_reading_from_the_forward_raw' only past character 31. */
 

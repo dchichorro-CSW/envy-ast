@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dead_stmt_expr_nested.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (2.2) non-compliant: a statement expression nested as the last statement of
    another hands its value on, and where the outer one is itself discarded that value
    goes nowhere -- so the last operation of the inner one is dead, as it would be with

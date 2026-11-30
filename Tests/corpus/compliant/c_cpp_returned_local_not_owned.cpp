@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_local_not_owned.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, returns that name a local and hand back
  * storage the returning function's frame does not own. Each was reported until
  * 2026-10-22:

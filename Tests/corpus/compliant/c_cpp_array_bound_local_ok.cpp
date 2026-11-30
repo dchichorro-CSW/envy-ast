@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_array_bound_local_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
+/*
  * R372 compliant — MISRA C++:2023 Rule 8.7.1. Each index below is a local that does
  * not certainly hold its initial value where it is used, so the subscript is not
  * judged as a constant one:

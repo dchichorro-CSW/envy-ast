@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case nc_defining_name_prototype_params.
+********************************************************************************
+*/
+
 /* Parameters that name nothing a body can refer to, each spelled like a name defs.c
    defines with linkage: of a prototype nothing defines (defs.h and user.h), of a function
    type, and of the function type of a definition's own parameter -- reported on both the

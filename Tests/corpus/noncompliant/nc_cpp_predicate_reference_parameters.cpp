@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_reference_parameters.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, a predicate whose parameter is an
  * lvalue reference that is not const, so that what it changes is the caller's: an element
  * of the container the algorithm walks, through auto&&, which the library's call makes an

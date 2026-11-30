@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shadow_project_macro.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 (5.3) non-compliant: a project header's macros declare a parameter and a
    block-scope object hiding 'count' and 'index', this file's statics, and a system
    header's macros are given the names of a parameter and a local by this file. Each name

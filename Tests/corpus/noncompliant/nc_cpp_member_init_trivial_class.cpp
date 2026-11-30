@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_member_init_trivial_class.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 non-compliant — MISRA C++:2023 Rule 15.1.4 over a member of a class type whose
  * default constructor is trivial and which does hold a value: a scalar of its own, one
  * in a member beside an empty one, or one in a base. Default-initializing it leaves

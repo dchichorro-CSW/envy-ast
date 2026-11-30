@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_exceptions.cpp
+* Description: Non-compliant C++ case: exceptions.
+********************************************************************************
+*/
+
+/*
  * R370 / R371 / R427 / R428 / R430 / R463 / R471 / R473 non-compliant — MISRA
  * C++:2023 Rules 8.3.1, 8.3.2, 18.1.1, 18.1.2, 18.3.2, 22.3.1, 26.3.1 and 28.6.1.
  * Unary minus on an unsigned operand and the unary plus that does nothing; an

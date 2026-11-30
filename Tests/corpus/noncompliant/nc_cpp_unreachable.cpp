@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unreachable.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.0.1 (R300).
+********************************************************************************
+*/
+
+/*
  * R300 non-compliant — MISRA C++:2023 Rule 0.0.1. A statement that no path from
  * the function's entry block reaches.
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unreachable_code.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.1 (R051).
+********************************************************************************
+*/
+
 /* R051 non-compliant: code no path through the function reaches. It cannot affect
    what the program produces, so its presence says the logic is not what was intended
    — and a compiler that does not remove it spends target memory on it.

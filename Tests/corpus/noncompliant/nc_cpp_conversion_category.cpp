@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_conversion_category.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5: the usual arithmetic conversions change an
  * operand's type category, an integral operand being computed in a floating type.
  *

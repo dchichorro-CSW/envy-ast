@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_array_bound_local.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
+/*
  * R122 non-compliant — MISRA C:2025 Rule 18.1 with an index or an offset held in a
  * local that is initialized with a constant and only ever read, never written or
  * tested: it holds the constant wherever it is used, so the subscript or the

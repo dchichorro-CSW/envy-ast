@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_permitted_loops.c
+* Description: Compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 //@boolean-type bool_t
 /* R029 compliant (Rule 14.3): the four invariant loops C:2025 permits, spelled with true and
    false, with 1 and 0, and with a C99 project's own Boolean true written as a cast of 1 to

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_lambda_not_owned.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, returned lambdas whose captures reach no
  * object of the returning function's own frame, and throws a function's own try
  * catches. Each lambda here was reported until 2026-10-22:

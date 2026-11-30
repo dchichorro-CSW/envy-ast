@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_implicit_function.c
+* Description: Compliant case for MISRA C:2025 Rule 17.3 (R017).
+********************************************************************************
+*/
+
 /* R017 (17.3) compliant: every function called here has a declaration in scope first.
 
    The last three functions are the shapes that must stay silent. A compiler builtin is

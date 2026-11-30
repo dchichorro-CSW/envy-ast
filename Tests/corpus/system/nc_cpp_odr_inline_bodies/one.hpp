@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case nc_cpp_odr_inline_bodies.
+********************************************************************************
+*/
+
 /* R330 (6.2.1): an inline function defined in two files with two different bodies.
 
    An inline function may be defined in every unit that uses it, provided every

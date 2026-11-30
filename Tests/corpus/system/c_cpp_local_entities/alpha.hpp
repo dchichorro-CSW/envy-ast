@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.hpp
+* Description: Header of the whole-program case c_cpp_local_entities.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) and R332 (6.2.3) must say NOTHING here.
  *
  * Two headers of this group each define a block-scope class of the same name,

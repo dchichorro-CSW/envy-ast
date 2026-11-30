@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ctype_argument.c
+* Description: Compliant case for MISRA C:2025 Rule 21.13 (R160).
+********************************************************************************
+*/
+
 /* R160 compliant: every value handed to a character classification or conversion
    function is converted to unsigned char first, which is what makes it representable
    whatever the byte holds. An int that already carries such a value, or EOF, is

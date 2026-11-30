@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_bitfield_destination.c
+* Description: Non-compliant case for MISRA C:2025 Rules 10.3 and 10.6 (R098, R101).
+********************************************************************************
+*/
+
 /* R098 (10.3) and R101 (10.6) with a bit-field as the *destination*.
 
    The companion to c_ess_bitfield_destination.c. Measuring the destination at the width

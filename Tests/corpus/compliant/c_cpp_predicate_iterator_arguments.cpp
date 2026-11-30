@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_iterator_arguments.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, iterators handed to the forms of an
  * algorithm that take no predicate. Each of these forms ends in an iterator the function
  * template declares as a template type parameter of its own, taken by value -- merge's,

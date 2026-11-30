@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_special_members.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 15.0.2 and 18.3.1 (R416, R429).
+********************************************************************************
+*/
+
+/*
  * R416 / R429 compliant — MISRA C++:2023 Rules 15.0.2 and 18.3.1.
  *
  * The four signatures the standard writes out, and the two spellings of a

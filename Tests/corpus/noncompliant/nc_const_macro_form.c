@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_const_macro_form.c
+* Description: Non-compliant case for MISRA C:2025 Rule 7.5 (R080).
+********************************************************************************
+*/
+
 /* R080 non-compliant: the argument of an integer constant macro must be a single
    unsuffixed integer literal whose value fits the exact-width type the macro names.
    The behaviour is undefined otherwise, which is why the rule is Mandatory.

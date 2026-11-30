@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: once.c
+* Description: Source file of the whole-program case c_decl_once_per_unit.
+********************************************************************************
+*/
+
 #include "api.h"
 
 int32_t g_once        = 1;

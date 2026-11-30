@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.c
+* Description: Source file of the whole-program case nc_align_external.
+********************************************************************************
+*/
+
 /* Declares the same external object without the alignment a.c gives it — the
    inconsistency that Rule 8.15 forbids. */
 extern int shared_buf[64];   //@ R088 R207

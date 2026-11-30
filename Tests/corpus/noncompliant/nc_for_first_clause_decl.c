@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_first_clause_decl.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: a first clause that is a declaration, of something other
    than the loop counter -- the bound, a scratch pointer, a flag -- or of the counter with
    no initializer, which defines it without giving it the value the loop starts from, in

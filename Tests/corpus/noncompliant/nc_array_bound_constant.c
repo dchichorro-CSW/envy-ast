@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_array_bound_constant.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
 /* R122 non-compliant: a constant subscript that lands outside the array its declaration
    gives. The index is written down and so is the bound, so this addresses storage
    outside the object every time it runs.

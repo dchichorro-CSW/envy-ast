@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_lambda_frame.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, returned lambdas whose captures reach

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_pointer_walk.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 compliant: a pointer loop counter, initialised, tested and advanced only
    by the for clauses — no counter is a plain integer. */
 static int length(const char *s);           //@ R207

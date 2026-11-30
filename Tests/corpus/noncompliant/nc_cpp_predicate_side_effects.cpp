@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_side_effects.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, a predicate whose body leaves a
  * persistent side effect: it writes an object that outlives the call, or reads a
  * volatile one. The library may copy a predicate and calls it as often, and in whatever

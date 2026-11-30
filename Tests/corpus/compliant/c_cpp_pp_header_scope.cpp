@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_header_scope.cpp
+* Description: Compliant C++ case: preprocessor header scope.
+********************************************************************************
+*/
+
+/*
  * R314 R315 R317 R435 R437 R441 R445 R446 R449 compliant — the C++ twins, in a
  * project header that writes their compliant forms. Its linkage specifications are
  * the case MISRA C++ Rule 19.0.3 names: the tokens that open and close one are not

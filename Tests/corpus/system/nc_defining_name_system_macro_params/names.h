@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: names.h
+* Description: Header of the whole-program case nc_defining_name_system_macro_params.
+********************************************************************************
+*/
+
 /* Rules 5.8 and 5.9 (R070, R071) non-compliant: parameters named like 'count', which
    names.c defines with internal linkage, and 'data', defined there with external linkage.
    Each name is spelled in the project -- as the argument of a vendor macro, in the

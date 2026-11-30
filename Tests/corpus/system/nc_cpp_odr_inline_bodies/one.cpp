@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case nc_cpp_odr_inline_bodies.
+********************************************************************************
+*/
+
 #include "one.hpp"
 
 namespace corpus

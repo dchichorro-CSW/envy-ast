@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_assign_conditional.c
+* Description: Compliant case for MISRA C:2025 Rule 13.4 (R119).
+********************************************************************************
+*/
+
 /* R119 compliant: a conditional operator hands on the value of whichever branch
    it took, so when the conditional itself is a statement both branches are
    discarded and neither assignment is flagged. Nesting the same idea through

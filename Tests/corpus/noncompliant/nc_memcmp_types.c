@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_memcmp_types.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 non-compliant: memcmp applied to objects that cannot meaningfully be
    compared byte by byte.
 

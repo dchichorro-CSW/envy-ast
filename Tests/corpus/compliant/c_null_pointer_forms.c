@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_null_pointer_forms.c
+* Description: Compliant case for MISRA C:2025 Rule 11.9 (R111).
+********************************************************************************
+*/
+
 /* R111 (11.9) compliant: the forms of a null pointer the rule permits.
 
    The initializer '{ 0 }' for an aggregate or a union that holds pointers is the rule's

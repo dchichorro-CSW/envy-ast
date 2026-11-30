@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lambda_capture.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 8.1.1 and 8.1.2 (R357, R358).
+********************************************************************************
+*/
+
+/*
  * R357 / R358 compliant — MISRA C++:2023 Rules 8.1.1 and 8.1.2. Two ways to
  * satisfy each, and all of them are here.
  *

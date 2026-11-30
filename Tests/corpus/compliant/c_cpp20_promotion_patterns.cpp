@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp20_promotion_patterns.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R351 (C++ 7.0.5): code the detector passes over. From C++20 a template's body is

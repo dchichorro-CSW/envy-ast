@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_basic_numeric_stdint_names.c
+* Description: Compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) compliant in C90: a project defining its own equivalents of the
    <stdint.h> types, which the directive tells a C90 project to do. Four of them state no
    width in figures -- the pointer-holding and the greatest-width types -- and until the

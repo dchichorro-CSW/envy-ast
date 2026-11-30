@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_simple_for.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 9.5.1 (R384).
+********************************************************************************
+*/
+
+/*
  * R384 non-compliant — MISRA C++:2023 Rule 9.5.1. A legacy for statement should
  * be simple.
  *

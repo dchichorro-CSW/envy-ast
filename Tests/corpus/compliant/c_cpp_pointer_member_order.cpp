@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_member_order.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.9.1 (R374).
+********************************************************************************
+*/
+
 // R374 (C++ 8.9.1) compliant: pointers into one array member of an object, compared.
 // Two elements of one array -- including the one past its end -- may be ordered, whether
 // the array is named through the object or through 'this', and std::less orders any two

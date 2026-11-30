@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_ref_deep_const_passes.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1 read deeply (73.5): a pointer the object
  * holds is handed only to parameters that cannot write through it -- a pointer to const, a
  * const reference to a pointer to const -- or a const member hands back a pointer to const,

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_vararg_sum.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.1 (R015).
+********************************************************************************
+*/
+
 /* R015 non-compliant: uses the <stdarg.h> variable-argument facilities. */
 #include <stdarg.h> //@ R015
 static int sum_args(int count, ...);        //@ R207 R207

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.c
+* Description: Source file of the whole-program case c_defining_name_prototype_nolinkage.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) compliant, across units: the names defined with linkage are
    g_rate, g_limit and s_total, and no parameter anywhere takes one of them. */
 #include <stdint.h>

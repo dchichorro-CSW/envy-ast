@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api.h
+* Description: Header of the whole-program case c_recursion_static_helpers.
+********************************************************************************
+*/
+
 /* R016 compliant (Rule 17.2): each unit has an internal-linkage helper of the same name. A
    function with internal linkage is an entity of its own unit, so 'helper' in one unit
    calling the external function, and that function calling 'helper' in its own unit, is no

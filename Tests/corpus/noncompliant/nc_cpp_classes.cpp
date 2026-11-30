@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_classes.cpp
+* Description: Non-compliant C++ case: classes.
+********************************************************************************
+*/
+
+/*
  * R329 / R409 / R410 / R411 / R418 / R420 / R421 non-compliant — MISRA C++:2023
  * Rules 6.0.4, 13.1.2, 13.3.1, 13.3.2, 15.1.2, 15.1.4 and 15.1.5. The name main
  * used for something that is not the entry point; a base reached both virtually

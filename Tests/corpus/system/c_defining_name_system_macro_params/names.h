@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: names.h
+* Description: Header of the whole-program case c_defining_name_system_macro_params.
+********************************************************************************
+*/
+
 /* The project's own interface, written with the vendor's macros. */
 #ifndef NAMES_H
 #define NAMES_H

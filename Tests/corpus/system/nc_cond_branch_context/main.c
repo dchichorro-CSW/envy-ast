@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.c
+* Description: Source file of the whole-program case nc_cond_branch_context.
+********************************************************************************
+*/
+
 /* R148 non-compliant once, and the two orphaned branches it must NOT report.
 
    Clang says only that a branch has no #if in its own file. The branch is Rule

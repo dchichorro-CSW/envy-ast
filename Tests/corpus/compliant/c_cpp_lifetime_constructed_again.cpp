@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_constructed_again.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 //@std c++20
 // R341 (C++ 6.8.1) compliant: std::construct_at creates an object again in the storage an
 // explicit destructor or std::destroy_at left behind, so what follows reaches a live

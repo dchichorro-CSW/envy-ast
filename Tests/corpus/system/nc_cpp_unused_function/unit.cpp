@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case nc_cpp_unused_function.
+********************************************************************************
+*/
+
 /* R307 (0.2.4): a function nothing can reach from outside, that nothing reaches
    from inside either.
 

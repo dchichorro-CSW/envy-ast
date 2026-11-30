@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_eval_order_compound.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
 // R313 non-compliant (C++ Rule 4.6.1): what C++17's order for a compound assignment and for
 // an overloaded operator leaves unordered. A compound assignment's own write races with a
 // sibling outside it; the two operands of a '+' inside one side of an overloaded '<<' are

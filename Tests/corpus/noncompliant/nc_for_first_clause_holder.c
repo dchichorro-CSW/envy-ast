@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_first_clause_holder.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: a first clause that sets or defines an object, and not
    the one the loop counter is part of -- another structure of the same type, a copy of
    the counter's structure handed to a function, a pointer to the structure the counter

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_union_exact_overlap.c
+* Description: Compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 (19.1) compliant: assignments between members of one union that the rule permits
    or that do not overlap at all. Exception 1 allows an assignment between two objects
    that overlap exactly and have compatible types once qualifiers are set aside -- two

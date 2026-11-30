@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_interval_and.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant (Rule 14.3): comparisons of one object with constants that no value of
    it can satisfy together, so the condition is always false. Neither the first nor the last
    folds, and neither is one comparison its type settles. */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_library_macro_names.c
+* Description: Compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 compliant: macro names the library clause does not describe.
 
    A name the Standard lists only under future library directions is outside the rule --

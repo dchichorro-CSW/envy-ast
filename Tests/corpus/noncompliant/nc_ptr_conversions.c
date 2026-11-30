@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_conversions.c
+* Description: Non-compliant C case: pointer conversions.
+********************************************************************************
+*/
+
 /* Chapter 11 non-compliant: pointer conversions the rules forbid — between a function
    pointer and anything else (11.1), to or from a pointer to an incomplete type (11.2),
    between different object types (11.3), between a pointer and an arithmetic type

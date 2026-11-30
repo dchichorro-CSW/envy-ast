@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: anchored.c
+* Description: Source file of the whole-program case c_usage_anchored.
+********************************************************************************
+*/
+
 /* R058 / R084 / R085 compliant, and a permanent guard against a false positive the
    embedded reference projects exposed.
 

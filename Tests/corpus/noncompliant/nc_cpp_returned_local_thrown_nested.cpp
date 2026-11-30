@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_thrown_nested.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, a throw of a local's address that
  * leaves the function throwing it, where that function is written inside a try block of
  * another: a lambda's body, a local class's member, a lambda inside a lambda, and a

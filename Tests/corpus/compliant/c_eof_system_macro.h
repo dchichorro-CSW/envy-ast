@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_eof_system_macro.h
+* Description: Header included by c_eof_cast_back.c.
+********************************************************************************
+*/
+
 /* A vendor's stream header, made a system header the way a compiler's search path would
    make it. Its read macro builds the character it returns through unsigned char and back to
    int, as a getc written as a macro may -- the library's own conversions, not the

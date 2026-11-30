@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_comment_uri_path.c
+* Description: Compliant case for MISRA C:2025 Rule 3.1 (R059).
+********************************************************************************
+*/
+
 /* R059 compliant: URIs whose path holds what would otherwise open a comment -- the
    doubled slash of an empty segment, which RFC 3986 allows, and a star after a slash.
    Rule 3.1's first exception permits a URI of the form {scheme}://{path} whole, and

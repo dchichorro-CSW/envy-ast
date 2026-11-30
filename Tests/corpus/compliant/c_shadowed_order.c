@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shadowed_order.c
+* Description: Compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 (5.3) compliant: an inner name hides an outer one only once the outer one has
    been declared. A local, and a parameter, named like a file-scope name declared
    further down the file hide nothing -- until 2026-10-17 the local was reported. (The

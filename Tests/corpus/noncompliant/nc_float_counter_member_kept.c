@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_float_counter_member_kept.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 non-compliant (Rule 14.1): a floating member or element nothing else can reach. A
    sibling member is written, the pointer the member is reached through is tested and
    followed, a sibling's address is the only one taken, and another element of the array

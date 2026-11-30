@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_errno_discipline.c
+* Description: Compliant case for MISRA C:2025 Rules 22.8, 22.9 and 22.10 (R181, R182, R183).
+********************************************************************************
+*/
+
 /* R181/R182/R183 compliant: the discipline the Standard's advice describes — clear
    errno, call the function, test errno — and errno tested only where such a call was
    made. A body that engages with errno at all raises nothing: which paths clear it and

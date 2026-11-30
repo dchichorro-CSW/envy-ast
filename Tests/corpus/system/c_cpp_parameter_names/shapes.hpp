@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shapes.hpp
+* Description: Header of the whole-program case c_cpp_parameter_names.
+********************************************************************************
+*/
+
 /* R412 (13.3.3) compliant: every declaration either names a parameter the same
    way as the others or leaves it unnamed, and the override keeps the base's
    names. */

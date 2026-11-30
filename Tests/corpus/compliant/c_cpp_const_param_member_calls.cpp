@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_param_member_calls.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1. A non-const member function called on the
  * object is a modification of it, whatever overloads sit beside it: the rule counts the
  * implicit this of a non-const member, and its own example calls a container's begin()

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_for.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant: a for whose condition is always false. */
 static void dead_for(void);
 static void dead_for(void)

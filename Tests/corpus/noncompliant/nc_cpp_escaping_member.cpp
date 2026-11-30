@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_member.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 non-compliant — MISRA C++:2023 Rule 6.8.3 into a member of '*this'. The
  * object a member function is called on exists before the call and after it, so it
  * outlives everything the call declares: the address of a local, of a by-value

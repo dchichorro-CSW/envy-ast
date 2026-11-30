@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_character_arithmetic.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.2 (R097).
+********************************************************************************
+*/
+
 /* R097 (Rule 10.2) — the additive forms character data may NOT take part in, and what
    they are worth once the rule has spoken.
 

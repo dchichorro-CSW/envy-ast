@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lambda_pointer_objects.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 over a lambda converted to a pointer to
  * function where the pointer lands in an object of pointer-to-function type. A lambda that
  * captures nothing converts to such a pointer through its closure's conversion function,

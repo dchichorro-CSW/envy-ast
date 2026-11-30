@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_precedence_mixed.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.1 (R114).
+********************************************************************************
+*/
+
 /* R114 non-compliant: operators of different precedence combined without
    parentheses to say which grouping was meant. Each of these is the standard's own
    shape — an operand that binds more tightly than the operator around it, and whose

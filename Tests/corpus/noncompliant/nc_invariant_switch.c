@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_switch.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant (Rule 14.3): the rule's amplification names the controlling
    expression of a switch, and one whose value is fixed selects one clause for good. */
 #include <stdint.h>

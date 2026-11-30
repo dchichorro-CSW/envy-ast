@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_release_unallocated.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.2 (R175).
+********************************************************************************
+*/
+
 /* R175 non-compliant: releasing storage the library never allocated. The first case is
    the standard's own example. None of these three can have come from malloc, calloc or
    realloc, whatever path the program took to reach them.

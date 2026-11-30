@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_main_return_no_value_c90.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.4 (R018).
+********************************************************************************
+*/
+
 //@std c90
 /* R018 non-compliant (Rule 17.4): a return with no value in a C90 main. C90 permits the
    statement and leaves the value handed to the host undefined; the exception for main

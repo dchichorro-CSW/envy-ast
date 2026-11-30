@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_generic_argument_once.c
+* Description: Compliant case for MISRA C:2025 Rule 23.7 (R200).
+********************************************************************************
+*/
+
 /* R200 compliant: a macro that hands one of its own arguments to a generic selection
    and expands it exactly once, the same number of times whichever association the
    type picks.

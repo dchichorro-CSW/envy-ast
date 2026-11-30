@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_union_keyword_use.h
+* Description: Companion header of nc_cpp_union_keyword_use.cpp.
+********************************************************************************
+*/
+
 /* A vendor header, made a system header the way a compiler's search path would make it.
    The union it defines is the library's, and so is the macro that names it. The pragma
    that makes it one is itself a C++ finding, on the line before it takes effect. */

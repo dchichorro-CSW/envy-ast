@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_evaluation_order.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 non-compliant: an expression whose value, or what it leaves behind, depends
    on an order the compiler is free to choose. Most operators may take their operands
    in any order, so an object touched twice in one stretch of an expression can end up

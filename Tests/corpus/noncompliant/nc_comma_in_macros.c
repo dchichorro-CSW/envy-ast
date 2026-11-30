@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_comma_in_macros.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.3 (R045).
+********************************************************************************
+*/
+
 /* R045 (12.3) non-compliant: comma operators the project wrote inside macros. The rule
    has no exception for a macro, and only the contents of the standard headers are
    outside the guidelines; until 2026-10-16 every comma reached through any macro was

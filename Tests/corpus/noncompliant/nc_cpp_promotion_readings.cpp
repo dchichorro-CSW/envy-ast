@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_promotion_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5: the shapes the detector passes over, each a reading
  * or a limit, pinned here unmarked beside one real
  * finding, so that reversing a reading or closing a limit moves a line to a marker

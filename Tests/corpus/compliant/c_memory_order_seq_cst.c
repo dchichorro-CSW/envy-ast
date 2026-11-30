@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_memory_order_seq_cst.c
+* Description: Compliant case for MISRA C:2025 Rule 21.25 (R172).
+********************************************************************************
+*/
+
 /* R172 compliant: sequential consistency, whether asked for by name or taken from
    the default.
 

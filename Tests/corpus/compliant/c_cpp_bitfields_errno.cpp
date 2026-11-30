@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_bitfields_errno.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 12.2.2 and 22.4.1 (R405, R464).
+********************************************************************************
+*/
+
+/*
  * R405 / R464 compliant. Every bit-field has an unsigned integer type, or an
  * enumeration with a fixed underlying type all of whose enumerators fit in the
  * field — the two forms Rule 12.2.2 calls appropriate. errno is only ever cleared

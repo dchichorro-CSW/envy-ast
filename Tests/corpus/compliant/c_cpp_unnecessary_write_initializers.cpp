@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_initializers.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1 and what an initialization writes. One that
  * gives every member a value -- braces, default member initializers, a constructor
  * whose member initializers set each member -- is one write of the whole object, as

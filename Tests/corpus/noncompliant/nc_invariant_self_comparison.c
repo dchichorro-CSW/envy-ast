@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_self_comparison.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
+/*
  * R029 non-compliant — MISRA C:2025 Rule 14.3. Two shapes whose answer is fixed
  * whatever the objects hold, and which folding cannot see:
  *

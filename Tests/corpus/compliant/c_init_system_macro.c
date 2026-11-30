@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_system_macro.c
+* Description: Compliant case for MISRA C:2025 Rules 9.2, 9.3 and 9.4 (R090, R091, R092).
+********************************************************************************
+*/
+
 /* R090, R091 and R092 (9.2, 9.3, 9.4) compliant: each initializer list here is spelled
    by a system header's macro, so its shape is the library's rather than the project's,
    though the declaration that expands it is on these lines. R091 counting every array

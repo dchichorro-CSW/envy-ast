@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pointer_origin_retargeted.c
+* Description: Compliant case for MISRA C:2025 Rules 18.2, 18.3 and 21.18 (R123, R124, R165).
+********************************************************************************
+*/
+
 /* R123, R124 and R165 (18.2, 18.3, 21.18) compliant: a pointer whose initializer no
    longer says where it points. Each was given one array when it was declared and then
    something else -- assigned, retargeted through its address, or held where another

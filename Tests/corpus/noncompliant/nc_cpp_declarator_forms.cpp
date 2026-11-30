@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_declarator_forms.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 6.0.1 and 7.11.2 (R326, R354).
+********************************************************************************
+*/
+
+/*
  * R326 / R354 non-compliant — MISRA C++:2023 Rules 6.0.1 and 7.11.2. Two rules
  * about what a declaration or a call looks like rather than what it computes.
  *

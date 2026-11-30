@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lambda_capture.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 8.1.1 and 8.1.2 (R357, R358).
+********************************************************************************
+*/
+
+/*
  * R357 / R358 non-compliant — MISRA C++:2023 Rules 8.1.1 and 8.1.2. Two
  * questions about the same construct: what a default capture on a non-transient
  * lambda leaves unsaid, and the sharper case where what it silently captures is

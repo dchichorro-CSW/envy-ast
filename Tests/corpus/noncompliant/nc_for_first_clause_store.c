@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_first_clause_store.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: a first clause whose call or store through a pointer
    cannot reach the loop counter -- a counter declared in its function whose address
    never leaves it, given no value by a store through a pointer or by a call that is

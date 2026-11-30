@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_float_counter_step_kept.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 non-compliant (Rule 14.1): a floating counter whose step nothing passes by on an
    iteration that goes round. A continue after the step, a break before it -- which leaves
    the loop rather than skipping part of an iteration -- and a label before it that a jump

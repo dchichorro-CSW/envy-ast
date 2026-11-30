@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_use_after_destroy.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.15 (R188).
+********************************************************************************
+*/
+
 /* R188 (22.15) — a synchronisation object or a thread-specific storage key reached after
    the same block destroyed it.
 

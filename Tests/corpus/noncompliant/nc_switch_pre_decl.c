@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_switch_pre_decl.c
+* Description: Non-compliant case for MISRA C:2025 Rule 16.1 (R008).
+********************************************************************************
+*/
+
 /* R008 non-compliant: a declaration precedes the first label. */
 static int lookup(int x);                   //@ R207 R207
 static int lookup(int x)                    //@ R207 R207

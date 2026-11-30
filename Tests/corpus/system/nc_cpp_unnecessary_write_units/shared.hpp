@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case nc_cpp_unnecessary_write_units.
+********************************************************************************
+*/
+
 /* R302 (C++ 0.1.1) across units. A header's inline function that two units compile is
    one finding at its place. A template's code is reported only where every instantiation
    the unit made agrees, and that agreement is the unit's: one.cpp instantiates pick for

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_handoff_in_loop.c
+* Description: Compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) compliant: the write is written before the call of the project that may
    reopen the stream, but a loop holds both, so on every pass but the first the call has
    already run when the write is made. The read-only claim ends at that call, and an order

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_locale_pointers.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 25.5.2 (R469).
+********************************************************************************
+*/
+
+/*
  * R469 compliant — MISRA C++:2023 Rule 25.5.2. Each result is held as a pointer
  * to const, which is what the rule asks: the compiler then rejects any attempt
  * to write through it, so the undefined behaviour cannot be reached by accident.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_switch_pre_stmt.c
+* Description: Non-compliant case for MISRA C:2025 Rule 16.1 (R008).
+********************************************************************************
+*/
+
 /* R008 non-compliant: a statement appears before the first case label. */
 static int classify(int x);                 //@ R207 R207
 static int classify(int x)                  //@ R207 R207

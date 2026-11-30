@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_braces.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.2 (R090).
+********************************************************************************
+*/
+
 /* R090 non-compliant: sub-object initializers written without braces, which Rule 9.2
    forbids — the values are matched to members positionally by rules that are easy to
    misread, so one can land in a different member than it appears to. */

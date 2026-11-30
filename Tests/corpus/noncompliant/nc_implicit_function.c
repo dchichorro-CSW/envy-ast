@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_implicit_function.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.3 (R017).
+********************************************************************************
+*/
+
 /* R017 (17.3) — a function called with nothing declaring it.
 
    The language then invents a declaration returning int and checking no arguments, so the

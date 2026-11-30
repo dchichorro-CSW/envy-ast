@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_definition_visible_declaration.h
+* Description: Companion header of c_definition_visible_declaration.c.
+********************************************************************************
+*/
+
 /* Declarations for c_definition_visible_declaration.c. */
 #ifndef MIND_THE_AST_CORPUS_C_DEFINITION_VISIBLE_DECLARATION_H
 #define MIND_THE_AST_CORPUS_C_DEFINITION_VISIBLE_DECLARATION_H

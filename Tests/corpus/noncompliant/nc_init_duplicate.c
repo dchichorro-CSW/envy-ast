@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_duplicate.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 non-compliant: an element given a value more than once in the same
    initializer. Only the last assignment survives, so a value the code plainly
    states is silently discarded.

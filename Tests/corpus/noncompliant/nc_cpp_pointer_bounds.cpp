@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pointer_bounds.cpp
+* Description: Non-compliant case for R372, R373 and R374.
+********************************************************************************
+*/
+
 /* R372 (8.7.1), R373 (8.7.2) and R374 (8.9.1): three rules about what pointer
    arithmetic and pointer comparison may do.
 

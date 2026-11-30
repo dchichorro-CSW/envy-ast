@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: x.c
+* Description: Source file of the whole-program case nc_align_type.
+********************************************************************************
+*/
+
 /* Aligns val to the alignment of double; y.c aligns the same object to float —
    different alignment specifications for one external object. */
 extern _Alignas(double) int val;   //@ R088 R207

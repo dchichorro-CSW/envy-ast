@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_promotion_other_rules.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5 is asked of numeric operands only. A Boolean, a
  * character and an unscoped enumeration with no fixed underlying type are promoted too,
  * but none of them is a numeric type, and each conversion is already another rule's:

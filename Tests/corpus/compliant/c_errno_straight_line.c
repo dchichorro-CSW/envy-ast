@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_errno_straight_line.c
+* Description: Compliant case for MISRA C:2025 Rules 22.8, 22.9 and 22.10 (R181, R182, R183).
+********************************************************************************
+*/
+
 /* R181 (22.8), R182 (22.9) and R183 (22.10) compliant, in bodies that mention errno. A call
    behind a test that errno is zero needs no clearing of its own, and the walk that looks for
    one stops at that test; a call whose result shows the failure -- fsetpos, fgetpos,

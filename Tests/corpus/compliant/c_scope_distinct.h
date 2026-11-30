@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_scope_distinct.h
+* Description: Companion header of c_scope_distinct.c.
+********************************************************************************
+*/
+
 /* Declarations for c_scope_distinct.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

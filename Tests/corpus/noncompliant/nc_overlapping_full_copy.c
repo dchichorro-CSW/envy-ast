@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_overlapping_full_copy.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 (19.1) non-compliant: memcpy from a range onto that same range. Two equal ranges
    overlap completely, and memcpy is undefined whenever its ranges overlap at all; the
    exact-overlap exception belongs to an assignment of compatible types, and the one

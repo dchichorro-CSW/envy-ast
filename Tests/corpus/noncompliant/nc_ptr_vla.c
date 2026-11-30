@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_vla.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.8 (R129).
+********************************************************************************
+*/
+
 /* R129 non-compliant: declares arrays whose size is not a constant expression, which
    Rule 18.8 forbids — the storage such a declaration needs cannot be established
    before the program runs, and a size that turns out to be zero or negative is

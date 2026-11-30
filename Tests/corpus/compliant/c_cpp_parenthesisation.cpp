@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_parenthesisation.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.0.1 (R356).
+********************************************************************************
+*/
+
+/*
  * R356 compliant — MISRA C++:2023 Rule 8.0.1.
  *
  * The rule is a compromise rather than a demand for parentheses everywhere, and

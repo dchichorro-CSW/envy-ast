@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_resource_handed_on.c
+* Description: Compliant case for MISRA C:2025 Rule 22.1 (R174).
+********************************************************************************
+*/
+
 /* R174 (22.1) compliant: every resource here is released, or leaves the function by a route
    the rule's classifier now follows. A library function that hands its argument back --
    memcpy, strcpy, fgets -- lets the block out when its result is kept or returned, and one

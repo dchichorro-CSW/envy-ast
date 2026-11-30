@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_base_calls.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3 for calls, and for the friend a class
  * names. Store<T> declares every name below, and Front<T> derives from it, so none of
  * them is searched for in the base where Front is defined:

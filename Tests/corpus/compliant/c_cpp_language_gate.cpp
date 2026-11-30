@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_language_gate.cpp
+* Description: Compliant C++ case: language gate.
+********************************************************************************
+*/
+
+/*
  * Compliant, and the regression test for the language gate rather than for any
  * one rule.
  *

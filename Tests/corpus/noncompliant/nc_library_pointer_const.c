@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_library_pointer_const.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.19 (R166).
+********************************************************************************
+*/
+
 /* R166 non-compliant: a pointer the library hands back, held somewhere it can be
    written through. These functions return an address into the implementation's own
    storage, and modifying what it addresses is undefined.

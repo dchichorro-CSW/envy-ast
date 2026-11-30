@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp20_dependent_expressions.cpp
+* Description: Compliant C++ case: C++20 dependent expressions.
+********************************************************************************
+*/
+
 //@std c++23
 /* Compliant, and the reason it exists is the crash it would have caught.
    Every C++ fixture before this one was compiled at C++17, where <compare> and

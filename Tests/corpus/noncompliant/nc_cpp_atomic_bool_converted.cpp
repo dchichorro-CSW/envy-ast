@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_atomic_bool_converted.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 7.0.1 and 7.0.2 (R347, R348).
+********************************************************************************
+*/
+
 // R347 and R348 (MISRA C++ Rules 7.0.1 and 7.0.2) non-compliant: conversions from and to bool
 // that cross C11's '_Atomic', which Clang accepts in C++ -- an '_Atomic( bool )' read into an
 // integer, by initialization and by a cast, a bool stored into an atomic integer; an atomic

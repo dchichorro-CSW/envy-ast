@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.h
+* Description: Header of the whole-program case nc_pp_header_shared.
+********************************************************************************
+*/
+
 /* The header both units of the group read. */
 #ifndef SHARED_H
 #define SHARED_H

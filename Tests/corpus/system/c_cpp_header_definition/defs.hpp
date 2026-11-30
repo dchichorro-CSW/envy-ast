@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.hpp
+* Description: Header of the whole-program case c_cpp_header_definition.
+********************************************************************************
+*/
+
 /* R333 (6.2.4) compliant: the header declares, and implements only what the
    language guarantees will be identical in every translation unit that includes
    it — an inline function, a member function written in its class body, a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdio_own_names.c
+* Description: Compliant case for MISRA C:2025 Rule 21.6 (R153).
+********************************************************************************
+*/
+
 /* R153 compliant: a project's own functions that reuse the names of the library's
    I/O functions are not those functions, and must not be reported. The reference
    has to resolve to the real library function before any chapter-21 rule fires —

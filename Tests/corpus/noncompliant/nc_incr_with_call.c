@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_incr_with_call.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.3 (R118).
+********************************************************************************
+*/
+
 /* R118 non-compliant: a function call counts as a side effect for this rule, so
    an increment in the same full expression as a call is flagged — including the
    case where the call sits in a branch of ?: that is not taken, since the rule

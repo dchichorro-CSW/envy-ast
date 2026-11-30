@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_promotion_bit_fields.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 (C++ 7.0.5) compliant: a 24-bit and a 20-bit unsigned field, which the standard
  * reads as a 32-bit unsigned type -- a type integral promotion leaves alone, where the
  * language promotes such a field to int. Every operand below keeps its signedness in the

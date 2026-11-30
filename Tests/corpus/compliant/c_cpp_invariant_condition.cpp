@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_invariant_condition.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.0.2 (R301).
+********************************************************************************
+*/
+
+/*
  * R301 compliant — MISRA C++:2023 Rule 0.0.2. Every controlling expression here
  * can take either value, and the four that cannot are the exemptions.
  *

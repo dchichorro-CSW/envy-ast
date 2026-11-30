@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_comment_uri_path.h
+* Description: Companion header of c_comment_uri_path.c.
+********************************************************************************
+*/
+
 /* Companion header for c_comment_uri_path.c, holding the same three URIs. */
 #ifndef C_COMMENT_URI_PATH_H
 #define C_COMMENT_URI_PATH_H

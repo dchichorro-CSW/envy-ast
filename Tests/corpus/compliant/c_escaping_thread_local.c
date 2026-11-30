@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_thread_local.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: the address of a thread-local object, handed back to the caller
    or kept in another thread-local object. A thread-local object lives as long as its
    thread, which is longer than any call the thread makes, so returning its address --

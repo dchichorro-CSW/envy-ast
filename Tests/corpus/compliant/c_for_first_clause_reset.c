@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_first_clause_reset.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) compliant: a first clause that hands the loop counter's address to a
    function, which may be what sets it -- the clause is taken to set the counter, the
    reading that can only lose a finding; and a counter defined in a declaration of one

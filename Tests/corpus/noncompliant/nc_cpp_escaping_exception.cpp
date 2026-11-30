@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_escaping_exception.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 18.5.1 (R433).
+********************************************************************************
+*/
+
 /* R433 (18.5.1): a throw that leaves a function declared noexcept.
 
    noexcept does not stop an exception being raised — it says what happens when

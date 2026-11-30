@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_local_moved_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, std::move and std::forward returned where
  * what they hand on is not an object of the function's own frame: a parameter of
  * rvalue-reference type, a reference parameter, a forwarding reference in each of its

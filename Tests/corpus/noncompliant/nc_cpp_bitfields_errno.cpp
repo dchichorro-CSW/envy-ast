@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_bitfields_errno.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 12.2.2 and 22.4.1 (R405, R464).
+********************************************************************************
+*/
+
+/*
  * R405 / R464 non-compliant — MISRA C++:2023 Rules 12.2.2 and 22.4.1. Bit-fields
  * whose type states neither a width nor a signedness — a character type, whose
  * signedness is implementation-defined, and an enumeration with no fixed

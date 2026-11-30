@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_overlapping_full_copy.c
+* Description: Compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 (19.1) compliant: copies that do not move bytes over themselves. A length of
    zero copies nothing; memmove is defined on overlapping ranges, completely overlapping
    ones included; two ranges of one array that do not meet are disjoint; and two calls

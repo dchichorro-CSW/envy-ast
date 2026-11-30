@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_obsolescent_feature.c
+* Description: Compliant case for MISRA C:2025 Rule 1.5 (R050).
+********************************************************************************
+*/
+
 /* R050 compliant: the storage-class specifier is written first in every declaration,
    and the Boolean names the standard header supplies are left alone. */
 #include <stdbool.h>

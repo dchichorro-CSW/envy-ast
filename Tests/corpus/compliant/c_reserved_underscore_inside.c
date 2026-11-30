@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_reserved_underscore_inside.c
+* Description: Compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (Rule 5.10) compliant: names with an underscore that do not BEGIN with one --
    trailing, inner, doubled inside -- at every scope the underscore case now reaches: a
    member, a parameter, a local, a block-scope tag, an enumeration constant and a label.

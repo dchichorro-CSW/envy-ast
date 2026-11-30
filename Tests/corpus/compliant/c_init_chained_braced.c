@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_chained_braced.c
+* Description: Compliant case for MISRA C:2025 Rule 9.6 (R094).
+********************************************************************************
+*/
+
 /* R094 (9.6) compliant: chained designators beside sub-objects given by position IN
    BRACES -- the rule's exception, when the braced initializer holds no chained designator
    and no chain of the list reaches inside the sub-object it initialises. The examples of

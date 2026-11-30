@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_obsolescent_feature.c
+* Description: Non-compliant case for MISRA C:2025 Rule 1.5 (R050).
+********************************************************************************
+*/
+
 /* R050 non-compliant: features the C Standard has announced as obsolescent. They are
    still legal, but the Standard has said each is a candidate for withdrawal, so code
    using one is on a path to not compiling.

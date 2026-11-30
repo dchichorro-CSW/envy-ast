@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_returned_local_cast_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 compliant — MISRA C++:2023 Rule 6.8.2, casts and conditionals over storage the
  * function's frame does not own: a static object, the caller's object a reference or a
  * pointer parameter reaches, the object a member function is called on. And three

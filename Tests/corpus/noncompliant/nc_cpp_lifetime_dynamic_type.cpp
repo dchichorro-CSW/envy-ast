@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_dynamic_type.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.1 (R417).
+********************************************************************************
+*/
+
 /* R417 (15.1.1): an object's dynamic type, used from inside its own constructor
    or destructor.
 

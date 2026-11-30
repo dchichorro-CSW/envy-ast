@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_reserved_library_c99.c
+* Description: Compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (5.10) compliant in C99: names the library gained in C11, and the names of the
    bounds-checking annex, which is no part of the library clause the rule lists. Both
    were reported until 2026-10-17, when the list became the clause's own, edition by

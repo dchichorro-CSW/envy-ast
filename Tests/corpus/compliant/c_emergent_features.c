@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_emergent_features.c
+* Description: Compliant case for MISRA C:2025 Rule 1.4 (R049).
+********************************************************************************
+*/
+
 /* R049 (1.4) compliant: nothing asks for the bounds-checking interfaces and nothing uses
    one.
 

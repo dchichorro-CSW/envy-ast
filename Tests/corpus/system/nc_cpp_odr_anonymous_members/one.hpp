@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case nc_cpp_odr_anonymous_members.
+********************************************************************************
+*/
+
 /* R330 (6.2.1): four types defined differently in two files, where the difference
    is inside a member of a type that has no name.
 

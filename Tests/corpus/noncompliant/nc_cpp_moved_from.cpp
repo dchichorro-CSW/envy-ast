@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_moved_from.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 non-compliant — MISRA C++:2023 Rule 28.6.3. An object must not be used
  * while it may have been moved from.
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_time.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.10 (R157).
+********************************************************************************
+*/
+
 /* R157 non-compliant: includes and uses the time and date facilities, which
    Rule 21.10 forbids. */
 #include <time.h>            //@ R157

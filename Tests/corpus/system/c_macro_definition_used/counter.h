@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: counter.h
+* Description: Header of the whole-program case c_macro_definition_used.
+********************************************************************************
+*/
+
 /* A macro that writes an object's declaration and its definition at the one place it
    is expanded. Since both are kept, the declaration beside the definition must still
    read as the definition's own: the object is used by two units, so Rules 2.8, 8.7 and

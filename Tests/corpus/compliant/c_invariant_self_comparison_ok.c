@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_self_comparison_ok.c
+* Description: Compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
+/*
  * R029 compliant — MISRA C:2025 Rule 14.3. Each of these comparisons can come out
  * either way, so none is invariant:
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_sizeof_side_effect.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.6 (R121).
+********************************************************************************
+*/
+
 /* R121 non-compliant: the operand of sizeof holds a side effect. The operand is
    not evaluated, so the increment never happens and the call is never made — the
    code says one thing and does another.

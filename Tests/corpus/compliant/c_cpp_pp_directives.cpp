@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_directives.cpp
+* Description: Compliant C++ case: preprocessor directives.
+********************************************************************************
+*/
+
+/*
  * Compliant for the whole of chapter 19's twin set: every #include is written as
  * a header name, sits above the first declaration, and names a header that guards
  * itself with an identifier of its own; every identifier in a conditional is

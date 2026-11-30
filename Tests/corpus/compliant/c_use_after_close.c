@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_use_after_close.c
+* Description: Compliant case for MISRA C:2025 Rule 22.6 (R179).
+********************************************************************************
+*/
+
 /* R179 compliant: the stream pointer is not touched after the close, or it is given a
    new value first. Reopening ends the question — what the variable holds then is a
    fresh stream, not the closed one.

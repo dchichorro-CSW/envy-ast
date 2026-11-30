@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: count.c
+* Description: Source file of the whole-program case nc_union_defined_nowhere.
+********************************************************************************
+*/
+
 #include <stddef.h>
 
 #include "token.h"

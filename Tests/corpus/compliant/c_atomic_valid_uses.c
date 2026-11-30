@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_atomic_valid_uses.c
+* Description: Compliant case for MISRA C:2025 Rule 11.10 (R112).
+********************************************************************************
+*/
+
 /* R112 compliant: the atomic qualifier used as the language intends.
  *
  * A pointer to void is fine; it is the *atomic void* that the guideline forbids,

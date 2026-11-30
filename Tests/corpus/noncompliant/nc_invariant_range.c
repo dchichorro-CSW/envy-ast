@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_range.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 (Rule 14.3) — a controlling expression whose answer the operand's TYPE settles,
    whatever value it holds.
 

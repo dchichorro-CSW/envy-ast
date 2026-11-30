@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_member_init_empty_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 compliant — MISRA C++:2023 Rule 15.1.4 over a member of a class with nothing to
  * initialize: an empty tag, the standard library's empty function objects, a class
  * holding only empty members or deriving from an empty base. Default-initializing such

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_ellipsis.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 over arguments passed through an ellipsis, each of
  * which must already have the type promotion gives it: an int, an unsigned int, a
  * double. The standard's own shape, a narrow unsigned value given to a variadic logger,

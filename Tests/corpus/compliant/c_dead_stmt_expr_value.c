@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_dead_stmt_expr_value.c
+* Description: Compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 (2.2) compliant: the last expression of a statement expression is the value of
    the whole construct, so where that value is used it is not discarded -- stored, passed,
    returned, or cast to void, which Exception 1 counts as using the operand. Until

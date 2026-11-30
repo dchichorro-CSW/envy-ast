@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dtor_throwing.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 18.4.1 (R432).
+********************************************************************************
+*/
+
+/*
  * R432 (MISRA C++:2023 Rule 18.4.1) — a destructor that says it may throw.
  *
  * The companion to c_cpp_dtor_implicit_noexcept.cpp. Respecting the language's

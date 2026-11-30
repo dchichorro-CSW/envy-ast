@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_atomic_member_read.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.6 (R046).
+********************************************************************************
+*/
+
 /* R046 non-compliant: reading a member of an atomic struct directly. */
 typedef struct
 {

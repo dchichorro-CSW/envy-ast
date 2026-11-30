@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_obsolescent_storage_typedef.c
+* Description: Non-compliant case for MISRA C:2025 Rule 1.5 (R050).
+********************************************************************************
+*/
+
 /* R050 (1.5) non-compliant: a storage-class specifier written after the typedef name
    that begins the declaration. Writing the storage class anywhere but first is among the
    features the Standard has announced as obsolescent, and in code that follows Dir 4.6

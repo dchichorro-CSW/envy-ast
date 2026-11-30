@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_stream_switch_example.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 non-compliant — MISRA C++:2023 Rule 30.0.2, a read and a write on one file stream
  * with no positioning call between them. A file stream keeps one position for its input
  * and its output, and the guideline asks for seekg, seekp, tellg, tellp, pubseekoff or

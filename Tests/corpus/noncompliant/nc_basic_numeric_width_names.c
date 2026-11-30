@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_basic_numeric_width_names.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) non-compliant: typedefs of basic types whose names contain the letters
    of 'byte' or 'word' without stating a width -- a password, a keyword, a count of bytes
    left, a pointer to a word. Until the review of 2026-10-17 any name containing those

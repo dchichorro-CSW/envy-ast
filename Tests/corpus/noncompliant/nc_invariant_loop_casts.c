@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_loop_casts.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant (Rule 14.3): an invariant loop condition written as a cast of 1 or 0 to a
    type that is not the Boolean one. C:2025's exceptions name 'true' and 'false' and let the
    literals 1 and 0 stand in for them; a cast to an integer, a floating or a character type

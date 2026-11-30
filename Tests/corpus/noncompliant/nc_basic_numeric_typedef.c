@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_basic_numeric_typedef.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) non-compliant: a typedef that gives a basic numerical type a name
    saying nothing of its width. The directive's first exception lets a basic type appear
    in a typedef so that the width-stating names can be built; a name chosen for what the

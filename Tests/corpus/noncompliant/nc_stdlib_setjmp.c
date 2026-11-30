@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_setjmp.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.4 (R151).
+********************************************************************************
+*/
+
 /* R151 non-compliant: includes and uses the non-local jump facility, which
    Rule 21.4 forbids. setjmp is a macro in the library, so that use is caught by
    the preprocessor layer rather than by the AST. */

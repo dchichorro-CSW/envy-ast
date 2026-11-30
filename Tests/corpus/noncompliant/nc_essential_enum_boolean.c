@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_essential_enum_boolean.c
+* Description: Non-compliant C case: essential enum boolean.
+********************************************************************************
+*/
+
 //@boolean-type bool_t
 /* R096/R098/R099/R100 non-compliant: the constants of a Boolean enumeration used as numbers.
    Told which type is Boolean, the model gives an enumeration that defines it a Boolean

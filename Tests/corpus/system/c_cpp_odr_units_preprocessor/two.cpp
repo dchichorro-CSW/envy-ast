@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.cpp
+* Description: Source file of the whole-program case c_cpp_odr_units_preprocessor.
+********************************************************************************
+*/
+
 #include "./inc/../inc/shared.hpp"
 
 namespace corpus

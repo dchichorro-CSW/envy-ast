@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: opens.hpp
+* Description: Header of the whole-program case nc_cpp_cond_else.
+********************************************************************************
+*/
+
 /* R440 non-compliant: the #else half of the same defect.
  *
  * MISRA C++ 19.1.2 names #else and #elif explicitly where the C wording does

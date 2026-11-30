@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_logical_rhs_side_effect.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.14.1 (R375).
+********************************************************************************
+*/
+
+/*
  * R375 compliant — MISRA C++:2023 Rule 8.14.1, right operands of && and || whose effects
  * do not persist, or that have none: calls of the library's that change nothing (find,
  * count, empty), a modifier on a temporary that ends with the full expression, and an

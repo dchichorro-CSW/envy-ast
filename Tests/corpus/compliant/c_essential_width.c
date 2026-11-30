@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_essential_width.c
+* Description: Compliant case for MISRA C:2025 Rules 10.3 and 10.6 (R098, R101).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) / R101 (Rule 10.6) — the shapes Appendix D.7 gives an essential
    WIDTH that is not the standard type's, every one of which this model used to report.
 

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_overlapping_assignment.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 non-compliant: an assignment between two members of the same union. They
    share storage by definition, so the assignment copies an object onto itself and
    the order the bytes move in is not defined.

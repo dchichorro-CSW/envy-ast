@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_char_increment.c
+* Description: Compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 (10.1) compliant: a character stepped with ++ or --. The table's row for the
    increment and decrement operators restricts a Boolean, an enumeration and a complex
    value and leaves the character column empty: stepping a character is the `c + 1` that

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_generic_macro.c
+* Description: Compliant C case: generic macro.
+********************************************************************************
+*/
+
 /* Chapter 23 compliant: generic selections used the way the chapter intends — in
    the body of a function-like macro, with the macro's own argument supplying the
    controlling expression, so the macro adapts to whatever a caller passes.

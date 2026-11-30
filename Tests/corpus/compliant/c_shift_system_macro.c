@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_shift_system_macro.c
+* Description: Compliant case for MISRA C:2025 Rule 12.2 (R044).
+********************************************************************************
+*/
+
 /* R044 (12.2) compliant: every shift here is spelled inside a system header's macro, so it
    is the library's writing rather than the project's, though the expansion is on these
    lines. The essential width of a constant made such shifts reachable -- seven is eight

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_generic_semantics.c
+* Description: Non-compliant C case: generic semantics.
+********************************************************************************
+*/
+
 /* Chapter 23 semantic defects.
 
    R195: the controlling expression is never evaluated, only its type taken, so a

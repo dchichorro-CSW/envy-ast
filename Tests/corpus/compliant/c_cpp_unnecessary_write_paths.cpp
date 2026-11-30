@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_paths.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1, values some path goes on to use: observed
  * on one path only; read on the next pass of a loop; written on a loop's last pass, and
  * after a break or the loop's own end into the function's end, where the loop clause

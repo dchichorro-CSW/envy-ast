@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_assembly_isolation.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.3 (R204).
+********************************************************************************
+*/
+
 /* R204 (Dir 4.3) — assembly that is not confined to a place set aside for it.
 
    "A place set aside" is a judgement, which is why this is a directive rather than a rule.

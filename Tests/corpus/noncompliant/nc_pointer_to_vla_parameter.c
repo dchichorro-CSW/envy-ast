@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pointer_to_vla_parameter.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.10 (R131).
+********************************************************************************
+*/
+
 /* R131 (18.10) non-compliant: pointers to a variable-length array that are not written
    as pointers. A parameter declared as an array of arrays is rewritten to a pointer to
    its element, so 'uint16_t a[ n ][ n ]' and 'uint16_t a[ 4 ][ n ]' are pointers to

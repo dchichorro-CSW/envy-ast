@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_condition_operators.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.8 (R142).
+********************************************************************************
+*/
+
 /* R142 non-compliant: controlling expressions that come out as something other than 0
    or 1 through an operator. Until 2026-10-16 only a condition that reduced to one
    integer constant was evaluated, so every one of these was passed over. */

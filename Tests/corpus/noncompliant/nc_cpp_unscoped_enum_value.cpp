@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unscoped_enum_value.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.2.3 (R396).
+********************************************************************************
+*/
+
 /* R396 (10.2.3): the numeric value of an unscoped enumeration with no fixed
    underlying type.
 

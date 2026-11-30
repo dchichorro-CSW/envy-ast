@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_parenthesisation.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.0.1 (R356).
+********************************************************************************
+*/
+
+/*
  * R356 non-compliant — MISRA C++:2023 Rule 8.0.1. Parentheses should make an
  * expression's meaning appropriately explicit.
  *

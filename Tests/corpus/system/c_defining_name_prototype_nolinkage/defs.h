@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.h
+* Description: Header of the whole-program case c_defining_name_prototype_nolinkage.
+********************************************************************************
+*/
+
 /* The interface of defs.c, and prototypes and a function type whose parameters take names
    that something in the program also uses -- a block-scope static, a local, a member -- none
    of which has linkage. Rules 5.8 and 5.9 compare a parameter of a prototype or of a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pointer_origin_moved.c
+* Description: Non-compliant case for MISRA C:2025 Rules 18.2 and 18.3 (R123, R124).
+********************************************************************************
+*/
+
 /* R123 and R124 (18.2, 18.3) non-compliant: pointers whose origin is still written down.
    Incrementing a pointer, or adding to it, moves it along the object it addresses
    without changing which object that is, so a pointer given one array and then advanced

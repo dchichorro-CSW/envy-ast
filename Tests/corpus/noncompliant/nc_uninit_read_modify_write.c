@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_uninit_read_modify_write.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 - MISRA C:2025 Rule 9.1: a read-modify-write of an object nothing set reads it
  * before it has been set -- and is reported ONCE. The operation also sets the object, so
  * a later read is of an object that has been set, with a value made from the

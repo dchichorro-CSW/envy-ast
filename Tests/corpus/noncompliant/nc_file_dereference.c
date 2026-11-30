@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_file_dereference.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.5 (R178).
+********************************************************************************
+*/
+
 /* R178 non-compliant: reaching through a pointer to a stream control object. The
    object belongs to the library, which alone knows its layout and where it must live;
    the program may only pass the pointer back to the library's stream functions.

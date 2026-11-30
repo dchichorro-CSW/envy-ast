@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api.h
+* Description: Header of the whole-program case nc_interface_mismatch.
+********************************************************************************
+*/
+
 /* The declarations every file below is measured against. */
 #ifndef API_H
 #define API_H

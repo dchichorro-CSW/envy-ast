@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.c
+* Description: Source file of the whole-program case c_decl_once_per_unit.
+********************************************************************************
+*/
+
 #include "api.h"
 
 static int32_t run(void);

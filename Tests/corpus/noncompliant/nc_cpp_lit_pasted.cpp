@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lit_pasted.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 5.13.3 and 5.13.5 (R321, R323).
+********************************************************************************
+*/
+
+/*
  * R321 R323 non-compliant -- constants the token-pasting operator forms, in C++. A
  * pasted literal is written nowhere -- its spelling lives in the preprocessor's
  * scratch buffer -- so it is reported where the macro that formed it is invoked, the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_reserved_in_header.h
+* Description: Companion header of nc_pp_reserved_in_header.c.
+********************************************************************************
+*/
+
 /* Companion header for nc_pp_reserved_in_header.c: a project header, so Rule 20.15 asks
    each of its #define and #undef directives. Nothing here is expanded. */
 #ifndef __NC_PP_RESERVED_IN_HEADER_H

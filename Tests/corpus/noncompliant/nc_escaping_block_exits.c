@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_block_exits.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) non-compliant: a nested block that ends in a return, but holds a jump
    that leaves it while the pointer outside it still holds the address -- a goto to a
    label in the pointer's own block, a break out of the loop around the block when the

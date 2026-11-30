@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_handoff_with_label.c
+* Description: Compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) compliant: the write is written before the call of the project that may
    reopen the stream, and a goto then jumps back over both, so the write can follow the
    call. The read-only claim ends at that call; a function holding a label is read as one

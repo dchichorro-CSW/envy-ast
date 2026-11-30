@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_incr_with_call.h
+* Description: Companion header of nc_incr_with_call.c.
+********************************************************************************
+*/
+
 /* Declarations for nc_incr_with_call.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

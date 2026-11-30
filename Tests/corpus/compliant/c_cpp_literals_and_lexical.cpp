@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_literals_and_lexical.cpp
+* Description: Compliant C++ case: literals and lexical.
+********************************************************************************
+*/
+
+/*
  * Compliant for chapter 5's twin set: every constant states its base plainly and
  * its suffix in full, escapes end where the literal or the next escape begins,
  * and no comment hides an opener or a line splice.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: user.h
+* Description: Header of the whole-program case nc_defining_name_prototype_params.
+********************************************************************************
+*/
+
 /* The interface of user.c, and a second function the program only declares, whose
    parameter is named like defs.c's static object -- Rule 5.9, which asks a name defined
    with internal linkage to be unique across the program. */

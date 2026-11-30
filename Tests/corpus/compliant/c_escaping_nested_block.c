@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_nested_block.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: addresses kept by objects that end no later than the object
    addressed. Two objects of one block end together, so does a pointer declared in a
    deeper block than the object it holds, and a member of a local structure -- or of an

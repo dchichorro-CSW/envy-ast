@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_void_pointer_allocator.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.5 (R108).
+********************************************************************************
+*/
+
 /* R108 (11.5) non-compliant: a generic pointer becoming a pointer to an object where the
    allocator exception does not reach. The exception is for the result converted
    IMMEDIATELY: held in a void* first (MISRA's own non-compliant line), chosen by a ?:, or

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ext_omitted_middle.c
+* Description: Non-compliant case for MISRA C:2025 Dir 1.2 (R202).
+********************************************************************************
+*/
+
 /* R202 (Dir 1.2) non-compliant: the conditional operator with its middle operand left
    out. 'a ?: b' is a GNU extension -- it yields the first operand when that compares
    unequal to zero, and evaluates it only once -- where the Standard's conditional

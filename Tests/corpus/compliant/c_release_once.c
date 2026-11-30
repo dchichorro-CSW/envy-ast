@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_release_once.c
+* Description: Compliant case for MISRA C:2025 Rule 22.2 (R175).
+********************************************************************************
+*/
+
 /* R175 (22.2) compliant: storage reached through a pointer is whatever the pointer
    addresses, so an element's address, a dereference, and a member reached by '->' may all
    be the allocated block itself -- each was reported until 2026-10-16. And a second release

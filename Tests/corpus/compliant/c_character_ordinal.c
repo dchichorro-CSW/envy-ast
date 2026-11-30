@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_character_ordinal.c
+* Description: Compliant C case: character ordinal.
+********************************************************************************
+*/
+
 /* Chapter 10 — "convert a character to its ordinal", which is MISRA's own compliant
    example for Rule 10.2 and was producing findings across four rules until 2026-09-17.
 

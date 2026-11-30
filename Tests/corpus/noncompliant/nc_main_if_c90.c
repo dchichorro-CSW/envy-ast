@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_main_if_c90.c
+* Description: Non-compliant case for MISRA C:2025 Rule 17.4 (R018).
+********************************************************************************
+*/
+
 //@std c90
 /* R018 non-compliant (Rule 17.4): a C90 main whose last statement is an if with no else. When
    the test fails, control reaches the end of the body with no value to return, which C90

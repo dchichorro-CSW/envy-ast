@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_character_value.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.3 (R349).
+********************************************************************************
+*/
+
 /* R349 (7.0.3): the numeric value behind a character, used in either direction.
 
    A character type represents a character, not a small integer, and what the

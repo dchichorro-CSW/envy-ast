@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pp_include_macro_forms.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 19.2.2 (R443).
+********************************************************************************
+*/
+
+/*
  * R443 compliant -- MISRA C++:2023 Rule 19.2.2: a header name that arrives through a
  * macro and is one of the two permitted forms once the macro is replaced. A macro
  * leaving '<' ... '>' behind is the angled form, however the tokens between are

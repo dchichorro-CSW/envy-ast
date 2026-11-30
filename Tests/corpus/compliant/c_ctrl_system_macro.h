@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ctrl_system_macro.h
+* Description: Companion header of c_ctrl_system_macro.c.
+********************************************************************************
+*/
+
 /* A library header, made a system header the way a compiler's search path would make it.
    Its macros write whole control statements and the declarations inside them, in the
    shapes the Windows SDK's FD_SET and BSD's <sys/queue.h> use. */

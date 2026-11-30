@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: n.c
+* Description: Source file of the whole-program case c_align_none.
+********************************************************************************
+*/
+
 /* Declares the same external object, also without alignment, and uses it — so it is
    genuinely shared between the two units. */
 extern int counter;   //@ R088 R207

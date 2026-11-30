@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_initializers.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1 and what an initialization writes. The
  * guideline's own example of a part observed, written with braces, with default member
  * initializers, with both, and with a constructor whose member initializers zero every

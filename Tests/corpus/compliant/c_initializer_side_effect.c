@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_initializer_side_effect.c
+* Description: Compliant case for MISRA C:2025 Rule 13.1 (R116).
+********************************************************************************
+*/
+
 /* R116 compliant: every initializer list is built from values that are already
    settled. Whatever has an effect happens in a statement of its own, before the
    declaration, so the order in which the language evaluates the elements cannot

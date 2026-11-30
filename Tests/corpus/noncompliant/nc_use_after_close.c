@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_use_after_close.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.6 (R179).
+********************************************************************************
+*/
+
 /* R179 non-compliant: a stream pointer used after its stream was closed. The Standard
    makes the pointer's value indeterminate at that point, so even copying it is
    undefined — which is why the second case below is a breach and not merely untidy.

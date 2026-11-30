@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dead_code.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.2 (R052).
+********************************************************************************
+*/
+
 /* R052 non-compliant: an operation that is executed and whose removal would change
    nothing. Each of these computes a value and discards it, which is almost always an
    operator left out — and a compiler is free to remove the statement, so what runs

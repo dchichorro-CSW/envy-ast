@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_compound_assign_essential.c
+* Description: Compliant case for MISRA C:2025 Rule 10.3 (R098).
+********************************************************************************
+*/
+
 /* R098 (Rule 10.3) — the compound assignments that must stay silent.
 
    The first is the one that matters. `cha += 1` reads as `cha = cha + 1`, and MISRA marks

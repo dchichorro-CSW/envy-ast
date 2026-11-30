@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_system_macro.h
+* Description: Companion header of c_init_system_macro.c.
+********************************************************************************
+*/
+
 /* A vendor header, made a system header the way a compiler's search path would make it.
    Its initializer macros are shaped as the library chose, which is not the project's to
    change: a lock whose spin array is partly filled, a table naming one member twice, a

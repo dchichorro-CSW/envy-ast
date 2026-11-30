@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_one_definition.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) and R332 (6.2.3) compliant: every entity is implemented in one
    place, and that one place is included by both units.
 

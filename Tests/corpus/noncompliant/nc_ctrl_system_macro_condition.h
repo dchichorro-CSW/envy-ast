@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ctrl_system_macro_condition.h
+* Description: Companion header of nc_ctrl_system_macro_condition.c.
+********************************************************************************
+*/
+
 /* A library header, made a system header the way a compiler's search path would make it.
    Its macros are constants and expressions, which a project's own statements use. */
 #ifndef NC_CTRL_SYSTEM_MACRO_CONDITION_H

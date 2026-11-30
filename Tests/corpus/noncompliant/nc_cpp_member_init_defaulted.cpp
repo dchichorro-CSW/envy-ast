@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_member_init_defaulted.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 non-compliant — MISRA C++:2023 Rule 15.1.4 over a default constructor
  * defaulted where it is declared. The amplification treats such a constructor as if
  * the body it synthesizes had been written, and that body names no member: a member

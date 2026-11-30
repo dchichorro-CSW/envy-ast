@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_missing_clause.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 non-compliant (Rule 14.2): every clause may be empty together, for an infinite loop,
    and the first may be empty on its own; a second or a third clause left out is not one of
    those forms. */

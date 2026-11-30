@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_subscript.c
+* Description: Compliant case for MISRA C:2025 Rule 18.4 (R125).
+********************************************************************************
+*/
+
 /* R125 compliant: the forms the rule leaves alone. Subscripting is the preferred
    spelling and is never pointer arithmetic in the operator sense; increment and
    decrement are not among the four operators the rule names; and arithmetic

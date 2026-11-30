@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_moved.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, std::move and std::forward of an object
  * of the function's own frame, returned under a reference return. Each is defined to be
  * 'static_cast< T && >' of its argument -- forward< T & > its lvalue -- so each hands the

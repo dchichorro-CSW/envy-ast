@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_restrict_positions.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.14 (R031).
+********************************************************************************
+*/
+
 /* R031 (8.14) non-compliant: the restrict qualifier in the positions it was missed in.
    The rule makes no exception for any of them: a typedef, a structure or union member,
    an array parameter written `a[ restrict 4 ]` (the qualifier on the index, which the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case nc_name_not_unique.
+********************************************************************************
+*/
+
 /* The second declaration of each name — what makes the pair non-unique. */
 typedef unsigned short Width;   //@ R068 R207
 

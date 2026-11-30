@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_consistent.c
+* Description: Compliant C case: essential type consistent.
+********************************************************************************
+*/
+
 /* Chapter 10 compliant: every operand's essential type suits its operator, both
    operands of each arithmetic operator share a category, nothing is assigned across
    categories or widths, and no cast expresses a conversion the model rejects. The

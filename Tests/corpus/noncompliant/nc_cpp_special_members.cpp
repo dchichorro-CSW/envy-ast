@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_special_members.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 15.0.2 and 18.3.1 (R416, R429).
+********************************************************************************
+*/
+
+/*
  * R416 / R429 non-compliant — MISRA C++:2023 Rules 15.0.2 and 18.3.1.
  *
  * 15.0.2: a user-provided copy or move member should have the signature the

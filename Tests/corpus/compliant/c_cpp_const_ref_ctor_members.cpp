@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_ctor_members.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1 read deeply (73.5), in a constructor's
  * initializer list: a pointer the object holds is copied into a member that is a pointer to
  * non-const, or bound to a member that is a reference to such a pointer, which counts as the

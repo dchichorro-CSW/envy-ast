@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_conditional_controlling.c
+* Description: Compliant C case: conditional controlling.
+********************************************************************************
+*/
+
 /* The first operand of `?:` written the way the three rules ask for.
 
    The controlling operand is essentially Boolean in every case here — a comparison, a

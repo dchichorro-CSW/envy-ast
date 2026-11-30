@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_fenv_own_names.c
+* Description: Compliant case for MISRA C:2025 Rule 21.12 (R159).
+********************************************************************************
+*/
+
 /* R159 (21.12) compliant: the header is not included, and the names below are the
    program's own -- spelled exactly as names of the floating-point environment header are,
    which is the point: a type the program declares as fenv_t, a member and a parameter

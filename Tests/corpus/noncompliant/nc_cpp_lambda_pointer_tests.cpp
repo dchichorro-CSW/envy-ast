@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lambda_pointer_tests.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 where a lambda becomes a pointer to
  * function and the pointer is tested. The standard's own example marks `if ( lam )`
  * non-compliant: a lambda that captures nothing converts to a pointer that is never null,

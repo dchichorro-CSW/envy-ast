@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_invariant_condition.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.0.2 (R301).
+********************************************************************************
+*/
+
+/*
  * R301 non-compliant — MISRA C++:2023 Rule 0.0.2. A controlling expression whose
  * value is fixed at compile time. One of the two things it selects between never
  * happens, so either there is dead code or the condition is not the one meant.

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_overwritten.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1, values overwritten before anything
  * reads them. One overwrite is reported where it overwrites, as the guideline's example
  * marks it; a value overwritten in several places, or overwritten on some paths and

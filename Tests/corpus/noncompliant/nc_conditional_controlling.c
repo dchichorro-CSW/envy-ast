@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_conditional_controlling.c
+* Description: Non-compliant C case: conditional controlling.
+********************************************************************************
+*/
+
 /* The first operand of `?:` is a CONTROLLING EXPRESSION, and three rules turn on that.
 
    This project read it as a C++ addition until 2026-09-17, so in C the node was asked

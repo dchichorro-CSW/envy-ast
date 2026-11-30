@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unlock_without_hold.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.17 (R190).
+********************************************************************************
+*/
+
 /* R190 (22.17) — a mutex unlocked, or waited on, by a thread that does not hold it.
 
    The core reported is what a block settles on its own: a non-recursive mutex is held at

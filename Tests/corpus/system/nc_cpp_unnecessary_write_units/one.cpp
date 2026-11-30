@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.cpp
+* Description: Source file of the whole-program case nc_cpp_unnecessary_write_units.
+********************************************************************************
+*/
+
 #include "shared.hpp"
 
 namespace corpus

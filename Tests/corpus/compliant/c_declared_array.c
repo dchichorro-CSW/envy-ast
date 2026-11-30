@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_declared_array.c
+* Description: Compliant case for MISRA C:2025 Rule 18.9 (R130).
+********************************************************************************
+*/
+
 /* R130 compliant: arrays that belong to declared objects, whose lifetime outlasts
    the expression, so a pointer to them is sound. Reading an element of a returned
    structure through the subscript operator is the rule's own exception. */

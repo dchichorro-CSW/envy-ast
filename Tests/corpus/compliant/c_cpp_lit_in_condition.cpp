@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lit_in_condition.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 5.13.3 and 5.13.5 (R321, R323).
+********************************************************************************
+*/
+
+/*
  * R321 R323 compliant -- the constants of controlling expressions written as MISRA
  * C++ Rules 5.13.3 and 5.13.5 ask: no octal, and no lowercase l to begin a suffix --
  * `5Ul` begins with an uppercase U, which the rule's own example calls compliant --

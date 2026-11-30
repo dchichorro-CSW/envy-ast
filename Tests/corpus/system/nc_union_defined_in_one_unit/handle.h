@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: handle.h
+* Description: Header of the whole-program case nc_union_defined_in_one_unit.
+********************************************************************************
+*/
+
 /* R133 (19.2): the project's header declares a union that one source file defines and
    the other only uses. The program defines the union, so it is reported once, at the
    definition in owner.c -- not at the keyword written here, nor at the ones user.c

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.cpp
+* Description: Source file of the whole-program case c_cpp_local_entities.
+********************************************************************************
+*/
+
 /* The same defect in the other name space, and it needed no new code to fix.
  *
  * A block-scope OBJECT has had no_linkage recorded since long before the tag

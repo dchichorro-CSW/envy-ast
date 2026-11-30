@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_assign_in_condition.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.4 (R119).
+********************************************************************************
+*/
+
 /* R119 non-compliant: an assignment whose value drives a control statement. The
    first is the classic typo — '=' where '==' was meant — which compiles silently;
    because the condition is then an assignment rather than a comparison, R030 sees

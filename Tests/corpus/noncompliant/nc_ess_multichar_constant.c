@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_multichar_constant.c
+* Description: Non-compliant C case: essential type multichar constant.
+********************************************************************************
+*/
+
 /* Appendix D.6.3, the other direction: a multi-character constant is essentially signed
    int, so storing one in a char narrows a signed value into a character, and storing one
    in a floating or a narrower signed object is the category or the width changing --

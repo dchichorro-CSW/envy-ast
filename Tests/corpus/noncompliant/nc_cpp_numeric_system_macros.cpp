@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_system_macros.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 where a system header's macro supplies part of what
  * the project wrote. A context a system header's macro writes whole is the library's
  * (c_cpp_numeric_system_macros.cpp); one where such a macro names the callee alone is

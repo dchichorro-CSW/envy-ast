@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_translation_limits.c
+* Description: Non-compliant case for MISRA C:2025 Rule 1.1 (R047).
+********************************************************************************
+*/
+
 /* R047 (1.1), the translation-limits half — constructs past what a conforming
    implementation guarantees it can translate.
 

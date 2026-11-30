@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_after_scope.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) non-compliant: a pointer, a view or an iterator that takes a loan of an
 // object inside a block, unconditionally and from that object alone, and is used after the
 // block has ended and destroyed the object -- answered from Clang's lifetime analysis

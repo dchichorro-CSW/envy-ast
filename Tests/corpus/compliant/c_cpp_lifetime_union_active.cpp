@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_union_active.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: union reads that reach a live object. The member read is
 // the one whose lifetime the block began last, or one its initializer list began; or the
 // bytes read hold an object of the type read even though another member was written --

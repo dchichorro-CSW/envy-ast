@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_cached_bound.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) non-compliant: the first clause caches the loop bound and leaves the
    counter to the line above. An early version passed this shape over as an idiom; the
    first clause came back on 2026-10-17, with this shape -- a first clause that sets

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_switch_label_under_statement.c
+* Description: Non-compliant case for MISRA C:2025 Rule 16.1 (R008).
+********************************************************************************
+*/
+
 /* R008 non-compliant (Rule 16.1): a case or default label may stand only where the switch
    grammar writes one. Under an if or an else with no braces, or after an ordinary label, its
    nearest compound statement is still the switch body -- so Rule 16.2 does not report it --

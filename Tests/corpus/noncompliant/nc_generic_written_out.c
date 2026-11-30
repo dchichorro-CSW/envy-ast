@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_generic_written_out.c
+* Description: Non-compliant case for MISRA C:2025 Rule 23.1 (R194).
+********************************************************************************
+*/
+
 /* R194 non-compliant: a generic selection written out directly instead of in the
    body of a function-like macro. The type of the controlling expression is already
    known where it stands, so the selection decides nothing — its whole purpose is

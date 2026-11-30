@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_comment_uri_edges.c
+* Description: Non-compliant case for MISRA C:2025 Rule 3.1 (R059).
+********************************************************************************
+*/
+
 /* R059 non-compliant: comment openers beside a URI rather than in it. The exception
    for {scheme}://{path} covers the URI and ends at the first white space, so what
    follows it is read as any comment text is (c_comment_uri_path.c holds the URIs

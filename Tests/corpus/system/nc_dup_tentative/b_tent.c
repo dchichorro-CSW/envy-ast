@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b_tent.c
+* Description: Source file of the whole-program case nc_dup_tentative.
+********************************************************************************
+*/
+
 /* A tentative definition of state — it becomes an external definition at the end
    of this file, giving a second definition of the object. */
 extern int state;   //@ R088 R207

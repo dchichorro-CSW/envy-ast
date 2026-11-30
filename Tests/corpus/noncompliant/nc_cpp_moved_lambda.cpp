@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_moved_lambda.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 non-compliant — MISRA C++:2023 Rule 28.6.3 where a lambda uses an object that
  * may have been moved from at the point it is written: a capture by copy copies the
  * object there, explicitly or by default, and so does an init-capture's initializer.

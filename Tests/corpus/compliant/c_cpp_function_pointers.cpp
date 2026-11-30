@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_function_pointers.cpp
+* Description: Compliant C++ case: function pointers.
+********************************************************************************
+*/
+
+/*
  * A permanent must-not-flag case for a false positive found while adding R469
  * (25.5.2), and the reason it is worth a fixture of its own.
  *

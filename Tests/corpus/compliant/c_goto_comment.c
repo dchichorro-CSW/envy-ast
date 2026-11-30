@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_goto_comment.c
+* Description: Compliant case for MISRA C:2025 Rule 15.1 (R002).
+********************************************************************************
+*/
+
+/*
  * R002 compliant, false-positive guard: the word goto appears only inside
  * comments, never as a statement. An AST-based check must not flag it.
  */

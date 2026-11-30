@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_include_macro_forms.c
+* Description: Compliant case for MISRA C:2025 Rule 20.3 (R137).
+********************************************************************************
+*/
+
 /* R137 compliant: a header name that arrives through a macro and is one of the two
    permitted forms once the macro is replaced.
 

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_stream_handed_off.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 30.0.2 (R478).
+********************************************************************************
+*/
+
+/*
  * R478 compliant — MISRA C++:2023 Rule 30.0.2, streams handed to code that repositions
  * them between a write and a read. A function of the project taking the stream by
  * reference; the project's own insertion operator, which positions before it writes; a

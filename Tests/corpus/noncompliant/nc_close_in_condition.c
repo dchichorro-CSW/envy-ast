@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_close_in_condition.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.6 (R179).
+********************************************************************************
+*/
+
 /* R179 (22.6) non-compliant: the stream is closed by a call that is not a statement of its
    own -- in an if's condition, an initialiser, the right of an assignment -- and its pointer
    is used afterwards. fclose disassociates the stream whatever it returns, so a close

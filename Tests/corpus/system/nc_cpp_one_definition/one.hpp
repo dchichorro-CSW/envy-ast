@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: one.hpp
+* Description: Header of the whole-program case nc_cpp_one_definition.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) and R332 (6.2.3): one entity implemented in two places.
 
    The two guidelines read the same fact differently. 6.2.3 objects to the

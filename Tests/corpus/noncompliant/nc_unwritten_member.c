@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unwritten_member.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 - MISRA C:2025 Rule 9.1: a member read that nothing in the function ever
  * writes, beside members that are written. The amplification counts each member and
  * each element as an object of its own, so setting a different one answers for

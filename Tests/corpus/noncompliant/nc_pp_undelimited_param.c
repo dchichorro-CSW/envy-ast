@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_undelimited_param.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.7 (R141).
+********************************************************************************
+*/
+
 /* R141 non-compliant: macro parameters whose expansion forms an expression, left
    with an operator beside them. An argument arrives as a token sequence rather than
    a value, so the operator binds into the middle of whatever was passed.

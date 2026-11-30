@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_first_clause_forms.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) compliant: first clauses that set or define the loop counter, in
    every form the first clause is read in -- an assignment among the operands of a
    comma, the counter defined second in a declaration of several objects, a member and

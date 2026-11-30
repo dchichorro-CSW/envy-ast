@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_implicit_type.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.1 (R082).
+********************************************************************************
+*/
+
 /* R082 (8.1) — a declaration that states no type, so the language supplies int.
 
    A reader has to know that rule to know what was declared, and an omission that was a

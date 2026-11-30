@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_invalid_skipped.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.13 (R147).
+********************************************************************************
+*/
+
 /* R147 non-compliant: a line beginning with '#' that is not a valid preprocessing
    directive, inside a region the preprocessor is excluding. In live code the
    compiler rejects such a line outright, so the excluded block is the only place

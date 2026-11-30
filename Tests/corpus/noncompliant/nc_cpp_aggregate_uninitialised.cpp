@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_aggregate_uninitialised.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 non-compliant — MISRA C++:2023 Rule 15.1.4 over an aggregate. An aggregate
  * has no constructor of its own to judge, so the amplification makes it accessible
  * as soon as an object of it is created, and a member is initialized only by a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_array_member_bound.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
 // R372 (C++ 8.7.1) compliant: arithmetic that stays inside an array member or a single
 // object, or reaches one past its end. In C++ that includes a subscript one past the end:
 // forming the pointer is this rule's question, and reading through it is another's. A

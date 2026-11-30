@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_return_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: returns that hand the caller something still alive. The
 // caller's own object, an object of static storage reached through a local reference or
 // pointer, a view of a string that outlives the call, a pointer into a static buffer, and

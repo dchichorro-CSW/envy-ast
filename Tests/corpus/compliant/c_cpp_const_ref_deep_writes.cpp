@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_deep_writes.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1 read deeply, the user's decision of
  * 2026-10-17 (73.5): writing through a pointer the object holds counts as the parameter
  * being used to modify an object, and since 2026-10-18 a reference parameter reads it as a

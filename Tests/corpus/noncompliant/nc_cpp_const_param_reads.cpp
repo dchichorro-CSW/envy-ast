@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_const_param_reads.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 non-compliant -- MISRA C++:2023 Rule 10.1.1. Parameters only ever read through, at
  * an offset or through a member read out of the object, whose target could be
  * const-qualified. '*( p + 1 )' is a read, and a member value read out of the object is a

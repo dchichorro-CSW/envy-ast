@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_array_bound_through_cast.c
+* Description: Compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
 /* R122 (18.1) compliant: an object seen through a pointer to a character type. Such a
    pointer addresses the object's bytes, so the array it walks has as many elements as
    the object has bytes -- the rule's third note -- and not the one element an object

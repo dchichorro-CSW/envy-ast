@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_character_value.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.3 (R349).
+********************************************************************************
+*/
+
 /* R349 (7.0.3) compliant: characters are treated as characters.
 
    Where a character has to be classified or compared, the library does it — the

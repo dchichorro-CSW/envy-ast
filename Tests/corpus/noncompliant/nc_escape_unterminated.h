@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escape_unterminated.h
+* Description: Companion header of nc_escape_unterminated.c.
+********************************************************************************
+*/
+
 /* Declarations for nc_escape_unterminated.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

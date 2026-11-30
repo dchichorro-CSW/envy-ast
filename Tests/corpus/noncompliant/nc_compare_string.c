@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compare_string.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.14 (R161).
+********************************************************************************
+*/
+
 /* R161 non-compliant: a null-terminated string compared with a byte comparison. It
    reads a fixed count rather than stopping at the terminator, so two strings holding
    the same characters still differ if whatever follows the terminator differs.

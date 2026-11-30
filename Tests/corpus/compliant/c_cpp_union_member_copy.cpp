@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_union_member_copy.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.18.1 (R376).
+********************************************************************************
+*/
+
 // R376 (C++ 8.18.1) compliant: copies that move no bytes of a union or an array over
 // themselves. An element of a POINTER member of a union is not in the union -- the
 // store goes through the pointers, and copies nothing between the union's members.

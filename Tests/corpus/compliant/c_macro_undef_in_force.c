@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_macro_undef_in_force.c
+* Description: Compliant case for MISRA C:2025 Rule 2.5 (R055).
+********************************************************************************
+*/
+
 /* R055 (2.5) compliant: each #undef here removes a definition in force, which the
    amplification counts as using it -- one removed and never redefined, one redefined
    after its removal and expanded, and a function-like one. Where an #undef removes

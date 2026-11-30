@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_locale_string_write.c
+* Description: Compliant case for MISRA C:2025 Rule 21.19 (R166).
+********************************************************************************
+*/
+
 /* R166 (21.19) compliant: the locale structure is the program's own, or a pointer that is
    sometimes pointed at the program's own, so what it points at is the program's to change;
    the library's strings are only read; and a copy is changed instead of the original. Where a

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_chained_braced.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.6 (R094).
+********************************************************************************
+*/
+
 /* R094 (9.6) non-compliant: a braced sub-object given by position does NOT escape the rule
    when a chain of the same list reaches inside the sub-object it initialises, or when it
    holds a chained designator itself -- the exception is for neither. A plain value given

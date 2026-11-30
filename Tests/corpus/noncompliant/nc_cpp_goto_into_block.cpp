@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_goto_into_block.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 9.6.1 and 9.6.2 (R386, R387).
+********************************************************************************
+*/
+
+/*
  * R386 / R387 non-compliant: a goto used at all (Rule 9.6.1), and jumping
  * forward *into* a nested block rather than to a label in a surrounding one
  * (Rule 9.6.2). Each jump enters no variable's scope, so the code is well-formed

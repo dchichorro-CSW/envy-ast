@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lit_in_condition.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 5.13.3 and 5.13.5 (R321, R323).
+********************************************************************************
+*/
+
+/*
  * R321 R323 non-compliant -- MISRA C++:2023 Rules 5.13.3 and 5.13.5, the C++ twins
  * of chapter 7's octal and lowercase-l rules, in the controlling expression of #if
  * and #elif: written in the directive, and brought in by a macro only a directive

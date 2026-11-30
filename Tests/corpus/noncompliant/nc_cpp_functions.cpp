@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_functions.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 8.2.10 and 9.6.5 (R368, R390).
+********************************************************************************
+*/
+
+/*
  * R368 / R390 non-compliant — MISRA C++:2023 Rules 8.2.10 and 9.6.5. A function
  * that calls itself, directly and through another function, so its worst-case
  * stack cannot be established before it runs; and a function with a non-void

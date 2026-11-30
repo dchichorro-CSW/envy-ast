@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unnecessary_write_halts.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 compliant — MISRA C++:2023 Rule 0.1.1 and a path that stops the program without
  * unwinding it. A call to exit, _Exit, quick_exit, abort or terminate, or to a function
  * declared noexcept that does not return, ends the program where it stands: the object

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case c_cpp_header_introduction.
+********************************************************************************
+*/
+
 #include "header.hpp"
 
 namespace corpus

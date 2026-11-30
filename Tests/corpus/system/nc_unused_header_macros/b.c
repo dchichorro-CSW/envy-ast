@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.c
+* Description: Source file of the whole-program case nc_unused_header_macros.
+********************************************************************************
+*/
+
 /* The second unit: it uses one of shared.h's macros, removes another, and names a third
    only where the preprocessor excludes the code, which uses nothing. */
 #include "shared.h"

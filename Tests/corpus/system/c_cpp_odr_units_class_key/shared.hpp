@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_odr_units_class_key.
+********************************************************************************
+*/
+
 /* R330 (6.2.1) silent: types in a header that two units compile alike, one of the
    units having declared one of them first with the other class-key.
 

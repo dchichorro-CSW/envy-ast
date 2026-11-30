@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_compare_byte_arrays.c
+* Description: Compliant case for MISRA C:2025 Rule 21.14 (R161).
+********************************************************************************
+*/
+
 /* R161 (21.14) compliant: memcmp over arrays that are not null-terminated strings in the
    rule's sense. An array of uint8_t, unsigned char or signed char initialised from a literal
    is essentially unsigned or signed, not essentially character, and comparing its bytes is

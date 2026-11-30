@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_address_truth_value_stored.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.3 (R343).
+********************************************************************************
+*/
+
+/*
  * R343 compliant — MISRA C++:2023 Rule 6.8.3, the address of a local converted to bool and
  * stored where it outlives the local: in a static flag, in a member of a static object, in
  * the caller's flag through a pointer and through a reference parameter, in a member of the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unreleased_resource.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.1 (R174).
+********************************************************************************
+*/
+
 /* R174 (22.1) — a resource this function takes from the library and neither releases nor
    hands anywhere else.
 

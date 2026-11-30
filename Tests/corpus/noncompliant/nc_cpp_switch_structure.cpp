@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_switch_structure.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 9.4.2 (R383).
+********************************************************************************
+*/
+
+/*
  * R383 non-compliant — MISRA C++:2023 Rule 9.4.2. One rule where MISRA C states
  * six, so every clause of its amplification reports the same ID.
  *

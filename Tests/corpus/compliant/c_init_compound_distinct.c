@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_init_compound_distinct.c
+* Description: Compliant case for MISRA C:2025 Rule 9.4 (R092).
+********************************************************************************
+*/
+
 /* R092 (9.4) compliant: compound literals that give every element one value. The rule is
    asked of a compound literal's list as of a declaration's, so a designated list that
    names each member once, a sparse array, the { 0 } fill and a nested list beside a

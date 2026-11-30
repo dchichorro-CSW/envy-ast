@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.cpp
+* Description: Source file of the whole-program case c_cpp_recursion_exempt.
+********************************************************************************
+*/
+
 #include "exempt.hpp"
 
 namespace corpus

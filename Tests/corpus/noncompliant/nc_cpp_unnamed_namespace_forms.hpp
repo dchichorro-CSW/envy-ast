@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnamed_namespace_forms.hpp
+* Description: Companion header of nc_cpp_unnamed_namespace_forms.cpp.
+********************************************************************************
+*/
+
+/*
  * R397 non-compliant — MISRA C++:2023 Rule 10.3.1, the two forms a detector is most
  * likely to let through.
  *

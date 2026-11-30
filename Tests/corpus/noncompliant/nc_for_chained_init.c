@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_chained_init.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.4 (R119).
+********************************************************************************
+*/
+
 /* R119 non-compliant: a chained assignment in the first clause (t = i = 0). The
    value of 'i = 0' is used as the value assigned to 't', which is what Rule 13.4
    forbids. The outer 't = ...' is the whole clause, so its own value is discarded

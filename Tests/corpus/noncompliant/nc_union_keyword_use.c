@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_keyword_use.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.2 (R133).
+********************************************************************************
+*/
+
 /* R133 (19.2) non-compliant: the union keyword written for a union this code does not
    define. The rule is about the keyword, and naming a vendor's union with it -- in a
    declaration, a parameter, sizeof -- uses a union as plainly as defining one

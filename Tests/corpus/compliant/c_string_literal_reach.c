@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_string_literal_reach.c
+* Description: Compliant case for MISRA C:2025 Rule 7.4 (R079).
+********************************************************************************
+*/
+
 /* R079 (Rule 7.4) — a string literal reaching the places nc_string_literal_reach.c covers,
    spelled the way the rule asks for.
 

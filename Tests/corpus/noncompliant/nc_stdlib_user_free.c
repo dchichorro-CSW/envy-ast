@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stdlib_user_free.c
+* Description: Compliant case for MISRA C:2025 Rule 21.3 (R150).
+********************************************************************************
+*/
+
 #include <stddef.h>
 
 /* R150 compliant: a project's own pool functions that reuse the Standard Library

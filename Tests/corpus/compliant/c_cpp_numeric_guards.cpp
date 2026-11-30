@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_numeric_guards.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 (C++ 7.0.6) compliant: shapes the rule's definitions leave out, each a guard
  * against a false positive.
  *

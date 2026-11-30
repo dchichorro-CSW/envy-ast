@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_enum_as_number.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.1 (R096).
+********************************************************************************
+*/
+
 /* R096 non-compliant: an enumerated value used as a number, and a Boolean used as one.
    Rule 10.1 permits ordering two enumerated values (see c_ess_relational_operands.c) but
    not doing arithmetic on them: an enumeration's values are the ones it names, and

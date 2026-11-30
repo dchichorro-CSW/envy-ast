@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_memcmp_array_kinds.c
+* Description: Compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 (Rule 21.16) compliant: arrays of the other element types the rule permits --
    Booleans, an enumeration and pointers -- compared through a pointer to the whole
    array, each as its elements would be. */

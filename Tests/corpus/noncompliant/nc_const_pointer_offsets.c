@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_const_pointer_offsets.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 (8.13) non-compliant: pointers only ever read through, at an offset or after
    being moved, which could point at a const-qualified type. Reading '*( p + 1 )' is a
    read; 'p++' on its own moves p and writes nothing; a pointer handed back through a

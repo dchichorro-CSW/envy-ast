@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_assigned_copied.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: what an assignment to a temporary hands back, where nothing
 // is left referring to the temporary once it is destroyed. The result is copied into an
 // object of its own while the temporary still exists; only its address is taken; the

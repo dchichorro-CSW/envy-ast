@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_const_pointer_offsets.c
+* Description: Compliant case for MISRA C:2025 Rule 8.13 (R086).
+********************************************************************************
+*/
+
 /* R086 (8.13) compliant: pointers that ARE written through, at an offset or after being
    moved -- so none of them may point at a const-qualified type. 'p + 1', '1 + p',
    'p - 1', '&p->member', 'p++' and the right operand of a comma are all the pointer p by

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_def_declared.c
+* Description: Compliant case for MISRA C:2025 Rule 8.4 (R042).
+********************************************************************************
+*/
+
 /* R042 compliant: every external definition has a declaration before it, which is
    what obliges the compiler to check the two against each other. In real code the
    declaration comes from a header the defining file includes; written out here so

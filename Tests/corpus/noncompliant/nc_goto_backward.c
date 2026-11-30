@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_goto_backward.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.2 (R003).
+********************************************************************************
+*/
+
 /* R003 non-compliant: a backward goto (label declared before the goto). */
 static int countdown(int n);                //@ R207 R207
 static int countdown(int n)                 //@ R207 R207

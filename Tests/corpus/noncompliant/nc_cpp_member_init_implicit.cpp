@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_member_init_implicit.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 non-compliant — MISRA C++:2023 Rule 15.1.4 over the constructors nobody
  * wrote. A class declaring no constructor, and not an aggregate, has an
  * implicit default one, and the constructors a using-declaration inherits from a

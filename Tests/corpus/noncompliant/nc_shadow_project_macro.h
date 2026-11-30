@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shadow_project_macro.h
+* Description: Companion header of nc_shadow_project_macro.c.
+********************************************************************************
+*/
+
 /* A header of the project's own: its macros are the project's writing, as the same text
    in a system header is the library's (c_shadow_system_macro). */
 #ifndef NC_SHADOW_PROJECT_MACRO_H

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_arg_plain.c
+* Description: Compliant case for MISRA C:2025 Rule 20.6 (R140).
+********************************************************************************
+*/
+
 /* R140 compliant: the conditional is resolved before the macro is invoked, so every
    argument is a plain sequence of tokens and the preprocessor has nothing undefined
    to do with it. This is the rewrite the rule asks for. */

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_dependent_base_lookup.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3, the compliant forms the standard's own
  * example gives, in mind-the-ast's code: the namespace's names written qualified, the base's
  * named through its own name or through this->, and a base name a using-declaration

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_lock_never_released.c
+* Description: Compliant case for MISRA C:2025 Rule 22.16 (R189).
+********************************************************************************
+*/
+
 /* R189 (22.16) compliant: every mutex this unit locks is unlocked somewhere in it, or is
    one about which nothing can be claimed.
 

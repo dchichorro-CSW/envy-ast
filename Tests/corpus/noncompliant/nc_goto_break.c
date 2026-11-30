@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_goto_break.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.1 (R002).
+********************************************************************************
+*/
+
 /* R002 non-compliant: goto used to break out of nested loops. */
 static int find_pair(int n);                //@ R207 R207
 static int find_pair(int n)                 //@ R207 R207

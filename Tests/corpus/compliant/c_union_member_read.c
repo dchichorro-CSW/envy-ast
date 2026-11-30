@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_union_member_read.c
+* Description: Compliant case for MISRA C:2025 Rule 19.3 (R134).
+********************************************************************************
+*/
+
 /* R134 (19.3) compliant: every read is of the member that was last written.
 
    The last four functions are the shapes that must stay silent for the rule to be sound

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_conditional_same.c
+* Description: Compliant case for MISRA C:2025 Rule 10.4 (R099).
+********************************************************************************
+*/
+
 /* R099 (10.4) compliant: the second and third operands of ?: in one essential type
    category -- the same named enumeration, both Boolean, both unsigned of different
    widths, both characters -- and a real with a complex floating operand, which

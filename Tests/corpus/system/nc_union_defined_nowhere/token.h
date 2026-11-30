@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: token.h
+* Description: Header of the whole-program case nc_union_defined_nowhere.
+********************************************************************************
+*/
+
 /* R133 (19.2): a union the program declares and never defines, beside one it does. The
    keyword naming 'token' is reported wherever it is written -- here once, however many
    units include the header, and in each unit's own uses -- because no unit's code

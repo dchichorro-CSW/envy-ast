@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_eval_order_lambda_capture.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
+/*
  * R313 non-compliant — MISRA C++:2023 Rule 4.6.1 and what a lambda does where it is
  * written. Its captures are initialized there: a copy reads the object, and an
  * init-capture's initializer is evaluated, so either is unsequenced against a

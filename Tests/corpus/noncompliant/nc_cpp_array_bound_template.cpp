@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_array_bound_template.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
 // R372 (C++ 8.7.1) non-compliant: a constant index outside an array of a template, on a
 // path the instantiation takes. A branch whose constant condition selects it in this
 // instantiation, an index that is outside in every instantiation, and a condition that

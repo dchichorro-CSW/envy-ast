@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_expressions_and_declarations.cpp
+* Description: Compliant C++ case: expressions and declarations.
+********************************************************************************
+*/
+
+/*
  * Compliant for the chapter 8, 11 and 12 twins, and a false-positive guard for
  * each: an assignment that is a statement in its own right rather than an
  * operand; a comma that separates arguments and declarators, which is not the

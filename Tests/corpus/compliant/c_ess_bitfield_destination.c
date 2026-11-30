@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ess_bitfield_destination.c
+* Description: Compliant C case: essential type bitfield destination.
+********************************************************************************
+*/
+
 /* Compliant, and a permanent regression case.
 
    A bit-field's essential type is the type able to represent it (Appendix D.4), not

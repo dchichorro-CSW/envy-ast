@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_thread_reuse_relock.c
+* Description: Non-compliant case for MISRA C:2025 Rules 22.11 and 22.18 (R184, R191).
+********************************************************************************
+*/
+
 /* R184 (22.11) and R191 (22.18).
 
    R184: a thread joined or detached a second time. Either call disposes of the thread,

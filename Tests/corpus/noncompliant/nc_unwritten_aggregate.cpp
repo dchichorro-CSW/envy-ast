@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unwritten_aggregate.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 - MISRA C++:2023 Rule 11.6.2, the element-and-member clause in C++.
  *
  * Both standards state it and neither was implemented. The C++ statement is

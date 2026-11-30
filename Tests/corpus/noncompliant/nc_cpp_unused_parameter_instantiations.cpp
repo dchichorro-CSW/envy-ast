@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unused_parameter_instantiations.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.2.2 (R305).
+********************************************************************************
+*/
+
+/*
  * R305 non-compliant — MISRA C++:2023 Rule 0.2.2 asked of each instantiation of a
  * template, which is the standard's own reading: its example calls a parameter that only
  * an 'if constexpr' branch reads non-compliant for the instantiation that discards the

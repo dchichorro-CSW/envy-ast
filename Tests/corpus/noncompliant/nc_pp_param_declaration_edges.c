@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_param_declaration_edges.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.7 (R141).
+********************************************************************************
+*/
+
 /* R141 non-compliant: parameters beside the declaration shapes c_pp_param_declarations.h
    holds, that ARE expressions or may be -- where each new exception ends.
 

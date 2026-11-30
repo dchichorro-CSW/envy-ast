@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_atomic_initialisation.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.7 (R095).
+********************************************************************************
+*/
+
 /* R095 non-compliant: an atomic object with automatic storage duration accessed before
    anything initialises it. Such an object is not simply one of its underlying type —
    the implementation may keep a lock or other state alongside the value — so accessing

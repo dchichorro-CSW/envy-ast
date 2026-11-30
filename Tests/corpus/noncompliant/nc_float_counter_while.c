@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_float_counter_while.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.1 (R027).
+********************************************************************************
+*/
+
 /* R027 non-compliant (Rule 14.1): a while loop and a do loop have counters as surely as a
    for loop does -- an object that moves the same way on every iteration and decides when the
    loop ends. Rule 14.1's own non-compliant example is the first of these. */

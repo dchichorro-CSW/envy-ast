@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_file_open_nested.c
+* Description: Compliant case for MISRA C:2025 Rule 22.3 (R176).
+********************************************************************************
+*/
+
 /* R176 (22.3) compliant: an open inside a branch of the block, where the stream the block
    opened first is not open on the way in. A branch taken only when that first open failed --
    'if ( f == NULL )', 'if ( !f )', the else of 'if ( f != NULL )' -- is where a file is

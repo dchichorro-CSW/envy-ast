@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_addressof_escape_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 6.8.2 and 6.8.3 (R342, R343).
+********************************************************************************
+*/
+
+/*
  * R342 and R343 compliant — MISRA C++:2023 Rules 6.8.2 and 6.8.3 where the address is
  * taken with std::addressof of an object that outlives what receives it:
  *

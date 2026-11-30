@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_enum_across_types.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.4 (R099).
+********************************************************************************
+*/
+
 /* R099 (Rule 10.4) — two operands that are both enumerations, but not the SAME
    enumeration.
 

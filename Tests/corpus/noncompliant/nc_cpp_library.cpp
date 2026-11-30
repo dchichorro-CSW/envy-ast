@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_library.cpp
+* Description: Non-compliant C++ case: library.
+********************************************************************************
+*/
+
+/*
  * R434 / R451 / R453 / R460 / R461 / R462 / R477 non-compliant — MISRA C++:2023
  * Rules 18.5.2, 21.2.1, 21.2.3, 21.10.1, 21.10.2, 21.10.3 and 30.0.1. The C
  * library facilities C++ inherits and MISRA forbids: the string-to-number

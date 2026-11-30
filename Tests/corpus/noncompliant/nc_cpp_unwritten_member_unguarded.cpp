@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unwritten_member_unguarded.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 11.6.2 (R402).
+********************************************************************************
+*/
+
+/*
  * R402 non-compliant — MISRA C++:2023 Rule 11.6.2, the member-level clause, kept
  * where the guard added on 2026-10-17 does not apply: a condition reads something
  * other than the aggregate, so it says nothing about which of its members are set.

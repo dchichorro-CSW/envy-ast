@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_header_scope.h
+* Description: Companion header of c_pp_header_scope.c.
+********************************************************************************
+*/
+
 /* The project's own header for c_pp_header_scope.c. A URI's slashes are permitted
    inside a comment: https://example.org/misra/rule/3.1 */
 #ifndef C_PP_HEADER_SCOPE_H

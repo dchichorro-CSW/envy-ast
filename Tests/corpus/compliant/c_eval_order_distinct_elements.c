@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_eval_order_distinct_elements.c
+* Description: Compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 compliant (Rule 13.2): elements at two different constant subscripts, or at
    subscripts that are not the same object, are not compared as one object. */
 #include <stdint.h>

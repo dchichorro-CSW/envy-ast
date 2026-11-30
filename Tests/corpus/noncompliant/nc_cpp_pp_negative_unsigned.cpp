@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_negative_unsigned.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.5 (R351).
+********************************************************************************
+*/
+
+/*
  * R351 — MISRA C++:2023 Rule 7.0.5 in conditional inclusion, where every operand has the
  * type intmax_t or uintmax_t. Nothing is promoted there, nothing is floating, and every
  * operand is a constant the first exception excuses unless it is negative -- so the one

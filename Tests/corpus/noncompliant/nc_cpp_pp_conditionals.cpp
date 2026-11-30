@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pp_conditionals.cpp
+* Description: Non-compliant case for R435, R441 and R449.
+********************************************************************************
+*/
+
+/*
  * R435 / R441 / R449 non-compliant — MISRA C++:2023 Rules 19.0.1, 19.1.3, 19.3.5.
  * An identifier that is not defined where a conditional is evaluated is quietly
  * taken as zero, so a misspelling silently selects the other branch (19.1.3); a

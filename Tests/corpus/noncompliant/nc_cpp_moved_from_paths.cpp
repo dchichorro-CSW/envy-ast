@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_moved_from_paths.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 non-compliant — MISRA C++:2023 Rule 28.6.3 across the statements of a
  * function body. A move on any path counts, whatever the path's feasibility, so a
  * branch that may move the object leaves it potentially moved from where the paths

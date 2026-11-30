@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_basic_numeric_convention_digits.c
+* Description: Compliant case for MISRA C:2025 Dir 4.6 (R207).
+********************************************************************************
+*/
+
 /* R207 (Dir 4.6) compliant: convention names that carry their width in figures as well
    -- 'BYTE8', 'WORD16', 'DWORD32', 'u16_word' -- which is the decidable part of the
    directive's first exception, and pointer and array typedefs built from a basic type,

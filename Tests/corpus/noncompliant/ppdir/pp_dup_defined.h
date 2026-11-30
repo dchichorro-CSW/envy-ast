@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: pp_dup_defined.h
+* Description: Header included by nc_dir_duplicate_guard_forms.c.
+********************************************************************************
+*/
+
 #if !defined ( MIND_THE_AST_CORPUS_PP_SHARED_GUARD )
 #define MIND_THE_AST_CORPUS_PP_SHARED_GUARD
 

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_special_member_set.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 15.0.1 (R415).
+********************************************************************************
+*/
+
 /* R415 (15.0.1): a class whose set of special member functions is not coherent.
 
    The largest single guideline in the standard, and four requirement groups. A

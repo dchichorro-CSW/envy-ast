@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_lit_in_condition.c
+* Description: Non-compliant case for MISRA C:2025 Rules 7.1, 7.2 and 7.3 (R076, R077, R078).
+********************************************************************************
+*/
+
 /* R076 R077 R078 non-compliant: constants of a controlling expression.
 
    A constant written into #if or #elif is a constant of the program, and Rule 7.2's

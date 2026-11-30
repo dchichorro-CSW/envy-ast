@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: beta.c
+* Description: Source file of the whole-program case nc_interface_mismatch.
+********************************************************************************
+*/
+
 /* R083: same basic type, different type name. width_t and height_t are both int, and
    the standard says spelling one where the other was declared still breaks the rule. */
 #include "api.h"

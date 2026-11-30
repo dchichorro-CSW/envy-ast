@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_sequencing.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 4.6.1 (R313).
+********************************************************************************
+*/
+
 /* R313 (4.6.1) compliant: no memory location is touched twice in a stretch of
    expression the language leaves unordered.
 

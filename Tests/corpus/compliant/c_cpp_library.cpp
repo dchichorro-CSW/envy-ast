@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_library.cpp
+* Description: Compliant C++ case: library.
+********************************************************************************
+*/
+
+/*
  * Compliant for chapter 21's twin set, and three false-positive guards that
  * matter more than the passing cases:
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_string_bounds.c
+* Description: Non-compliant case for MISRA C:2025 Rules 21.18 and 21.17 (R165, R164).
+********************************************************************************
+*/
+
 /* R165 (21.18) and R164 (21.17): a length or a literal that does not fit the object the
    call is given. Both the bound and the size are written down in every case here, which
    is what makes them decidable at all.

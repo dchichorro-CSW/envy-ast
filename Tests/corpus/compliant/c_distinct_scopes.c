@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_distinct_scopes.c
+* Description: Compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 compliant: every inner declaration has a name of its own, so nothing is
    hidden.
 

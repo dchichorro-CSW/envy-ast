@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ptr_null_form.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.9 (R111).
+********************************************************************************
+*/
+
 /* R111 non-compliant: a null pointer constant written as a bare integer rather than
    as the standard macro, which Rule 11.9 forbids — a reader cannot tell it from an
    arithmetic zero.

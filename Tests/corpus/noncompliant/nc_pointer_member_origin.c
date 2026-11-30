@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pointer_member_origin.c
+* Description: Non-compliant case for MISRA C:2025 Rules 18.3 and 18.2 (R124, R123).
+********************************************************************************
+*/
+
 /* R124 and R123 (18.3, 18.2) non-compliant: addresses of members of two different
    objects. A member selected with '.' is part of the object that holds it, so '&a.low'
    and '&b.high' address two different objects however alike the two declarations are,

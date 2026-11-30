@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_reserved_underscore_block.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (Rule 5.10) non-compliant: names beginning with an underscore declared in a
    block -- an object, a block-scope static, a tag, an enumeration constant and a label.
    The C Standard reserves '_' and a lower-case letter at file scope only; MISRA C:2025

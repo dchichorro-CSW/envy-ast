@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_forwarding_reference_cpp20.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.6.2 (R474).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R474 non-compliant — MISRA C++:2023 Rule 28.6.2 for the forwarding references C++20

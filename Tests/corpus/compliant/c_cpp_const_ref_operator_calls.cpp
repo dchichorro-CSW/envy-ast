@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_operator_calls.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's second exception through a call of a
  * lambda, a function object or a std::function: the parameter, or its address, is passed
  * to a parameter that is a reference or pointer to non-const. Such a call is a member

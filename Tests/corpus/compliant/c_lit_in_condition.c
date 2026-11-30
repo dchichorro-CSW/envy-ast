@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_lit_in_condition.c
+* Description: Compliant case for MISRA C:2025 Rules 7.1, 7.2 and 7.3 (R076, R077, R078).
+********************************************************************************
+*/
+
 /* R076 R077 R078 compliant: the constants of controlling expressions written as chapter
    7 asks, and two the rules do not reach because the directive is never evaluated -- an
    #elif after a branch already taken, and a directive inside excluded code.

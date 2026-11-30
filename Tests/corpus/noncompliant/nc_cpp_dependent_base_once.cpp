@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_dependent_base_once.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.3 (R336).
+********************************************************************************
+*/
+
+/*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3, how many findings one written name
  * makes. Three specializations of Front reach the one 'g()' in its body, and each finds
  * the base's g: the message names the base as the template writes it, never the

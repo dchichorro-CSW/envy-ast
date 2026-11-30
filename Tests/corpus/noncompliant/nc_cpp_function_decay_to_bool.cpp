@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_function_decay_to_bool.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 non-compliant — MISRA C++:2023 Rule 7.11.3 where a function becomes a pointer
  * and the pointer is converted again, to bool or to a pointer to void. The standard's
  * own example marks `<< f` non-compliant for this, and the rationale's first example

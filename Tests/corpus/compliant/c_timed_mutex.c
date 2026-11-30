@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_timed_mutex.c
+* Description: Compliant case for MISRA C:2025 Rule 21.26 (R173).
+********************************************************************************
+*/
+
 /* R173 compliant: every mutex the timed lock is applied to was created with the
    timed type, on its own or combined with the recursive one. A mutex this unit does
    not initialise says nothing either way, so nothing is claimed about it.

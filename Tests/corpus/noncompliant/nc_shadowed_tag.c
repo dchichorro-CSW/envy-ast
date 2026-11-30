@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shadowed_tag.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 (5.3) non-compliant: a structure, union or enumeration declared in a block under
    a tag already visible from an outer scope. The inner declaration is a new type, and
    inside the block the tag names it rather than the outer one -- which MISRA counts

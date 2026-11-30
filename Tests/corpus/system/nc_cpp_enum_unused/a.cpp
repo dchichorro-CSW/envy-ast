@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.cpp
+* Description: Source file of the whole-program case nc_cpp_enum_unused.
+********************************************************************************
+*/
+
+/*
  * R306 (MISRA C++:2023 Rule 0.2.3) — an enumeration in an unnamed namespace that
  * nothing names and none of whose enumerators is used.
  *

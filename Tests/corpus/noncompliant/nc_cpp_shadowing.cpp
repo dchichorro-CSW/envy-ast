@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_shadowing.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.4.1 (R334).
+********************************************************************************
+*/
+
+/*
  * R334 non-compliant — MISRA C++:2023 Rule 6.4.1. A variable declared in an inner
  * scope must not hide one declared in an outer scope.
  *

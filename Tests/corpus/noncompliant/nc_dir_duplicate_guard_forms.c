@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_dir_duplicate_guard_forms.c
+* Description: Non-compliant case for MISRA C:2025 Dir 4.10 (R210).
+********************************************************************************
+*/
+
 /* R210 (Dir 4.10) non-compliant: three headers open with a guard another header has
    already defined, in the two forms a guard is written in and with a comment before it.
    Each is skipped whole the first time it is read, which Clang's own bookkeeping then

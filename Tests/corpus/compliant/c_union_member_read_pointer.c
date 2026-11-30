@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_union_member_read_pointer.c
+* Description: Compliant case for MISRA C:2025 Rule 19.3 (R134).
+********************************************************************************
+*/
+
 /* R134 (19.3) compliant: writing through a POINTER member of a union sets no member of
    it. 'l.slots[ 1 ] = 0' and 'l.item->value = 3' store into whatever the pointer
    addresses; they read the member, and leave the union holding what it held -- here

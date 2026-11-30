@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_pointer_origin_binding.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 8.9.1 and 8.7.2 (R374, R373).
+********************************************************************************
+*/
+
 // R374 and R373 (C++ 8.9.1, 8.7.2) non-compliant: structured bindings that name parts of
 // two different objects, or two members of one. A binding is followed to what it names,
 // so bindings into two arrays are still two arrays -- ordered or subtracted -- and two

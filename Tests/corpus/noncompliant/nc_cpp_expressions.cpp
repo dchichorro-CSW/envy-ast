@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_expressions.cpp
+* Description: Non-compliant case for R377, R378 and R379.
+********************************************************************************
+*/
+
+/*
  * R377 / R378 / R379 non-compliant — MISRA C++:2023 Rules 8.18.2, 8.19.1 and
  * 8.20.1. The value of an assignment used as part of a larger expression; the
  * comma operator, which evaluates and discards its left operand where a reader

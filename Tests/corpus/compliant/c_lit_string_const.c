@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_lit_string_const.c
+* Description: Compliant case for MISRA C:2025 Rule 7.4 (R079).
+********************************************************************************
+*/
+
 /* R079 compliant: a string literal reaches a pointer to const-qualified char, or
    initialises an array of its own, which is what Rule 7.4 asks for — neither can be
    used to modify the literal. */

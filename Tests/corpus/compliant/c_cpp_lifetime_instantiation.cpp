@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_instantiation.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: one template, instantiated for a string and for a view.
 // In the string's specialization the temporary the pointer, the iterator or the reference
 // is taken from dies at the end of its declaration, and the compiler warns of it there --

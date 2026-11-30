@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_macro_undef_then_reuse.c
+* Description: Non-compliant C case: macro undef then reuse.
+********************************************************************************
+*/
+
 /* A negative case for R066, which is why it sits here rather than in compliant/:
    the #undef it needs is itself a Rule 20.5 defect, so the file cannot be silent.
 

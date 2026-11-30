@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_readings.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 readings — MISRA C++:2023 Rule 6.8.2, returns that may hand the caller a pointer
  * or a reference to the function's own frame, and how each is read. Marked for this
  * rule since the user's answers of 2026-10-22:

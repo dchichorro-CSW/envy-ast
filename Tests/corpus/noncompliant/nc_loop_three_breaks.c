@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_loop_three_breaks.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.4 (R005).
+********************************************************************************
+*/
+
 /* R005 non-compliant: three breaks terminate the same loop. */
 static int search(int n);                   //@ R207 R207
 static int search(int n)                    //@ R207 R207

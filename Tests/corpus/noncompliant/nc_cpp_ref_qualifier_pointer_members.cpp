@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_ref_qualifier_pointer_members.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.4 (R344).
+********************************************************************************
+*/
+
+/*
  * R344 non-compliant — MISRA C++:2023 Rule 6.8.4 beside a pointer member.
  *
  * What a pointer member points at is not part of the object, but the pointer member

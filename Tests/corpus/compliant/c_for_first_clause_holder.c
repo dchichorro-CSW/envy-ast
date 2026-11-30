@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_first_clause_holder.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) compliant: a first clause that sets or defines the object the loop
    counter is part of sets the counter with it -- a structure defined with an
    initializer, the same with designators, a structure assigned whole, and an array

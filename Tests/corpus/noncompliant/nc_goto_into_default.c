@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_goto_into_default.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.3 (R004).
+********************************************************************************
+*/
+
 /* R004 non-compliant (Rule 15.3): a jump into the default clause, and a jump to a label
    written directly after another clause's case label -- the label is that clause's. */
 #include <stdint.h>

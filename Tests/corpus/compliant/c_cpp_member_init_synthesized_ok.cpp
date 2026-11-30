@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_member_init_synthesized_ok.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 compliant — MISRA C++:2023 Rule 15.1.4 over the constructors the language
  * synthesizes, where every one of them initializes every member:
  *

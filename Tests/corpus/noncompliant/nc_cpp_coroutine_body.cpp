@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_coroutine_body.cpp
+* Description: Non-compliant C++ case: coroutine body.
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * Non-compliant — what a coroutine's written body does, asked of it as of any other

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2. A function must not hand back
  * a reference or a pointer to one of its own automatic objects: the object is
  * destroyed as the function returns, so the caller is left addressing storage

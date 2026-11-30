@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_escaping_address.c
+* Description: Non-compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 non-compliant: the address of an object that will cease to exist, stored
    somewhere that outlives it. Once the object's lifetime ends the address is
    indeterminate, and reading it back is undefined however careful the use looks. */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_extended_temporary.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: temporaries that live as long as what refers to them, and
 // views whose only use reads the view itself. A reference bound directly to a temporary
 // extends its life to the reference's own; a range-for statement keeps the range it

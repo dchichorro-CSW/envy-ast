@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_bit_operands_dependent.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.4 (R350).
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * R350 compliant — MISRA C++:2023 Rule 7.0.4 and a template's pattern. Where an

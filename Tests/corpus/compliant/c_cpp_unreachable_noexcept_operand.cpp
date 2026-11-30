@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_unreachable_noexcept_operand.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 0.0.1 (R300).
+********************************************************************************
+*/
+
+/*
  * R300 compliant — MISRA C++:2023 Rule 0.0.1 and a throw written in the operand of
  * noexcept. Nothing evaluates that operand, but Clang's control-flow graph builds it as
  * though something did, so the throw ended its block and every statement after it read as

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_memory.cpp
+* Description: Compliant C++ case: memory.
+********************************************************************************
+*/
+
+/*
  * Compliant for the allocation, ownership and library rules above, and a guard
  * for each way they could over-reach:
  *

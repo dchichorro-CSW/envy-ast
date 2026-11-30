@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_stream_read_only_values.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.4 (R177).
+********************************************************************************
+*/
+
 /* R177 (22.4) non-compliant: a write to a stream variable every value of which, anywhere in
    its function, opens for reading only. The rule reads the variable's values in no order,
    so each of these is reported wherever the read-only open stands -- given by an

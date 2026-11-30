@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_comment_opener.c
+* Description: Non-compliant case for MISRA C:2025 Rule 3.1 (R059).
+********************************************************************************
+*/
+
 /* R059 non-compliant: comment-opening sequences written inside comments.
 
    Note where the expectation markers sit. A marker written inside a *block* comment

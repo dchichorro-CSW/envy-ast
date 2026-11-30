@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_reserved_in_header.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 non-compliant -- and every finding is in the companion header,
    nc_pp_reserved_in_header.h.
 

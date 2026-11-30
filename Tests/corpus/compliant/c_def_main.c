@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_def_main.c
+* Description: Compliant case for MISRA C:2025 Rule 8.4 (R042).
+********************************************************************************
+*/
+
 /* R042 compliant: main is the rule's own exception — the environment calls it, so
    there is no interface for a declaration to keep in step with. */
 #include <stddef.h>

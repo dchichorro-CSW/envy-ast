@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.c
+* Description: Source file of the whole-program case c_interface_consistent.
+********************************************************************************
+*/
+
 /* R083 compliant: names and qualifiers match the header, and the two cases the
    exceptions cover would be reported by a stricter reading. */
 #include "api.h"

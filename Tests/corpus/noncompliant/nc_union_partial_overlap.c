@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_union_partial_overlap.c
+* Description: Non-compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 (19.1) non-compliant: assignments between members of one union that overlap and
    are not the exact overlap of compatible types the exception allows. int32_t and long
    have one size on this target and are still incompatible types; a 16-bit element over

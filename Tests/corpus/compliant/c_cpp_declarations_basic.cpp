@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_declarations_basic.cpp
+* Description: Compliant C++ case: declarations basic.
+********************************************************************************
+*/
+
+/*
  * Compliant for the chapter 0 and 6 twins, and four false-positive guards.
  *
  *  - A result deliberately not wanted is cast to void, which is how Rule 0.1.2

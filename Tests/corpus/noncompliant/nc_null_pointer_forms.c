@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_null_pointer_forms.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.9 (R111).
+********************************************************************************
+*/
+
 /* R111 (11.9) non-compliant: a zero-valued integer constant expression where a null
    pointer is meant, written as something other than NULL. The amplification is stated
    of every such expression, not of the digit alone, so '( 5 - 5 )', a character

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: shared.hpp
+* Description: Header of the whole-program case c_cpp_unnamed_namespace_shared.
+********************************************************************************
+*/
+
+/*
  * R397 — MISRA C++:2023 Rule 10.3.1, the whole-program half of the case.
  *
  * One unnamed namespace in one header, included by two translation units. Both units

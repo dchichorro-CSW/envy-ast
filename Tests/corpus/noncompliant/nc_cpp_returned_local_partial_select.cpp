@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_partial_select.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, a conditional SOME arm of which hands the
  * caller a pointer or a reference to the function's own frame: the other arm a static, the
  * caller's object, a null pointer, a heap allocation or a pointer parameter, nested, thrown,

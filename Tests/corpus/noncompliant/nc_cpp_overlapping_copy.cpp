@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_overlapping_copy.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 8.18.1 (R376).
+********************************************************************************
+*/
+
 /* R376 (8.18.1): an object or subobject copied to an overlapping object.
 
    Two shapes, and the standard names exactly these two. A member of a union

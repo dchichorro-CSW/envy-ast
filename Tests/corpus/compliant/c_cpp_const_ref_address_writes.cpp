@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_address_writes.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's second and third exceptions reached through
  * an address: the address of a reference parameter, or of a part of the object it refers to,
  * lands in a pointer to non-const that is written through, or is handed to a parameter that

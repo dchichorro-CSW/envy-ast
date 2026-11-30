@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_const_macro_plain.c
+* Description: Compliant case for MISRA C:2025 Rules 7.5 and 7.6 (R080, R081).
+********************************************************************************
+*/
+
 /* R080 / R081 compliant: unsuffixed integer literals that fit the exact-width type
    the macro names, in variants at least as wide as int.
 

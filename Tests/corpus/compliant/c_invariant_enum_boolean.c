@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_invariant_enum_boolean.c
+* Description: Compliant case for MISRA C:2025 Rules 14.3, 14.4 and 10.3 (R029, R030, R098).
+********************************************************************************
+*/
+
 //@boolean-type bool_t
 /* R029/R030/R098 compliant: a project whose Boolean type is an enumeration, and which has
    told the analyser so. Appendix D.6.2 gives the constants of an enumeration that defines

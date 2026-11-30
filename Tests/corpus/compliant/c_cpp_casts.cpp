@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_casts.cpp
+* Description: Compliant C++ case: casts.
+********************************************************************************
+*/
+
+/*
  * Compliant for the explicit-cast rules, and a guard for each way they could
  * over-reach:
  *

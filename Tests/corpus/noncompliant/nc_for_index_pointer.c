@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_for_index_pointer.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 non-compliant: the classic index + pointer walk. The update clause
    advances both the counter 'i' and a pointer 'pv' that the condition never
    tests, so 'pv' is not a loop counter — MISRA wants it advanced in the body

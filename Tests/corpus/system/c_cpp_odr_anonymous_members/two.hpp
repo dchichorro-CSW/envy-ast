@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: two.hpp
+* Description: Header of the whole-program case c_cpp_odr_anonymous_members.
+********************************************************************************
+*/
+
 /* The second copy of each definition in one.hpp, written apart from it: no unit
    includes both. Every definition is the same. */
 #ifndef MIND_THE_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_TWO_H

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_casts_and_classes.cpp
+* Description: Non-compliant C++ case: casts and classes.
+********************************************************************************
+*/
+
+/*
  * R360 / R363 / R367 / R408 / R423 / R424 / R426 non-compliant — MISRA C++:2023
  * Rules 8.2.2, 8.2.5, 8.2.9, 13.1.1, 16.5.1, 16.5.2 and 17.8.1. A C-style and a
  * functional-notation cast, which convert almost anything to anything without

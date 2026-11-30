@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_reserved_underscore_parameters.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (Rule 5.10) non-compliant: parameters whose names begin with an underscore -- of
    a definition, of a prototype, of a function type -- and an object a project macro
    declares in the block it expands into, the hygiene idiom of a vendor HAL's macros.

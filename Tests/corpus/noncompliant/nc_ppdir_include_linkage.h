@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_include_linkage.h
+* Description: Companion header of nc_ppdir_include_linkage.c.
+********************************************************************************
+*/
+
 /* Companion header for nc_ppdir_include_linkage.c: the idiom, three ways. */
 #ifndef NC_PPDIR_INCLUDE_LINKAGE_H
 #define NC_PPDIR_INCLUDE_LINKAGE_H

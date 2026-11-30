@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_shadowing.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.4.1 (R334).
+********************************************************************************
+*/
+
+/*
  * R334 compliant — MISRA C++:2023 Rule 6.4.1.
  *
  * Distinct names throughout, plus the rule's one exception: a constructor

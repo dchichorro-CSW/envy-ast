@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_computed_include.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.3 (R137).
+********************************************************************************
+*/
+
 /* R137 non-compliant: after macro replacement the directive is followed by TWO string
    literals rather than by a header name, and the implementation is left to glue them
    together in a way of its own choosing.

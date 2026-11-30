@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: pair.h
+* Description: Header of the whole-program case nc_macro_two_definitions.
+********************************************************************************
+*/
+
 /* A macro that defines two objects at the one place it is expanded. The phase kept one
    fact per place whatever its name, so the second object was never asked about at all. */
 #ifndef PAIR_H

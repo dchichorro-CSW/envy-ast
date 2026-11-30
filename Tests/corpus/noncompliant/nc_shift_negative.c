@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shift_negative.c
+* Description: Non-compliant case for MISRA C:2025 Rule 12.2 (R044).
+********************************************************************************
+*/
+
 /* R044 non-compliant: a negative shift amount is undefined. */
 static unsigned backwards(unsigned x);      //@ R207 R207
 static unsigned backwards(unsigned x)       //@ R207 R207

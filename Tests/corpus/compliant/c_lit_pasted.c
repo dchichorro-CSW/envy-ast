@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_lit_pasted.c
+* Description: Compliant case for MISRA C:2025 Rules 7.1 and 7.3 (R076, R078).
+********************************************************************************
+*/
+
 /* R076 R078 compliant: pasted constants whose form is the project's to choose and is
    right, and two whose suspect part a standard header's own macro supplied.
 

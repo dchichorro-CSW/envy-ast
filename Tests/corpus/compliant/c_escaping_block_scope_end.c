@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_block_scope_end.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: a nested block that completes straight into the end of the
    pointer's own scope. When the block is the last thing in the loop body, the inner
    block or the function body that declares the pointer -- directly, or as a branch of

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_objects.cpp
+* Description: Non-compliant C++ case: objects.
+********************************************************************************
+*/
+
+/*
  * R339 / R340 / R353 / R391 / R399 / R414 / R419 non-compliant — MISRA C++:2023
  * Rules 6.7.1, 6.7.2, 7.11.1, 10.0.1, 11.3.1, 14.1.1 and 15.1.3. A local that
  * survives between calls; variables at namespace scope and a static data member,

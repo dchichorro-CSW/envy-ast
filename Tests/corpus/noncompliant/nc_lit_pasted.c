@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_lit_pasted.c
+* Description: Non-compliant case for MISRA C:2025 Rules 7.1 and 7.3 (R076, R078).
+********************************************************************************
+*/
+
 /* R076 R078 non-compliant: constants formed by the token-pasting operator.
 
    A pasted literal was written nowhere -- its spelling lives in the preprocessor's

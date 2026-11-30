@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_defined_names.c
+* Description: Compliant case for MISRA C:2025 Rule 20.15 (R149).
+********************************************************************************
+*/
+
 /* R149 compliant: names that contain the word, and the operator used as an operator. */
 #include <stdint.h>
 

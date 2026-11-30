@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_arguments.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 over arguments whose parameter is not
  * overload-independent, each of which must have exactly the parameter's type.
  *

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_pp_include_form.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.3 (R137).
+********************************************************************************
+*/
+
 /* R137 non-compliant: what follows the directive is not a header name and nothing more,
    once its macros are replaced.
 

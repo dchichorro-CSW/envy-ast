@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_file_open_nested.c
+* Description: Non-compliant case for MISRA C:2025 Rule 22.3 (R176).
+********************************************************************************
+*/
+
 /* R176 (22.3) non-compliant: a file the block already has open, opened again inside a branch,
    a loop or a nested block of the same block, one stream reading and the other writing. On
    every path into the branch the first stream is still open -- including the branch a

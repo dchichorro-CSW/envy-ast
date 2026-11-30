@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_param_mixed_use.c
+* Description: Compliant case for MISRA C:2025 Rule 20.12 (R146).
+********************************************************************************
+*/
+
 /* R146 (Rule 20.12) — the macro shape that looks like the defect and is not one, and
    the reason the question has to be asked at the expansion rather than at the
    definition.

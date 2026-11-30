@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_member_lookup.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 6.4.2 and 13.3.4 (R335, R413).
+********************************************************************************
+*/
+
+/*
  * R335 / R413 compliant — MISRA C++:2023 Rules 6.4.2 and 13.3.4.
  *
  * All four of 6.4.2's exceptions are here, and each is a case where the

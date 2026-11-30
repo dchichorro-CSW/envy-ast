@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_generic_shape.c
+* Description: Non-compliant C case: generic shape.
+********************************************************************************
+*/
+
 /* Chapter 23 shape defects, each in a macro so R194 stays quiet.
 
    R196: a selection whose only association is the default decides nothing.

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_library_effects.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, the library calls the reading R472-D2
  * counts, made where nothing outlives the call: modifiers on a container the predicate
  * declares, insertions into a string stream it declares, and a subscript of a local

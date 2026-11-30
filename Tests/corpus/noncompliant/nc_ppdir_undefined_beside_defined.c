@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_undefined_beside_defined.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 non-compliant: an undefined identifier evaluated beside one that is #define'd
    but left unreplaced -- a function-like macro without its argument list, a macro
    that names itself, a pair that name each other. Only the undefined one is the

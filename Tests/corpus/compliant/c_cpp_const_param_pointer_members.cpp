@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_param_pointer_members.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1 read deeply. A pointer the object holds,
  * copied out and written through, counts as the parameter being used to modify an object,
  * as it does for MISRA C Rule 8.13. Each of these compiles with the parameter pointing at

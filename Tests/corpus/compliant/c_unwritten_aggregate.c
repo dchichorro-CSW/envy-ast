@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_unwritten_aggregate.c
+* Description: Compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 - MISRA C:2025 Rule 9.1: every shape that must stay silent.
  *
  * The detector for the element-and-member clause is built as an INVERSION and

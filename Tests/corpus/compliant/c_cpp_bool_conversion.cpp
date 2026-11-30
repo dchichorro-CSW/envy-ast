@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_bool_conversion.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.0.1 (R347).
+********************************************************************************
+*/
+
 /* R347 (7.0.1) compliant: nothing here converts a Boolean to anything.
 
    Every place the rule reaches is written the way the standard's own example

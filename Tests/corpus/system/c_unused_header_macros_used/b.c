@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: b.c
+* Description: Source file of the whole-program case c_unused_header_macros_used.
+********************************************************************************
+*/
+
 /* The second unit, which uses what a.c leaves -- by expansion and by #ifdef -- and
    tests other.h's macro by name without including other.h. */
 #include "cfg.h"

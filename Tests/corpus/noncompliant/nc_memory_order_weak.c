@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_memory_order_weak.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.25 (R172).
+********************************************************************************
+*/
+
 /* R172 non-compliant: a memory-synchronisation operation asking for an ordering
    weaker than sequential consistency. Only memory_order_seq_cst is fully defined
    by the Standard; the rest take their meaning from the target's memory model, so

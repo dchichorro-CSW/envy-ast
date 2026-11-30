@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_thread_object_access.c
+* Description: Compliant case for MISRA C:2025 Rule 22.12 (R185).
+********************************************************************************
+*/
+
 /* R185 compliant: every threading object is reached only through the library functions
    the standard lists for its type. A mutex appears in the condition-variable waits too,
    because that is how a wait releases and reacquires it. */

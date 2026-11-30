@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_escaping_block_no_exit.c
+* Description: Compliant case for MISRA C:2025 Rule 18.6 (R127).
+********************************************************************************
+*/
+
 /* R127 (18.6) compliant: an address held outside a nested block, by a pointer the
    block cannot hand back to the rest of the function. Every path through each block
    below ends in a return -- an if with an else, a block of its own, a switch with a

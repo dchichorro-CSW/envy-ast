@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.cpp
+* Description: Source file of the whole-program case nc_cpp_cond_branch_context.
+********************************************************************************
+*/
+
+/*
  * R440 non-compliant once -- MISRA C++:2023 Rule 19.1.2 -- and the two orphaned
  * branches it must NOT report: a stray #else with no #if anywhere, and an #elif read
  * after the conditional before it has closed. The one finding is the #if left open

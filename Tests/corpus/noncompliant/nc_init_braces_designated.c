@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_init_braces_designated.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.2 (R090).
+********************************************************************************
+*/
+
 /* R090 (9.2) non-compliant: a positional value that lands inside an aggregate sub-object
    with no braces of its own, where a designator moved the position into it or past
    it -- and a designator naming a whole sub-object given a scalar. Reading the target off

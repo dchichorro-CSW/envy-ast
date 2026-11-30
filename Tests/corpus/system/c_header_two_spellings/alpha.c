@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: alpha.c
+* Description: Source file of the whole-program case c_header_two_spellings.
+********************************************************************************
+*/
+
 /* R041 compliant, and a permanent guard against a false positive.
 
    Rule 8.5 asks whether an external identifier is declared in more than one FILE.

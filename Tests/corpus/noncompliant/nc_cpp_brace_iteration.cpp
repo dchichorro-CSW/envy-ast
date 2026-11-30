@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_brace_iteration.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 9.3.1 (R381).
+********************************************************************************
+*/
+
+/*
  * R381 non-compliant: the body of an iteration-statement is not a compound
  * statement, in each of the three legacy loop forms.
  */

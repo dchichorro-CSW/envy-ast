@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_literals.cpp
+* Description: Non-compliant C++ case: literals.
+********************************************************************************
+*/
+
+/*
  * R321 / R322 / R323 / R324 non-compliant — MISRA C++:2023 Rules 5.13.3, 5.13.4,
  * 5.13.5 and 5.13.6. A constant written in octal because of a leading zero; an
  * unsigned constant with no unsigned suffix; a suffix beginning with a lowercase

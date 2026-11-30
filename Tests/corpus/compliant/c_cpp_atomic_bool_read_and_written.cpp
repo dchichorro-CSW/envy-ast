@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_atomic_bool_read_and_written.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 7.0.1 and 7.0.2 (R347, R348).
+********************************************************************************
+*/
+
 // R347 and R348 (MISRA C++ Rules 7.0.1 and 7.0.2) compliant: a bool held in C11's '_Atomic(
 // bool )', which Clang accepts in C++, written from a bool and from a literal -- by
 // assignment and by a default member initializer -- and read into a bool, tested beside

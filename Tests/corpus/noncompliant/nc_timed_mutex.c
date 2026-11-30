@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_timed_mutex.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.26 (R173).
+********************************************************************************
+*/
+
 /* R173 non-compliant: the timed lock applied to a mutex that was not created able to
    time out. A plain mutex has no notion of a deadline, and what an implementation
    does with one is undefined.

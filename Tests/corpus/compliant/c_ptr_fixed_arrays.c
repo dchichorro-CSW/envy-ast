@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ptr_fixed_arrays.c
+* Description: Compliant case for MISRA C:2025 Rules 18.7, 18.8 and 18.10 (R128, R129, R131).
+********************************************************************************
+*/
+
 /* R128 / R129 / R131 compliant: every array size is a constant expression, the last
    structure member has a size of its own rather than being a flexible array member,
    and a pointer to an array of constant size is outside Rule 18.10. */

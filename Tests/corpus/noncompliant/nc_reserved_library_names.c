@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_reserved_library_names.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.10 (R072).
+********************************************************************************
+*/
+
 /* R072 (5.10) non-compliant: identifiers the library clause declares at file scope,
    declared by the program at file scope -- functions, a type, a tag and enumeration
    constants -- whether or not the header that declares them is included. Until

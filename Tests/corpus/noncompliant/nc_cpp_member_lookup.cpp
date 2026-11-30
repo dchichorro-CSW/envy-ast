@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_member_lookup.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rules 6.4.2 and 13.3.4 (R335, R413).
+********************************************************************************
+*/
+
+/*
  * R335 / R413 non-compliant — MISRA C++:2023 Rules 6.4.2 and 13.3.4. Two rules
  * about members that are not what they appear to be.
  *

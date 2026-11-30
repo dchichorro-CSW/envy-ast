@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_global_namespace_visibility.cpp
+* Description: Compliant C++ case: global namespace visibility.
+********************************************************************************
+*/
+
+/*
  * A permanent must-not-flag case for R328 (MISRA C++:2023 Rule 6.0.3), covering
  * the two clauses of its amplification — a using-directive and an inline
  * namespace — and the using-declaration form of its main sentence, in every

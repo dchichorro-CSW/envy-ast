@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: unit.cpp
+* Description: Source file of the whole-program case c_cpp_limited_visibility.
+********************************************************************************
+*/
+
 /* R304 (0.2.1) / R306 (0.2.3) compliant: every entity with limited visibility
    here is named at least once, and the one that is not is a guard the guideline
    excepts.

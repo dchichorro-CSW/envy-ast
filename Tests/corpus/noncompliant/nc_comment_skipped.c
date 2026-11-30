@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_comment_skipped.c
+* Description: Non-compliant case for MISRA C:2025 Rules 3.1 and 3.2 (R059, R060).
+********************************************************************************
+*/
+
 /* R059 R060 non-compliant: comments in regions the preprocessor is excluding.
 
    Comments are recognised in translation phase 3, before conditional inclusion has

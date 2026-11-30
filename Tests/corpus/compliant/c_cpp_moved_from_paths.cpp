@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_moved_from_paths.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.6.3 (R475).
+********************************************************************************
+*/
+
+/*
  * R475 compliant — MISRA C++:2023 Rule 28.6.3, followed along the paths of a
  * function body rather than down one block as a straight line.
  *

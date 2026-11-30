@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_shadowed_parameter.c
+* Description: Non-compliant case for MISRA C:2025 Rule 5.3 (R065).
+********************************************************************************
+*/
+
 /* R065 (5.3) non-compliant: a parameter of a function definition hiding an identifier
    declared at file scope. C gives a parameter the scope of the function's body, so
    inside it the file-scope name cannot be reached -- the standard's own example of the

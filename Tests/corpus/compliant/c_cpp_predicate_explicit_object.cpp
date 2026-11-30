@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_predicate_explicit_object.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
 //@std c++23
 /*
  * R472 compliant — MISRA C++:2023 Rule 28.3.1, C++23 call operators with an explicit

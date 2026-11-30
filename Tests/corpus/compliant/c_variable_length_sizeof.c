@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_variable_length_sizeof.c
+* Description: Compliant case for MISRA C:2025 Rule 18.8 (R129).
+********************************************************************************
+*/
+
 /* R129 (18.8) compliant: sizeof and _Alignof over array types whose size is a constant
    expression -- written out, behind a typedef, as the type a pointer addresses, and as
    the object an expression names. Nothing here has a size that is worked out while the

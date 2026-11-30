@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: names.c
+* Description: Source file of the whole-program case c_defining_name_system_macro_params.
+********************************************************************************
+*/
+
 /* Rules 5.8 and 5.9 (R070, R071) compliant: 'count' has internal linkage and 'data'
    external linkage here, and a vendor header's macros write parameters with those names
    -- of a function type and of a prototype in names.h, and of a definition here -- and a

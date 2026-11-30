@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.cpp
+* Description: Source file of the whole-program case nc_cpp_declared_types.
+********************************************************************************
+*/
+
 #include "a.hpp"
 
 namespace corpus

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lifetime_union_designated.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 //@std c++20
 // R341 (C++ 6.8.1) non-compliant: a C++20 designated initializer begins the lifetime of
 // the member it names, so a read of another member whose bytes hold no object of the type

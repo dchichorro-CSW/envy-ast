@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.c
+* Description: Source file of the whole-program case c_defining_name_other_kinds.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) compliant, across units: names with linkage, and nothing
    anywhere else in the program spelled like them. */
 #include <stdint.h>

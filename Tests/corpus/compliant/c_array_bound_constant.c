@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_array_bound_constant.c
+* Description: Compliant case for MISRA C:2025 Rule 18.1 (R122).
+********************************************************************************
+*/
+
 /* R122 compliant: every constant subscript lands inside the array. An index the
    compiler cannot evaluate is left alone — that is the undecidable half of the rule,
    and guessing at it would report correct code. */

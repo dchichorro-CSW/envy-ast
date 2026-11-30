@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_function_decay_manipulators.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 over a function passed to a parameter
  * of pointer-to-function type. The amplification permits the conversion in an
  * assignment to an object of that type, and the standard's own example reads a

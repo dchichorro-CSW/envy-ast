@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stream_write_and_eof.c
+* Description: Compliant case for MISRA C:2025 Rules 22.4 and 22.7 (R177, R180).
+********************************************************************************
+*/
+
 /* R177 (22.4) and R180 (22.7) compliant.
 
    A stream opened for writing, for appending, or for update may be written to. The

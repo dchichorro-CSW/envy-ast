@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unwritten_aggregate.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.1 (R089).
+********************************************************************************
+*/
+
+/*
  * R089 - MISRA C:2025 Rule 9.1, the element-and-member clause.
  *
  * The rule's amplification is normative and counts each array element and each

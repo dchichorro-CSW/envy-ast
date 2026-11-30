@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_computed_include.c
+* Description: Compliant case for MISRA C:2025 Rule 20.3 (R137).
+********************************************************************************
+*/
+
 /* R137 compliant: the header name arrives through a macro, and what the macro leaves
    behind is a "filename" sequence -- which is one of the two forms Rule 20.3 permits.
 

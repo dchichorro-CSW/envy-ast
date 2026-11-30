@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_atomic_other_bad_types.c
+* Description: Compliant case for MISRA C:2025 Rule 11.10 (R112).
+********************************************************************************
+*/
+
 /* R112 compliant with respect to 11.10: _Atomic misapplied to types that are NOT
  * void.
  *

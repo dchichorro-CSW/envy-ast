@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_eof_cast_back.c
+* Description: Compliant case for MISRA C:2025 Rule 22.7 (R180).
+********************************************************************************
+*/
+
 /* R180 (22.7) compliant: a cast to int over a value that already was the int the library
    returned changes nothing, and is passed whether it is written here or by a macro of the
    project's. A conversion spelled inside a standard header's own macro is the library's

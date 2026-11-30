@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_invariant_interval_or.c
+* Description: Non-compliant case for MISRA C:2025 Rule 14.3 (R029).
+********************************************************************************
+*/
+
 /* R029 non-compliant (Rule 14.3): comparisons of one object with constants that every value
    it can hold satisfies one of, so the condition is always true -- including the first
    operand of ?:, which is a controlling expression too. */

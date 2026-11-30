@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lambda_pointer_explicit.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 7.11.3 (R355).
+********************************************************************************
+*/
+
+/*
  * R355 compliant — MISRA C++:2023 Rule 7.11.3 where a lambda's conversion to a pointer to
  * function is written out or happens where the language says a pointer is wanted: a
  * static_cast to the pointer type, of a lambda held in a variable and of one written in

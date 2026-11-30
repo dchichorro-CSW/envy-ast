@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: a.c
+* Description: Source file of the whole-program case c_unused_header_macros_off.
+********************************************************************************
+*/
+
 /* R055 (2.5) compliant on a run that does not ask the headers' macros, which is every run
    without 'mind-the-ast analyse --unused-header-macros'. This group carries no directive asking
    for it: unused.h defines macros nothing in the program uses, and none is reported,

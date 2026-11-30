@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_definition_visible_declaration.c
+* Description: Compliant case for MISRA C:2025 Rule 8.4 (R042).
+********************************************************************************
+*/
+
 /* R042 (8.4) compliant: a declaration at file scope visible where each definition
    stands, whatever block-scope declarations sit between them -- the whole chain is
    asked, not its nearest link. A tentative definition followed by the real one acts as

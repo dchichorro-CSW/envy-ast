@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_language_extensions.c
+* Description: Compliant case for MISRA C:2025 Dir 1.2 (R202).
+********************************************************************************
+*/
+
 /* R202 (Dir 1.2) compliant: nothing here needs anything the C Standard does not define.
 
    The last two are the shapes that must stay silent. A C11 keyword is not an extension

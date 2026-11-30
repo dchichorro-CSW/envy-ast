@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_returned_local_frame_address.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 6.8.2 (R342).
+********************************************************************************
+*/
+
+/*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, the object a frame address leads to
  * and an address moved along within a frame object: '*&x', '( &s )->m', '( &x )[ 0 ]',
  * a local array plus an integer, a structured binding into a copy the function made --

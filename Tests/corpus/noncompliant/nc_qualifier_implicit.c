@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_qualifier_implicit.c
+* Description: Non-compliant case for MISRA C:2025 Rule 11.8 (R110).
+********************************************************************************
+*/
+
 /* R110 (11.8) non-compliant: a qualifier dropped from the type addressed where a value is
    ASSIGNED and no cast is written -- an initialiser, `=`, an argument and a return. C
    accepts each with no more than a warning, and Amendment 4 rewrote the rule from

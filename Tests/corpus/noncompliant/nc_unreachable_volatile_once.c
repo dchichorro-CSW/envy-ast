@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_unreachable_volatile_once.c
+* Description: Non-compliant case for MISRA C:2025 Rule 2.1 (R051).
+********************************************************************************
+*/
+
 /* R051 non-compliant (Rule 2.1): code nothing reaches, beside a volatile object or not. A
    constant left operand settles '0 && v' whatever v reads; two tests of an ordinary object
    settle the answer between them however many volatile reads stand beside them; and the

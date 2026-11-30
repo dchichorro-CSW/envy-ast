@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_predicate_iterator_arguments.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 28.3.1 (R472).
+********************************************************************************
+*/
+
+/*
  * R472 non-compliant — MISRA C++:2023 Rule 28.3.1, the forms of merge, unique_copy, the
  * set operations, equal, mismatch and is_permutation that do take a predicate, each given
  * one that changes what outlives the call or whose call operator is not const. These are

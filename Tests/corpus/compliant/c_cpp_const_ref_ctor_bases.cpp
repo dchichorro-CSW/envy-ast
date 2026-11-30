@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_const_ref_ctor_bases.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 10.1.1 (R392).
+********************************************************************************
+*/
+
+/*
  * R392 compliant -- MISRA C++:2023 Rule 10.1.1's second exception in a base or a
  * delegated constructor's initializer: the parameter, or its address, goes to a
  * constructor that takes a pointer or a reference to non-const, so its target cannot be

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_initialization.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 over the assignments that are not '=': returning by
  * value, a default member initializer and a member initializer, the elements of an
  * aggregate and of an array -- brace elision included -- and a range-based for's

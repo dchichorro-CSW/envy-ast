@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_goto_retry.c
+* Description: Non-compliant case for MISRA C:2025 Rule 15.1 (R002).
+********************************************************************************
+*/
+
 /* R002 non-compliant: a backward goto used as an ad-hoc loop. */
 static int sum_to(int n);                   //@ R207 R207
 static int sum_to(int n)                    //@ R207 R207

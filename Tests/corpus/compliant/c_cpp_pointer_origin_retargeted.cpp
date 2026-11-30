@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_pointer_origin_retargeted.cpp
+* Description: Compliant case for MISRA C++:2023 Rules 8.7.2 and 8.9.1 (R373, R374).
+********************************************************************************
+*/
+
 // R373 and R374 (C++ 8.7.2, 8.9.1) compliant: a pointer whose initializer no longer
 // says where it points, and an address in the same array by another name. Each pointer
 // below was given one array and then something else -- assigned, reset through a

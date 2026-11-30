@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_lifetime_owner_handed_on.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 6.8.1 (R341).
+********************************************************************************
+*/
+
 // R341 (C++ 6.8.1) compliant: a pointer taken through an object that holds what it points
 // to -- get() of a unique_ptr, data() of a vector -- kept past the end of the holder,
 // where the holder handed what it holds on first: moved into a container or a global that

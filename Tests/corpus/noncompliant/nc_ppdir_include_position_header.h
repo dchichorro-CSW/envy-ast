@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_include_position_header.h
+* Description: Companion header of nc_ppdir_include_position_header.c.
+********************************************************************************
+*/
+
 /* Companion header for nc_ppdir_include_position_header.c. */
 #ifndef NC_PPDIR_INCLUDE_POSITION_HEADER_H
 #define NC_PPDIR_INCLUDE_POSITION_HEADER_H

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_thread_object_static.c
+* Description: Compliant case for MISRA C:2025 Rule 22.13 (R186).
+********************************************************************************
+*/
+
 /* R186 compliant: thread and synchronization objects with static storage duration,
    so they outlive every thread that might refer to them.
 

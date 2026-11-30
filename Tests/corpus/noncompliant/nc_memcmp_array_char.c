@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_memcmp_array_char.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.16 (R163).
+********************************************************************************
+*/
+
 /* R163 (Rule 21.16) non-compliant: arrays of an essentially character type compared byte
    by byte -- a table of names, a typedef of a tag, and an array of those. An array is
    judged by its elements, and a character array usually holds a string, which a byte

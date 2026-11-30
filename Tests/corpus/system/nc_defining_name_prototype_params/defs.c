@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: defs.c
+* Description: Source file of the whole-program case nc_defining_name_prototype_params.
+********************************************************************************
+*/
+
 /* R070 (5.8) / R071 (5.9) non-compliant, across units: the names defined with linkage --
    three external objects and a static one. Nothing here is at fault -- the rules report
    the reuse. */

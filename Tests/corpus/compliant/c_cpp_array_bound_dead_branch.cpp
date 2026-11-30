@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_array_bound_dead_branch.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 8.7.1 (R372).
+********************************************************************************
+*/
+
 // R372 (C++ 8.7.1) compliant: a constant index guarded by a condition that is constant
 // in each instantiation of a template. 'if ( N > 5 )' is taken where the array has six
 // elements or more and the index is inside it; where the array is smaller the branch is

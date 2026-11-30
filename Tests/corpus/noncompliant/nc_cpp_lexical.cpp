@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_lexical.cpp
+* Description: Non-compliant C++ case: lexical.
+********************************************************************************
+*/
+
+/*
  * R314 / R315 / R317 / R320 non-compliant — MISRA C++:2023 Rules 5.0.1, 5.7.1,
  * 5.7.3 and 5.13.2. A trigraph-like sequence, which C++17 no longer replaces so
  * that what it means now depends on which edition the reader has in mind; a

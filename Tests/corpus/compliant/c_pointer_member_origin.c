@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pointer_member_origin.c
+* Description: Compliant case for MISRA C:2025 Rules 18.3 and 18.2 (R124, R123).
+********************************************************************************
+*/
+
 /* R124 and R123 (18.3, 18.2) compliant: addresses of members within one object, and
    members reached through pointers. C asks of a comparison only that both pointers
    address the same object, and the members of one structure are that -- so '&r.low' and

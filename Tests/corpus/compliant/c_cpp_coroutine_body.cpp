@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_coroutine_body.cpp
+* Description: Compliant C++ case: coroutine body.
+********************************************************************************
+*/
+
 //@std c++20
 /*
  * Compliant — coroutines whose written bodies do nothing the rules that read a body

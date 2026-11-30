@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_identifier_form.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 5.10.1 (R318).
+********************************************************************************
+*/
+
+/*
  * R318 non-compliant — MISRA C++:2023 Rule 5.10.1. A user-defined identifier must
  * have an appropriate form.
  *

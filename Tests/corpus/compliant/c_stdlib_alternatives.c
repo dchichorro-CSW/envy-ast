@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_stdlib_alternatives.c
+* Description: Compliant case for MISRA C:2025 Rule 21.7 (R154).
+********************************************************************************
+*/
+
 /* R154 compliant: the conversion functions that report failure through an end pointer
    are the replacement Rule 21.7 asks for, and other library functions are not touched
    by these rules.

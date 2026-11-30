@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_literal_suffix_first.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 5.13.5 (R323).
+********************************************************************************
+*/
+
+/*
  * R323 compliant — MISRA C++:2023 Rule 5.13.5 forbids a lowercase l only as the first
  * character of a suffix; one later in the suffix is beside a letter, not the digits,
  * and the standard's own example gives 2Ull as compliant. A user-defined suffix, which

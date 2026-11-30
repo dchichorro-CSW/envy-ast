@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: api3.h
+* Description: Header of the whole-program case nc_decl_repeated_in_def_file.
+********************************************************************************
+*/
+
 /* R041 non-compliant: calc is declared here, and the file that defines it
    includes this header and then declares calc again -- MISRA's own example for
    Rule 8.5. One declaration, in one file, is what the rule asks for. */

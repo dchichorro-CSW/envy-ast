@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_defined_operator.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 19.1.1 (R439).
+********************************************************************************
+*/
+
+/*
  * R439 compliant — MISRA C++:2023 Rule 19.1.1. Both permitted forms of the
  * 'defined' operator, written in the directive itself where the preprocessor is
  * required to recognise them.

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ppdir_undefined_identifier.c
+* Description: Non-compliant case for MISRA C:2025 Rule 20.9 (R143).
+********************************************************************************
+*/
+
 /* R143 non-compliant: an identifier in the controlling expression of a
    conditional-inclusion directive that is not defined where the condition is
    evaluated. The preprocessor quietly takes it as zero, so a misspelled or missing

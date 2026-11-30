@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_pp_reserved_header_scope.h
+* Description: Companion header of c_pp_reserved_header_scope.c.
+********************************************************************************
+*/
+
 /* Companion header for c_pp_reserved_header_scope.c: a project header, asked by Rule
    20.15, and holding nothing it reports. */
 #ifndef C_PP_RESERVED_HEADER_SCOPE_H

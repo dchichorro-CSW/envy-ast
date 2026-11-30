@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ppdir_condition_value.c
+* Description: Compliant case for MISRA C:2025 Rule 20.8 (R142).
+********************************************************************************
+*/
+
 /* R142 compliant: every controlling expression comes out as 0 or 1 — written as a
    literal, reached through a macro that holds one, or produced by an operator that
    can yield nothing else.

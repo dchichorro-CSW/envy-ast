@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ctype_argument.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.13 (R160).
+********************************************************************************
+*/
+
 /* R160 non-compliant: a signed character handed to a character classification or
    conversion function. Those take an int and are defined only for values that fit an
    unsigned char, or for EOF — so a byte with its high bit set arrives as a negative

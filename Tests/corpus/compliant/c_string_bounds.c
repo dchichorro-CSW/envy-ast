@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_string_bounds.c
+* Description: Compliant case for MISRA C:2025 Rules 21.18 and 21.17 (R165, R164).
+********************************************************************************
+*/
+
 /* R165/R164 compliant: every constant length fits the object, and every literal fits the
    array it is copied into, counting the terminator. A length the compiler cannot
    evaluate, or a pointer whose object cannot be told, is left alone — that is the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: main.cpp
+* Description: Source file of the whole-program case nc_cpp_cond_split.
+********************************************************************************
+*/
+
 /* The #endif belongs in opens.hpp, not here.
  *
  * R442 is expected at the include: a header cannot carry an include guard while

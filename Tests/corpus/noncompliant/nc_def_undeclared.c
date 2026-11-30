@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_def_undeclared.c
+* Description: Non-compliant case for MISRA C:2025 Rule 8.4 (R042).
+********************************************************************************
+*/
+
 /* R042 non-compliant: external definitions that no declaration precedes. With
    nothing to check them against, a definition can drift away from the interface
    its callers were handed and nothing will say so.

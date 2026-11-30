@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_goto_same_clause.c
+* Description: Compliant case for MISRA C:2025 Rule 15.3 (R004).
+********************************************************************************
+*/
+
 /* R004 compliant (Rule 15.3): the label and the goto are in the same switch-clause, so the
    label is in the block the goto is in -- also when the goto is inside a block within that
    clause. */

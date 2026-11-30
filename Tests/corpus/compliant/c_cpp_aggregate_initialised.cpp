@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_aggregate_initialised.cpp
+* Description: Compliant case for MISRA C++:2023 Rule 15.1.4 (R420).
+********************************************************************************
+*/
+
+/*
  * R420 compliant — MISRA C++:2023 Rule 15.1.4 over aggregates whose members are all
  * initialized when an object of them is created:
  *

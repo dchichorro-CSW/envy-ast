@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_numeric_lists.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 7.0.6 (R352).
+********************************************************************************
+*/
+
+/*
  * R352 — MISRA C++:2023 Rule 7.0.6 over the constructor calls a braced list makes. A
  * sub-list that initializes an element of class type is a constructor call that exists
  * only in the list's semantic form, which the traversal never visits; its arguments are

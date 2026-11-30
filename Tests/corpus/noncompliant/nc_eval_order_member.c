@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_eval_order_member.c
+* Description: Non-compliant case for MISRA C:2025 Rule 13.2 (R117).
+********************************************************************************
+*/
+
 /* R117 non-compliant (Rule 13.2): the object a modification and a second access meet on is a
    member, reached the same way both times. The clauses about one object were answered by
    comparing variables until 2026-10-16, so none of these was reported. */

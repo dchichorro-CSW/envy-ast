@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_ctype_constant.c
+* Description: Compliant case for MISRA C:2025 Rule 21.13 (R160).
+********************************************************************************
+*/
+
 /* R160 (21.13) compliant: a stated value inside the range of an unsigned char, or equal to
    the end-of-file value, is what these functions accept, whatever type it was written in. A
    const character holding a letter and a signed byte holding a digit's code were reported

@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_cpp_exception_safety.cpp
+* Description: Compliant C++ case: exception safety.
+********************************************************************************
+*/
+
+/*
  * R319 / R431 / R432 / R458 compliant. Only escapes the language defines; a
  * function-try-block handler that touches nothing belonging to the object; a
  * destructor, move operations and a swap that are all noexcept; and both forms of

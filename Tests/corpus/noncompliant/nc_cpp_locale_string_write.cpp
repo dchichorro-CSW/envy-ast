@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_locale_string_write.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 25.5.2 (R469).
+********************************************************************************
+*/
+
+/*
  * R469 non-compliant — MISRA C++:2023 Rule 25.5.2, the write half. The rule extends to the
  * character pointers inside the structure localeconv returns, as MISRA C Rule 21.19 does, so
  * a write through one of them is a breach whatever the pointer to the structure says -- and

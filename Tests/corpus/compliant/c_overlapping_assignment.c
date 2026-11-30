@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_overlapping_assignment.c
+* Description: Compliant case for MISRA C:2025 Rule 19.1 (R132).
+********************************************************************************
+*/
+
 /* R132 compliant: nothing is assigned or copied to an object that overlaps it.
 
    Both shapes the rule reaches are here. An assignment between union members, which

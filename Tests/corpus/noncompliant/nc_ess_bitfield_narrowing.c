@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ess_bitfield_narrowing.c
+* Description: Non-compliant case for MISRA C:2025 Rule 10.3 (R098).
+********************************************************************************
+*/
+
 /* R098 non-compliant: a bit-field really is wider than what it is read into. Appendix
    D.4 makes a bit-field as wide as the lowest-rank type that can represent it, which is
    a genuine width -- so a field that needs more bits than the destination still narrows,

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: decl.c
+* Description: Source file of the whole-program case nc_unused_type.
+********************************************************************************
+*/
+
 /* R053 (2.3) / R054 (2.4): types and tags nothing in the program ever writes.
 
    Both cases come from the standard's own examples. The tag one is the subtler:

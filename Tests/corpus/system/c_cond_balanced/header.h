@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: header.h
+* Description: Header of the whole-program case c_cond_balanced.
+********************************************************************************
+*/
+
 /* R148 compliant: every conditional opened here is closed here, include guard
  * included. Nothing crosses the file boundary. */
 #ifndef MIND_THE_AST_C_COND_BALANCED_H

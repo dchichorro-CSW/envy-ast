@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_ctype_constant.c
+* Description: Non-compliant case for MISRA C:2025 Rule 21.13 (R160).
+********************************************************************************
+*/
+
 /* R160 (21.13) non-compliant: a value the program states outright, handed to a character
    function, that is neither representable as an unsigned char nor the end-of-file value. A
    test of the argument's type reaches none of these -- each is an int constant, or a const

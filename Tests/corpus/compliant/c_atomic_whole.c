@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_atomic_whole.c
+* Description: Compliant case for MISRA C:2025 Rule 12.6 (R046).
+********************************************************************************
+*/
+
 /* R046 compliant: the atomic object is read and written only as a whole (via
    assignment); the member access is on a non-atomic local copy. */
 typedef struct

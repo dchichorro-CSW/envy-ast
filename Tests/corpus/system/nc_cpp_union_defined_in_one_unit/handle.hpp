@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: handle.hpp
+* Description: Header of the whole-program case nc_cpp_union_defined_in_one_unit.
+********************************************************************************
+*/
+
 // R407 (C++ 12.3.1): the project's header declares a union that one source file defines
 // and the other only uses, writing the keyword each time. The program defines the
 // union, so it is reported once, at the definition in owner.cpp -- not at the keywords

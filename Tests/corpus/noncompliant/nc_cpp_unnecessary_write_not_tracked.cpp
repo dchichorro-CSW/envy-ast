@@ -1,4 +1,13 @@
 /*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_cpp_unnecessary_write_not_tracked.cpp
+* Description: Non-compliant case for MISRA C++:2023 Rule 0.1.1 (R302).
+********************************************************************************
+*/
+
+/*
  * R302 non-compliant — MISRA C++:2023 Rule 0.1.1 beside objects it does not track, each
  * of which breaks a rule of its own and is marked for it: a volatile object, a static
  * one, a union, a constant used as an array bound, an array decaying into a call or

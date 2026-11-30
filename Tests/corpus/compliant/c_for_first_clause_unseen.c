@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_first_clause_unseen.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 (Rule 14.2) compliant: a first clause whose call may be what sets the loop
    counter is taken to set it, the reading that can only lose a finding -- a call handed
    the address of the structure that holds the counter, one handed the pointer the

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_obsolescent_storage_first.c
+* Description: Compliant case for MISRA C:2025 Rule 1.5 (R050).
+********************************************************************************
+*/
+
 /* R050 (1.5) compliant: the storage-class specifier written first, before a typedef
    name as before a keyword -- and a declaration that begins with an identifier which is
    not its type's name, a macro that expands to nothing, is not read as the obsolescent

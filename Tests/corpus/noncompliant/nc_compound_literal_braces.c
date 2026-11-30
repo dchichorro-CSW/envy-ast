@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_compound_literal_braces.c
+* Description: Non-compliant case for MISRA C:2025 Rule 9.2 (R090).
+********************************************************************************
+*/
+
 /* R090 (Rule 9.2) non-compliant: compound literals whose sub-objects are given their
    values without braces -- an array of structures, an array of arrays, and a structure
    holding a structure. Rule 9.2 is asked of a compound literal's list since 2026-10-17,

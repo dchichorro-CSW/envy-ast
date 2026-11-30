@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: params.c
+* Description: Source file of the whole-program case nc_defining_name_parameters.
+********************************************************************************
+*/
+
 /* The parameters of three function definitions, each named like an object defs.c
    defines with linkage -- two external, one internal -- so each reuses a name the
    program gives to something with linkage. A body refers to the parameter by that name,

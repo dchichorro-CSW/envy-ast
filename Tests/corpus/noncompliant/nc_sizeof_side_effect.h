@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: nc_sizeof_side_effect.h
+* Description: Companion header of nc_sizeof_side_effect.c.
+********************************************************************************
+*/
+
 /* Declarations for nc_sizeof_side_effect.c.
 
    Rule 8.19 says a non-defining external declaration belongs in a header, not

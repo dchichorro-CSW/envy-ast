@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: file1.c
+* Description: Source file of the whole-program case c_defining_name_unique.
+********************************************************************************
+*/
+
 /* R070 / R071 compliant: the cases a looser reading of 5.8 and 5.9 would report.
 
    A name with no linkage may repeat as often as it likes — 'index' below is local to

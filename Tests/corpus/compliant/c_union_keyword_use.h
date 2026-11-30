@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_union_keyword_use.h
+* Description: Companion header of c_union_keyword_use.c.
+********************************************************************************
+*/
+
 /* A vendor header, made a system header the way a compiler's search path would make it.
    The union, its typedef and the macro naming it are the library's. */
 #ifndef C_UNION_KEYWORD_USE_H

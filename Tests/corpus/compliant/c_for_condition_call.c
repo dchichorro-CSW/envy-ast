@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_for_condition_call.c
+* Description: Compliant case for MISRA C:2025 Rule 14.2 (R028).
+********************************************************************************
+*/
+
 /* R028 compliant (Rule 14.2): a call in the second clause is passed over -- whether it has
    a persistent side effect needs the whole program, as it does for Rules 13.1 and 13.5 --
    and a second clause that only reads is what the rule asks for. */

@@ -1,3 +1,12 @@
+/*
+********************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: c_restrict_generic_absent.c
+* Description: Compliant case for MISRA C:2025 Rule 8.14 (R031).
+********************************************************************************
+*/
+
 /* R031 (8.14) compliant: generic selections whose associations name types without the
    restrict qualifier -- plain pointers, a pointer to const, and the default association,
    which names no type at all. */
