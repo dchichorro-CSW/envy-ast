@@ -14,6 +14,7 @@
 * 26.09.2026    Zaikin I.            The evidence report, asked for from two pages
 * 28.11.2026    Zaikin I.            The settings button carries the system's gear icon;
 *                                    short of room, the page drops what is secondary
+* 29.11.2026    Zaikin I.            One-height bar, short verdict, a familiar tree, footer kept
 * ****************************************************************************
 */
 
@@ -165,6 +166,102 @@ namespace mind_the_ast::ui
         }
 
         /**
+         * @brief How far below a line's top the middle of a figure's ink sits.
+         *
+         * In the current font. A line box keeps room for descenders under the
+         * baseline and almost none over the capitals, so text centred by its
+         * box sits low in a pill, and a dot centred on the same pill reads as
+         * high beside it. Centring both on this point puts them on one line.
+         *
+         * @return The offset, in screen pixels.
+         */
+        float ink_middle()
+        {
+            ImFontBaked*       baked = ImGui::GetFontBaked();
+            const ImFontGlyph* glyph =
+                (baked != nullptr) ? baked->FindGlyphNoFallback(static_cast<ImWchar>('0'))
+                                   : nullptr;
+
+            if ((glyph == nullptr) || (glyph->Y1 <= glyph->Y0))
+            {
+                return ImGui::GetTextLineHeight() * 0.5f;
+            }
+
+            return ((glyph->Y0 + glyph->Y1) * 0.5f) * (ImGui::GetFontSize() / baked->Size);
+        }
+
+        /** @brief A pill's horizontal measures, in the current font and style. */
+        struct ChipShape
+        {
+            float pad    = 0.0f; ///< Inset of the content from either end.
+            float radius = 0.0f; ///< The dot's radius.
+            float lead   = 0.0f; ///< Room the dot takes before the text, gap included.
+        };
+
+        /**
+         * @brief The measures every pill on the page shares.
+         *
+         * Taken from the style, as a button's are, so a pill and the button
+         * beside it carry one padding at every monitor scale.
+         *
+         * @param with_dot Whether the pill carries a dot.
+         * @return The measures.
+         */
+        ChipShape chip_shape(bool with_dot)
+        {
+            ChipShape shape;
+
+            shape.pad    = ImGui::GetStyle().FramePadding.x;
+            shape.radius = std::max(3.0f, std::round(ImGui::GetFontSize() * 0.4f) * 0.5f);
+            shape.lead =
+                with_dot ? ((shape.radius * 2.0f) + std::round(shape.pad * 0.6f)) : 0.0f;
+
+            return shape;
+        }
+
+        /**
+         * @brief A text button of the bar: a frame's height, its label centred on its ink.
+         *
+         * Drawn rather than taken from ImGui::Button, whose label is centred on
+         * its line box and so sits a pixel or two low — beside a pill centred
+         * on its ink, and a gear centred on its own, that was the difference.
+         *
+         * @param id    Unique control id.
+         * @param label What it says.
+         * @param width How wide it is.
+         * @return true when it was pressed.
+         */
+        bool bar_button(const char* id, const char* label, float width)
+        {
+            const ImVec2 at     = ImGui::GetCursorScreenPos();
+            const float  height = ImGui::GetFrameHeight();
+
+            const bool pressed = ImGui::InvisibleButton(id, ImVec2(width, height));
+            const bool hovered = ImGui::IsItemHovered();
+
+            if (hovered)
+            {
+                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+            }
+
+            ImDrawList* draw = ImGui::GetWindowDrawList();
+
+            draw->AddRectFilled(at, ImVec2(at.x + width, at.y + height),
+                                ImGui::GetColorU32(ImGui::IsItemActive() ? ImGuiCol_ButtonActive
+                                                   : hovered ? ImGuiCol_ButtonHovered
+                                                             : ImGuiCol_Button),
+                                ImGui::GetStyle().FrameRounding);
+
+            const float wide = ImGui::CalcTextSize(label).x;
+
+            draw->AddText(ImVec2(std::round(at.x + ((width - wide) * 0.5f)),
+                                 std::round(at.y + (height * 0.5f) - ink_middle())),
+                          ImGui::GetColorU32(ImGuiCol_Text), label);
+
+            return pressed;
+        }
+
+        /**
          * @brief The clause of the analyser's sentence that names its failures.
          *
          * Taken **verbatim** out of the sentence the analyser printed, never
@@ -263,11 +360,46 @@ namespace mind_the_ast::ui
         /** @brief Height of the colour key under the tree, in pixels. */
         constexpr float kKeyHeight = 66.0f;
 
-        /** @brief Indentation of one tree level, in pixels. */
-        constexpr float kIndent = 13.0f;
+        /** @brief Indentation of one tree level, in design pixels. */
+        constexpr float kIndent = 16.0f;
 
-        /** @brief Room the folder or file icon takes, its own gap included. */
-        constexpr float kIcon = 25.0f;
+        /** @brief Room a folder's disclosure chevron takes, in design pixels. */
+        constexpr float kChevron = 14.0f;
+
+        /** @brief Side of the folder or file icon, in design pixels. */
+        constexpr float kIconSide = 16.0f;
+
+        /** @brief Gap between the icon and the name, in design pixels. */
+        constexpr float kIconGap = 6.0f;
+
+        /**
+         * @brief Height of one tree row: a line and half a line of air.
+         *
+         * In the body font, so it follows the monitor's scale as the text in it
+         * does. The rows meet with no gap between them, as a file explorer's
+         * do, so that the indentation guides run through.
+         */
+        float tree_row_height()
+        {
+            return std::round(ImGui::GetTextLineHeight() * 1.5f);
+        }
+
+        /**
+         * @brief One colour moved part of the way toward another.
+         * @param from   Packed colour.
+         * @param to     Packed colour.
+         * @param amount 0 for `from`, 1 for `to`.
+         * @return Packed colour.
+         */
+        unsigned int blended(unsigned int from, unsigned int to, float amount)
+        {
+            const ImVec4 a = ImGui::ColorConvertU32ToFloat4(from);
+            const ImVec4 b = ImGui::ColorConvertU32ToFloat4(to);
+
+            return ImGui::ColorConvertFloat4ToU32(
+                ImVec4(a.x + ((b.x - a.x) * amount), a.y + ((b.y - a.y) * amount),
+                       a.z + ((b.z - a.z) * amount), a.w + ((b.w - a.w) * amount)));
+        }
 
         /** @brief Inset of the page from the window edge, in pixels. */
         constexpr float kPageMargin = 18.0f;
@@ -277,9 +409,6 @@ namespace mind_the_ast::ui
 
         /** @brief Room the category dot takes before a rule identifier, in pixels. */
         constexpr float kRuleLead = 15.0f;
-
-        /** @brief Height of one tree row, in pixels. */
-        constexpr float kRowHeight = 30.0f;
 
         /*
          *   How much taller than its text a plate is.
@@ -471,62 +600,75 @@ namespace mind_the_ast::ui
         editor.AttachWindow(host);
     }
 
-    void Results::DrawNodeIcon(ImDrawList* draw, const ImVec2& centre, bool directory,
-                               bool open, unsigned int colour)
+    void Results::DrawNodeIcon(ImDrawList* draw, const ImVec2& centre, float side,
+                               bool directory, bool open, bool dark)
     {
-        const float thickness = 1.3f;
+        const float unit = side / 16.0f;
+        const float cx   = std::round(centre.x);
+        const float cy   = std::round(centre.y);
 
         if (directory)
         {
-            /* A folder: a tab along the top-left of an open rectangle. When it
-               is expanded the front face is tipped forward, which is the only
-               state indication in the panel now that the arrows are gone. */
-            const float half = 6.5f;
-            const float top  = centre.y - 4.5f;
-            const float base = centre.y + 5.0f;
+            /* A folder in two tones, as the system's explorer draws one: the
+               back with its tab, and a lighter front over it. Open, the front
+               tips forward, which with the chevron beside it says the state
+               twice — the second time in the shape a reader already knows. */
+            const unsigned int back  = Palette::Tint(Accent::Idle, dark, dark ? 0.55f : 0.45f);
+            const unsigned int front = Palette::Tint(Accent::Idle, dark, dark ? 0.95f : 0.80f);
 
-            draw->AddLine(ImVec2(centre.x - half, top + 2.0f),
-                          ImVec2(centre.x - half + 3.5f, top), colour, thickness);
-            draw->AddLine(ImVec2(centre.x - half + 3.5f, top),
-                          ImVec2(centre.x - half + 5.5f, top + 2.0f), colour, thickness);
+            const float left  = cx - (7.0f * unit);
+            const float right = cx + (7.0f * unit);
+            const float top   = cy - (5.5f * unit);
+            const float base  = cy + (5.5f * unit);
+
+            draw->AddRectFilled(ImVec2(left, top),
+                                ImVec2(left + (6.0f * unit), top + (3.0f * unit)), back,
+                                1.2f * unit, ImDrawFlags_RoundCornersTop);
+            draw->AddRectFilled(ImVec2(left, top + (2.0f * unit)), ImVec2(right, base), back,
+                                1.5f * unit);
 
             if (!open)
             {
-                draw->AddRect(ImVec2(centre.x - half, top + 2.0f),
-                              ImVec2(centre.x + half, base), colour, 1.0f, ImDrawFlags_None,
-                              thickness);
+                draw->AddRectFilled(ImVec2(left, top + (4.0f * unit)), ImVec2(right, base),
+                                    front, 1.5f * unit);
 
                 return;
             }
 
-            draw->AddLine(ImVec2(centre.x - half, top + 2.0f), ImVec2(centre.x - half, base),
-                          colour, thickness);
-            draw->AddLine(ImVec2(centre.x - half, top + 2.0f),
-                          ImVec2(centre.x + half - 2.0f, top + 2.0f), colour, thickness);
-            draw->AddLine(ImVec2(centre.x - half, base), ImVec2(centre.x + half, base), colour,
-                          thickness);
-            draw->AddLine(ImVec2(centre.x + half - 2.0f, top + 2.0f),
-                          ImVec2(centre.x + half, base), colour, thickness);
+            draw->AddQuadFilled(ImVec2(left + (2.5f * unit), top + (5.0f * unit)),
+                                ImVec2(right + (1.5f * unit), top + (5.0f * unit)),
+                                ImVec2(right - (1.0f * unit), base), ImVec2(left, base), front);
 
             return;
         }
 
-        /* A sheet with the corner turned down. */
-        const float left  = centre.x - 5.0f;
-        const float right = centre.x + 5.0f;
-        const float top   = centre.y - 6.5f;
-        const float base  = centre.y + 6.5f;
-        const float fold  = 3.5f;
+        /* A sheet with its corner turned down, and two lines of writing on it. */
+        const unsigned int line  = Palette::Color(Accent::Idle, dark);
+        const unsigned int paper = Palette::Tint(Accent::Idle, dark, dark ? 0.16f : 0.10f);
+        const unsigned int ink   = Palette::Tint(Accent::Idle, dark, 0.75f);
 
-        draw->AddLine(ImVec2(left, top), ImVec2(right - fold, top), colour, thickness);
-        draw->AddLine(ImVec2(right - fold, top), ImVec2(right, top + fold), colour, thickness);
-        draw->AddLine(ImVec2(right, top + fold), ImVec2(right, base), colour, thickness);
-        draw->AddLine(ImVec2(right, base), ImVec2(left, base), colour, thickness);
-        draw->AddLine(ImVec2(left, base), ImVec2(left, top), colour, thickness);
-        draw->AddLine(ImVec2(right - fold, top), ImVec2(right - fold, top + fold), colour,
-                      thickness);
-        draw->AddLine(ImVec2(right - fold, top + fold), ImVec2(right, top + fold), colour,
-                      thickness);
+        const float left   = cx - (5.5f * unit);
+        const float right  = cx + (5.5f * unit);
+        const float top    = cy - (7.0f * unit);
+        const float base   = cy + (7.0f * unit);
+        const float fold   = 4.0f * unit;
+        const float stroke = std::max(1.0f, 1.2f * unit);
+
+        const ImVec2 outline[5] = { ImVec2(left, top), ImVec2(right - fold, top),
+                                    ImVec2(right, top + fold), ImVec2(right, base),
+                                    ImVec2(left, base) };
+
+        draw->AddConvexPolyFilled(outline, 5, paper);
+        draw->AddPolyline(outline, 5, line, ImDrawFlags_Closed, stroke);
+        draw->AddLine(ImVec2(right - fold, top), ImVec2(right - fold, top + fold), line,
+                      stroke);
+        draw->AddLine(ImVec2(right - fold, top + fold), ImVec2(right, top + fold), line,
+                      stroke);
+
+        draw->AddLine(ImVec2(left + (2.5f * unit), cy + (1.0f * unit)),
+                      ImVec2(right - (2.5f * unit), cy + (1.0f * unit)), ink, stroke);
+        draw->AddLine(ImVec2(left + (2.5f * unit), cy + (3.5f * unit)),
+                      ImVec2(right - (4.0f * unit), cy + (3.5f * unit)), ink, stroke);
     }
 
     void Results::Clear()
@@ -744,6 +886,14 @@ namespace mind_the_ast::ui
         const std::vector<Finding>&  all   = report.Findings();
         const std::vector<uint32_t>& filed = tree.FindingNodes();
 
+        /* With every category switched off and Deviated on, the list is the
+           findings a record covers, whatever their category. Read the other
+           way — a category switch hiding them all — the one chip still lit
+           listed nothing, which is not what a reader who leaves only it lit is
+           asking for (the user's finding, 2026-11-29). With any category on,
+           the switches mean what they always did. */
+        const bool by_category = show_mandatory || show_required || show_advisory;
+
         for (size_t i = 0U; i < all.size(); ++i)
         {
             if ((i >= filed.size()) || !tree.IsWithin(filed[i], node))
@@ -802,7 +952,7 @@ namespace mind_the_ast::ui
                 continue;
             }
 
-            if (!Shown(all[i].category))
+            if (by_category ? !Shown(all[i].category) : (all[i].covered == Coverage::None))
             {
                 continue;
             }
@@ -1000,7 +1150,18 @@ namespace mind_the_ast::ui
         {
             const float list = tree_shown ? ListWidth(avail.x) : width;
 
-            DrawFindingList(dark, list, avail.y);
+            /* The footer stays, under the list and the pane, at the height the
+               table's layout puts it: the six pixels that layout keeps off the
+               window's edge, and the line the table leaves itself. Without it
+               the reading layout had no count and no version at all — the
+               user's finding, 2026-11-29. A group, so that the line under the
+               two panels begins where they do and not under the tree. */
+            const float footer = ImGui::GetTextLineHeightWithSpacing() + 8.0f;
+            const float panels = std::max(0.0f, avail.y - 6.0f - footer);
+
+            ImGui::BeginGroup();
+
+            DrawFindingList(dark, list, panels);
 
             ImGui::SameLine(0.0f, 1.0f);
 
@@ -1012,7 +1173,11 @@ namespace mind_the_ast::ui
             const float rest = ImGui::GetContentRegionAvail().x;
 
             detail.Draw(report, PlaceOf(detail.Chosen()), static_cast<uint32_t>(scoped.size()),
-                        dark, rest, avail.y);
+                        dark, rest, panels);
+
+            DrawFooter(dark);
+
+            ImGui::EndGroup();
 
             ImGui::PopStyleVar();
 
@@ -1090,39 +1255,41 @@ namespace mind_the_ast::ui
 
     float Results::ChipWidth(const char* text, bool with_dot)
     {
-        const float pad_x = 11.0f;
-        const float lead  = with_dot ? 15.0f : 0.0f;
+        const ChipShape shape = chip_shape(with_dot);
 
-        return ImGui::CalcTextSize(text).x + lead + (pad_x * 2.0f);
+        return ImGui::CalcTextSize(text).x + shape.lead + (shape.pad * 2.0f);
     }
 
     void Results::DrawChip(const char* text, unsigned int ink, unsigned int letters,
-                           bool with_dot, bool dark, unsigned int fill)
+                           bool with_dot, bool dark, unsigned int fill, float height)
     {
-        const float  pad_x = 11.0f;
-        const float  pad_y = 5.0f;
-        const float  lead  = with_dot ? 15.0f : 0.0f;
-        const ImVec2 size  = ImGui::CalcTextSize(text);
-        const ImVec2 whole(ChipWidth(text, with_dot), size.y + (pad_y * 2.0f));
+        /* A plate on a findings row keeps the old five pixels over and under:
+           the row asks for kPlateRise more than a line and no more, and a
+           plate a frame tall would make every plated row taller than its
+           neighbours. */
+        const ChipShape shape = chip_shape(with_dot);
+        const ImVec2    whole(ChipWidth(text, with_dot),
+                              (height > 0.0f) ? height : (ImGui::GetTextLineHeight() + 10.0f));
 
-        const ImVec2 at = ImGui::GetCursorScreenPos();
+        const ImVec2 at     = ImGui::GetCursorScreenPos();
+        const float  middle = at.y + (whole.y * 0.5f);
 
         ImGui::Dummy(whole);
 
         ImDrawList* draw = ImGui::GetWindowDrawList();
 
         draw->AddRectFilled(at, ImVec2(at.x + whole.x, at.y + whole.y),
-                            (fill != 0U) ? fill : ImGui::GetColorU32(ImGuiCol_FrameBg), 6.0f);
-
-        float x = at.x + pad_x;
+                            (fill != 0U) ? fill : ImGui::GetColorU32(ImGuiCol_FrameBg),
+                            ImGui::GetStyle().FrameRounding);
 
         if (with_dot)
         {
-            draw->AddCircleFilled(ImVec2(x + 4.0f, at.y + (whole.y * 0.5f)), 4.0f, ink);
-            x += lead;
+            draw->AddCircleFilled(ImVec2(at.x + shape.pad + shape.radius, middle), shape.radius,
+                                  ink);
         }
 
-        draw->AddText(ImVec2(x, at.y + pad_y), letters, text);
+        draw->AddText(ImVec2(at.x + shape.pad + shape.lead, std::round(middle - ink_middle())),
+                      letters, text);
 
         (void)dark;
     }
@@ -1130,11 +1297,12 @@ namespace mind_the_ast::ui
     bool Results::DrawFilterChip(const char* id, const char* text, unsigned int ink,
                                  bool active, bool dark)
     {
-        const float  pad_x = 11.0f;
-        const float  pad_y = 5.0f;
-        const float  lead  = 15.0f;
-        const ImVec2 size  = ImGui::CalcTextSize(text);
-        const ImVec2 whole(ChipWidth(text, true), size.y + (pad_y * 2.0f));
+        /* A frame's height, the filter box's beside it, and the dot and the
+           words centred on one line: the dot on the pill's middle and the
+           words on their own ink rather than on their line box, which put
+           them a pixel or two below the dot. */
+        const ChipShape shape = chip_shape(true);
+        const ImVec2    whole(ChipWidth(text, true), ImGui::GetFrameHeight());
 
         const ImVec2 at = ImGui::GetCursorScreenPos();
 
@@ -1149,26 +1317,29 @@ namespace mind_the_ast::ui
 
         ImDrawList*  draw   = ImGui::GetWindowDrawList();
         const ImVec2 corner = ImVec2(at.x + whole.x, at.y + whole.y);
-        const ImVec2 middle = ImVec2(at.x + pad_x + 4.0f, at.y + (whole.y * 0.5f));
+        const ImVec2 middle = ImVec2(at.x + shape.pad + shape.radius, at.y + (whole.y * 0.5f));
+        const float  rounding = ImGui::GetStyle().FrameRounding;
 
         if (active)
         {
             draw->AddRectFilled(
                 at, corner,
-                ImGui::GetColorU32(hovered ? ImGuiCol_FrameBgHovered : ImGuiCol_FrameBg), 6.0f);
-            draw->AddCircleFilled(middle, 4.0f, ink);
+                ImGui::GetColorU32(hovered ? ImGuiCol_FrameBgHovered : ImGuiCol_FrameBg),
+                rounding);
+            draw->AddCircleFilled(middle, shape.radius, ink);
         }
         else
         {
             /* Switched off: an outline and a hollow dot. The count inside is
                still the scope's and still true, so nothing about it is dimmed. */
-            draw->AddRect(at, corner, Palette::Color(Accent::Line, dark), 6.0f,
+            draw->AddRect(at, corner, Palette::Color(Accent::Line, dark), rounding,
                           ImDrawFlags_None, 1.0f);
-            draw->AddCircle(middle, 4.0f, ink, 0, 1.4f);
+            draw->AddCircle(middle, shape.radius - 0.5f, ink, 0, 1.4f);
         }
 
-        draw->AddText(ImVec2(at.x + pad_x + lead, at.y + pad_y),
-                      ImGui::GetColorU32(ImGuiCol_Text), text);
+        draw->AddText(
+            ImVec2(at.x + shape.pad + shape.lead, std::round(middle.y - ink_middle())),
+            ImGui::GetColorU32(ImGuiCol_Text), text);
 
         return clicked;
     }
@@ -1281,18 +1452,31 @@ namespace mind_the_ast::ui
                                                  : Accent::Required;
 
         const char* verdict = "The run did not complete";
+        const char* outcome = "Run incomplete";
 
         if (exit_code == 0)
         {
             verdict = "Satisfies the plan";
+            outcome = "Run passed";
         }
         else if (exit_code == 1)
         {
             verdict = "Does not satisfy the plan";
+            outcome = "Run failed";
         }
 
-        char verdict_text[160];
-        std::snprintf(verdict_text, sizeof(verdict_text), "%s   exit %d", verdict,
+        /* The pill names the project and says how its run ended, in the
+           verdict's colour; the verdict's sentence and the exit code are its
+           hover. The user's decision, 2026-11-29: the sentence and the code
+           were the widest thing on the bar and said one fact. The project is
+           named as the bar's own heading names it: the line under that
+           heading adds the folder it sits in, which is where the project is
+           kept rather than what it is called. */
+        char verdict_text[192];
+        std::snprintf(verdict_text, sizeof(verdict_text), "%s — %s", name.c_str(), outcome);
+
+        char verdict_full[160];
+        std::snprintf(verdict_full, sizeof(verdict_full), "%s — exit %d", verdict,
                       static_cast<int>(exit_code));
 
         const char* plan_name = report.Plan().empty() ? "strict" : report.Plan().c_str();
@@ -1303,25 +1487,30 @@ namespace mind_the_ast::ui
         char plan_full[128];
         std::snprintf(plan_full, sizeof(plan_full), "%s", plan);
 
-        const float gap     = 8.0f;
-        const float padding = ImGui::GetStyle().FramePadding.x * 2.0f;
-        const float buttons = ImGui::CalcTextSize("Re-analyse").x + padding +
-                              ImGui::CalcTextSize("New project").x + padding +
-                              ImGui::GetFrameHeight() + (4.0f * gap);
+        /* One height for the two pills, the two buttons and the gear, and one
+           padding: all of it from the style, as a frame's own is, so the five
+           stay one row at every monitor scale. The pills used to be five
+           unscaled pixels over and under their text and the buttons the
+           style's padding, which is two pixels apart at 100 % and more above. */
+        const float height      = ImGui::GetFrameHeight();
+        const float gap         = ImGui::GetStyle().ItemInnerSpacing.x * 2.0f;
+        const float padding     = ImGui::GetStyle().FramePadding.x * 2.0f;
+        const float rerun_width = ImGui::CalcTextSize("Re-analyse").x + padding;
+        const float new_width   = ImGui::CalcTextSize("New project").x + padding;
+        const float buttons     = rerun_width + new_width + height + (4.0f * gap);
 
         float cluster = ChipWidth(plan, false) + ChipWidth(verdict_text, true) + buttons;
 
         /* Short of room, the two pills say only what changes from run to run:
-           the plan's name and the exit code, in the verdict's own colour. The
-           standards and the verdict's sentence are a hover away. The controls
-           are never what gives way. */
+           the plan's name and how the run ended, in the verdict's own colour.
+           The standards, the project and the sentence are a hover away. The
+           controls are never what gives way. */
         const bool short_form = cluster > (line_right - sentence_left);
 
         if (short_form)
         {
             std::snprintf(plan, sizeof(plan), "%s", plan_name);
-            std::snprintf(verdict_text, sizeof(verdict_text), "exit %d",
-                          static_cast<int>(exit_code));
+            std::snprintf(verdict_text, sizeof(verdict_text), "%s", outcome);
 
             cluster = ChipWidth(plan, false) + ChipWidth(verdict_text, true) + buttons;
         }
@@ -1358,7 +1547,12 @@ namespace mind_the_ast::ui
 
         const bool unsaid = said.empty() && !summary.empty();
 
-        ImGui::AlignTextToFramePadding();
+        /* On the middle of the pills beside it, by its ink: the pills centre
+           their words that way, and a line centred on its box sat a pixel low
+           beside them. The cluster goes back to the row's top afterwards. */
+        const float row_top = ImGui::GetCursorPosY();
+
+        ImGui::SetCursorPosY(row_top + std::round((height * 0.5f) - ink_middle()));
         ImGui::TextDisabled("%s", said.c_str());
 
         if (ImGui::IsItemHovered() && !summary.empty())
@@ -1374,7 +1568,7 @@ namespace mind_the_ast::ui
            be dropped — it is already elided to nothing when the room runs out
            above — and the controls are not. */
         ImGui::SameLine();
-        ImGui::SetCursorPosX(std::max(line_left, line_right - cluster));
+        ImGui::SetCursorPos(ImVec2(std::max(line_left, line_right - cluster), row_top));
 
         const unsigned int ink = ImGui::GetColorU32(ImGuiCol_Text);
 
@@ -1385,8 +1579,7 @@ namespace mind_the_ast::ui
         {
             const ImVec2 at = ImGui::GetCursorScreenPos();
 
-            if (ImGui::InvisibleButton("##judge",
-                                       ImVec2(ChipWidth(plan, false), ImGui::GetFrameHeight())))
+            if (ImGui::InvisibleButton("##judge", ImVec2(ChipWidth(plan, false), height)))
             {
                 judge = true;
             }
@@ -1409,23 +1602,23 @@ namespace mind_the_ast::ui
             ImGui::SetCursorScreenPos(at);
         }
 
-        DrawChip(plan, ink, ink, false, dark);
+        DrawChip(plan, ink, ink, false, dark, 0U, height);
         ImGui::SameLine(0.0f, gap);
 
         /* The verdict keeps its colour: it is a state, and the one line on this
            page a reader looks for before anything else. */
         DrawChip(verdict_text, Palette::Color(accent, dark), Palette::Color(accent, dark), true,
-                 dark);
+                 dark, 0U, height);
 
-        if ((short_form || unsaid) && ImGui::IsItemHovered())
+        if (ImGui::IsItemHovered())
         {
             if (unsaid)
             {
-                ImGui::SetTooltip("%s\n%s", verdict, sentence.c_str());
+                ImGui::SetTooltip("%s\n%s", verdict_full, sentence.c_str());
             }
             else
             {
-                ImGui::SetTooltip("%s", verdict);
+                ImGui::SetTooltip("%s", verdict_full);
             }
         }
 
@@ -1458,9 +1651,7 @@ namespace mind_the_ast::ui
                 ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Active, dark));
             }
 
-            const float reserved = ImGui::CalcTextSize("Re-analyse").x + padding;
-
-            if (ImGui::Button(run_label, ImVec2(reserved, 0.0f)))
+            if (bar_button("##rerun", run_label, rerun_width))
             {
                 rerun = true;
             }
@@ -1479,7 +1670,7 @@ namespace mind_the_ast::ui
 
         ImGui::SameLine(0.0f, gap);
 
-        if (ImGui::Button("New project"))
+        if (bar_button("##newproject", "New project", new_width))
         {
             back = true;
         }
@@ -1534,86 +1725,196 @@ namespace mind_the_ast::ui
 
         const bool chosen = (tree.Selected() == node);
 
-        if (ImGui::Selectable(id, chosen, ImGuiSelectableFlags_None, ImVec2(0.0f, kRowHeight)))
+        /* The design's measures follow the body font, as the findings table's
+           do, so the row keeps its proportions at every monitor scale. */
+        const float em      = ImGui::GetFontSize() / Window::kBodySize;
+        const float indent  = std::round(kIndent * em);
+        const float chevron = std::round(kChevron * em);
+        const float icon    = std::round(kIconSide * em);
+
+        /* The Selectable claims the row for the click and draws none of it: the
+           highlight below is inset and rounded, as the system's explorer draws
+           one, where Selectable's own is a slab from edge to edge. Double-click
+           is let through so that it opens a folder the first click selected. */
+        ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+        ImGui::PushStyleColor(ImGuiCol_HeaderHovered, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+        ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+
+        const bool pressed = ImGui::Selectable(
+            id, chosen, ImGuiSelectableFlags_AllowDoubleClick, ImVec2(0.0f, tree_row_height()));
+
+        ImGui::PopStyleColor(3);
+
+        const bool   hovered = ImGui::IsItemHovered();
+        const ImVec2 lo      = ImGui::GetItemRectMin();
+        const ImVec2 hi      = ImGui::GetItemRectMax();
+        const float  middle  = std::round((lo.y + hi.y) * 0.5f);
+
+        /* Where this row's own level begins: its chevron, then its icon. */
+        const float level = lo.x + kPanelPad + (static_cast<float>(entry.depth) * indent);
+
+        /* A folder opens and closes from its chevron without the scope moving,
+           as in any file tree. Elsewhere on the row a click selects — which is
+           what scopes the page — and a click on the folder already selected
+           opens or closes it, as it always has. The second click of a
+           double-click opens a folder the first one selected, and does nothing
+           where the first one already toggled it. */
+        const float mouse_x      = ImGui::GetIO().MousePos.x;
+        const bool  over_chevron = entry.directory && hovered && (mouse_x >= (level - 2.0f)) &&
+                                   (mouse_x < (level + chevron + 2.0f));
+
+        if (pressed)
         {
-            /* Click a folder to select it and see its scope; click the selected
-               one again to open or close it. There is no disclosure arrow — the
-               design has none, and one more control in a row of a thousand is
-               a thousand more things to miss. Selecting never fights the reader
-               by collapsing what they were looking at. */
-            if (entry.directory && chosen)
+            const bool second = (ImGui::GetIO().MouseClickedCount[ImGuiMouseButton_Left] == 2);
+
+            if (over_chevron)
             {
                 tree.Toggle(node);
+
+                fresh_select = Tree::kNoNode;
+            }
+            else if (second)
+            {
+                if (fresh_select == node)
+                {
+                    tree.Toggle(node);
+                }
+
+                fresh_select = Tree::kNoNode;
+            }
+            else if (entry.directory && chosen)
+            {
+                tree.Toggle(node);
+
+                fresh_select = Tree::kNoNode;
             }
             else
             {
                 tree.Select(node);
+
+                fresh_select = entry.directory ? node : Tree::kNoNode;
             }
         }
 
-        if (entry.directory && ImGui::IsItemHovered() &&
-            ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+
+        if (chosen || hovered)
         {
-            tree.Toggle(node);
+            const float inset = std::round(4.0f * em);
+
+            draw->AddRectFilled(
+                ImVec2(lo.x + inset, lo.y + 1.0f), ImVec2(hi.x - inset, hi.y - 1.0f),
+                ImGui::GetColorU32(hovered ? ImGuiCol_HeaderHovered : ImGuiCol_Header),
+                ImGui::GetStyle().FrameRounding);
         }
 
-        const ImVec2 lo = ImGui::GetItemRectMin();
-        const ImVec2 hi = ImGui::GetItemRectMax();
+        /* Indentation guides: one hairline per level above this row, under the
+           chevron of the folder that level belongs to. The rows meet with no gap,
+           so a folder's children read as one column hanging off it. */
+        const unsigned int guide   = Palette::Color(Accent::Line, dark);
+        float              guide_x = 0.0f;
 
-        ImDrawList* draw   = ImGui::GetWindowDrawList();
-        const float middle = (lo.y + hi.y) * 0.5f;
-
-        float x = lo.x + kPanelPad + (static_cast<float>(entry.depth) * kIndent);
-
-        /* The icon is drawn rather than typed, for the reason the caption
-           buttons are: the glyph is not in an interface font, and a font that
-           lacks one renders a replacement box. An open folder is drawn open, so
-           the state a reader needs is in the icon they already have. */
-        const unsigned int quiet = Palette::Color(Accent::Idle, dark);
-
-        DrawNodeIcon(draw, ImVec2(x + 8.0f, middle), entry.directory,
-                     entry.directory && entry.open, quiet);
-
-        x += kIcon;
-
-        /* The count first, because it decides how much room the name has. Its
-           width is measured in the font it will be drawn in — measuring in the
-           interface font and drawing in the wider fixed-width one is exactly how
-           the number ended up outside the panel. */
-        const std::string  count  = grouped(entry.findings);
-        const unsigned int accent = (entry.findings == 0U)
-                                        ? Palette::Color(Accent::Ok, dark)
-                                        : Palette::Color(accent_for(entry.worst), dark);
-
-        if (window != nullptr)
+        for (uint32_t above = 0U; above < entry.depth; ++above)
         {
-            ImGui::PushFont(window->FontMono(), Window::kMonoSize);
+            guide_x = std::floor(lo.x + kPanelPad + (static_cast<float>(above) * indent) +
+                                 (chevron * 0.5f)) +
+                      0.5f;
+
+            draw->AddLine(ImVec2(guide_x, lo.y), ImVec2(guide_x, hi.y), guide, 1.0f);
         }
 
-        const ImVec2 measured = ImGui::CalcTextSize(count.c_str());
-        const float  right    = hi.x - kPanelPad;
+        /* The chevron: right when closed, down when open. A folder's state is
+           said where every file tree says it, as well as in the folder's shape. */
+        const unsigned int quiet = ImGui::GetColorU32(ImGuiCol_TextDisabled);
 
-        draw->AddText(ImGui::GetFont(), ImGui::GetFontSize(),
-                      ImVec2(right - measured.x, middle - (measured.y * 0.5f)), accent,
-                      count.c_str());
-
-        if (window != nullptr)
+        if (entry.directory)
         {
-            ImGui::PopFont();
+            const float  half  = std::round(3.5f * em);
+            const ImVec2 point = ImVec2(std::round(level + (chevron * 0.5f)), middle);
+
+            if (entry.open)
+            {
+                draw->PathLineTo(ImVec2(point.x - half, point.y - (half * 0.5f)));
+                draw->PathLineTo(ImVec2(point.x, point.y + (half * 0.5f)));
+                draw->PathLineTo(ImVec2(point.x + half, point.y - (half * 0.5f)));
+            }
+            else
+            {
+                draw->PathLineTo(ImVec2(point.x - (half * 0.5f), point.y - half));
+                draw->PathLineTo(ImVec2(point.x + (half * 0.5f), point.y));
+                draw->PathLineTo(ImVec2(point.x - (half * 0.5f), point.y + half));
+            }
+
+            draw->PathStroke(over_chevron ? ImGui::GetColorU32(ImGuiCol_Text) : quiet,
+                             ImDrawFlags_None, std::max(1.2f, 1.5f * em));
         }
 
-        /* The name, clipped to whatever the count left. A directory reads as
-           structure and a file as the thing to click, so the file is the one
-           drawn in the emphatic colour. */
-        const unsigned int ink = entry.directory ? quiet : ImGui::GetColorU32(ImGuiCol_Text);
+        float x = level + chevron;
 
-        const float limit = right - measured.x - 10.0f;
+        DrawNodeIcon(draw, ImVec2(x + (icon * 0.5f), middle), icon, entry.directory,
+                     entry.directory && entry.open, dark);
+
+        x += icon + std::round(kIconGap * em);
+
+        /* The count, or a quiet check where there is nothing to count. The count
+           is in the interface face a size down and its category's colour eased
+           toward the grey: it still says which category is worst, as the key
+           under the panel says, without shouting it on every row. The check is
+           the Ok accent at half strength — present for a reader looking for the
+           clean files, and nothing to read past for one who is not. */
+        const float right = hi.x - kPanelPad;
+        float       taken = 0.0f;
+
+        if (entry.findings == 0U)
+        {
+            const float tick = std::round(4.0f * em);
+            const float at_x = right - (tick * 2.0f);
+
+            draw->PathLineTo(ImVec2(at_x - tick, middle));
+            draw->PathLineTo(ImVec2(at_x - (tick * 0.35f), middle + (tick * 0.7f)));
+            draw->PathLineTo(ImVec2(at_x + tick, middle - (tick * 0.8f)));
+            draw->PathStroke(Palette::Tint(Accent::Ok, dark, 0.65f), ImDrawFlags_None,
+                             std::max(1.2f, 1.6f * em));
+
+            taken = tick * 3.0f;
+        }
+        else
+        {
+            const std::string  count = grouped(entry.findings);
+            const unsigned int soft =
+                blended(Palette::Color(accent_for(entry.worst), dark), quiet, 0.3f);
+
+            /* Measured in the face it is drawn in: measuring in one face and
+               drawing in a wider one is how the number once ended up outside
+               the panel. */
+            if (window != nullptr)
+            {
+                ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+            }
+
+            const float wide = ImGui::CalcTextSize(count.c_str()).x;
+
+            draw->AddText(ImGui::GetFont(), ImGui::GetFontSize(),
+                          ImVec2(right - wide, std::round(middle - ink_middle())), soft,
+                          count.c_str());
+
+            if (window != nullptr)
+            {
+                ImGui::PopFont();
+            }
+
+            taken = wide;
+        }
+
+        /* The name, clipped to whatever the count left, in the text colour for
+           a folder and a file alike: the icon says which is which. */
+        const float limit = right - taken - 10.0f;
 
         if (limit > x)
         {
             draw->PushClipRect(ImVec2(x, lo.y), ImVec2(limit, hi.y), true);
-            draw->AddText(ImVec2(x, middle - (ImGui::GetTextLineHeight() * 0.5f)), ink,
-                          entry.name.c_str());
+            draw->AddText(ImVec2(x, std::round(middle - ink_middle())),
+                          ImGui::GetColorU32(ImGuiCol_Text), entry.name.c_str());
             draw->PopClipRect();
         }
     }
@@ -1755,17 +2056,25 @@ namespace mind_the_ast::ui
 
             /* Snapped down to a whole number of rows. A panel that ends halfway
                through one reads as a rendering fault rather than as a list that
-               continues, and the height is arithmetic on constants rather than
-               anything measured from what was drawn. */
-            const float spacing = ImGui::GetStyle().ItemSpacing.y;
-            const float step    = kRowHeight + spacing;
+               continues, and the height is arithmetic on the font rather than
+               anything measured from what was drawn. The rows meet with no gap,
+               so the step is the row. */
+            const float step = tree_row_height();
 
             if (rows_height > step)
             {
-                rows_height = (std::floor(rows_height / step) * step) - spacing;
+                rows_height = std::floor(rows_height / step) * step;
             }
 
-            if (ImGui::BeginChild("##rows", ImVec2(0.0f, rows_height), ImGuiChildFlags_None))
+            const bool rows_open =
+                ImGui::BeginChild("##rows", ImVec2(0.0f, rows_height), ImGuiChildFlags_None);
+
+            /* Inside the child and not around it: spacing is read as each item
+               is placed, and the key below the child keeps the page's own. */
+            ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing,
+                                ImVec2(ImGui::GetStyle().ItemSpacing.x, 0.0f));
+
+            if (rows_open)
             {
                 /* Flattened once per frame so that a clipper can run over it:
                    the tree of a large project is thousands of rows, and drawing
@@ -1813,6 +2122,7 @@ namespace mind_the_ast::ui
                 }
             }
 
+            ImGui::PopStyleVar();
             ImGui::EndChild();
 
             /* Pinned to the panel's foot. The rows child above is floored to a
@@ -2137,6 +2447,9 @@ namespace mind_the_ast::ui
         const float line_right =
             ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - kPageMargin;
 
+        /* The row's top, which the chips sit on and the filter box returns to. */
+        const float chips_top = ImGui::GetCursorPosY();
+
         char text[64];
 
         /* The dot carries the category and the words do not. Three coloured
@@ -2192,8 +2505,11 @@ namespace mind_the_ast::ui
         }
         else
         {
+            /* Centred on the chips' words by its ink, as they are; the filter
+               box below goes back to the row's top. */
             ImGui::SameLine(0.0f, 12.0f);
-            ImGui::AlignTextToFramePadding();
+            ImGui::SetCursorPosY(chips_top +
+                                 std::round((ImGui::GetFrameHeight() * 0.5f) - ink_middle()));
             ImGui::TextDisabled("%s of them approved", grouped(deviated).c_str());
         }
 
@@ -2201,6 +2517,7 @@ namespace mind_the_ast::ui
            reported and produces no figure of its own. The counts above stay the
            scope's, so a filter can never make a project look compliant. */
         ImGui::SameLine();
+        ImGui::SetCursorPosY(chips_top);
 
         const float box = std::min(280.0f, line_right - ImGui::GetCursorPosX() - 16.0f);
 
@@ -2442,9 +2759,10 @@ namespace mind_the_ast::ui
                 const ImVec2 at =
                     ImVec2(ImGui::GetCursorScreenPos().x, ImGui::GetCursorScreenPos().y + lift);
 
+                /* On the middle of the identifier's ink, as the chips' dots are,
+                   rather than on its line box, which holds it a pixel high. */
                 ImGui::GetWindowDrawList()->AddCircleFilled(
-                    ImVec2(at.x + 4.0f, at.y + (ImGui::GetTextLineHeight() * 0.5f)), 3.5f,
-                    accent);
+                    ImVec2(at.x + 4.0f, std::round(at.y + ink_middle())), 3.5f, accent);
 
                 ImGui::SetCursorScreenPos(ImVec2(at.x + kRuleLead, at.y));
 
@@ -2795,7 +3113,8 @@ namespace mind_the_ast::ui
         const float where_width = ImGui::CalcTextSize(where).x;
         const float rule_width  = kRuleLead + ImGui::CalcTextSize(finding.rule_id.c_str()).x;
 
-        draw->AddCircleFilled(ImVec2(left + 3.5f, first + (mono_height * 0.5f)), 3.5f, accent);
+        draw->AddCircleFilled(ImVec2(left + 3.5f, std::round(first + ink_middle())), 3.5f,
+                              accent);
 
         draw->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(left + kRuleLead, first),
                       accent, finding.rule_id.c_str());
