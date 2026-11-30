@@ -12,6 +12,7 @@
 * 10.09.2026    Zaikin I.            Draft
 * 10.09.2026    Zaikin I.            Advisory disapplies, Required deviates
 * 11.09.2026    Zaikin I.            The extract can be selected and copied
+* 29.11.2026    Zaikin I.            The deviation record a finding is covered by, shown
 * ****************************************************************************
 */
 
@@ -285,9 +286,33 @@ namespace mind_the_ast::ui
         /**
          * @brief What the report says about a deviation covering this finding.
          * @param report What the run said.
+         * @param full   Set to the full path the sentence names relative, or
+         *               cleared when it names none; may be null.
          * @return The sentence, or empty when there is nothing to say.
          */
-        std::string CoverageLine(const Report& report) const;
+        std::string CoverageLine(const Report& report, std::string* full) const;
+
+        /**
+         * @brief The record a deviated finding was covered by, in the body.
+         *
+         * Approved or proposed as the run read it, who agreed it and when, the
+         * document it is written in, and its rationale and precautions — read
+         * out of that document, which is the only place the approver and the
+         * date are written; the report carries the rationale alone.
+         *
+         * @param report What the run said.
+         * @param dark   Whether the dark theme is active.
+         */
+        void DrawRecord(const Report& report, bool dark);
+
+        /**
+         * @brief A line of text naming a file relative, with the full path on hover.
+         * @param colour Packed colour.
+         * @param text   What the line says.
+         * @param full   The full path; no tooltip when empty.
+         */
+        static void PathLine(unsigned int colour, const std::string& text,
+                             const std::string& full);
 
         /**
          * @brief What deviating from this guideline would and would not do.
@@ -363,18 +388,58 @@ namespace mind_the_ast::ui
          */
         const Record* Existing(const Report& report) const;
 
+        /*
+         *   The record that covered a deviated finding, as this window reads it.
+         *
+         *   Found by the place the analyser gave it — the document and the
+         *   record's number there, from the SARIF suppression's properties —
+         *   and checked against the finding before it is believed: a document
+         *   edited since the run has moved its records, and a number taken on
+         *   trust would show another finding's argument.
+         */
+        struct Applied
+        {
+            const Record* record =
+                nullptr;             ///< As its document holds it now; null when not found.
+            std::string document;    ///< That document's full path, as UTF-8.
+            std::string named;       ///< How the pane names the document.
+            size_t      number = 0U; ///< The record's 1-based place there.
+            std::string missing;     ///< Why it was not found, when it was not.
+        };
+
+        /**
+         * @brief The record covering the shown finding, where it can be read.
+         * @param report What the run said.
+         * @return What was found; `record` is null when nothing was.
+         */
+        Applied Covering(const Report& report) const;
+
+        /**
+         * @brief Read a plan this installation ships, unless it is already read.
+         * @param into   Where to read it.
+         * @param loaded The name `into` was last read for; updated.
+         * @param name   The plan's name, as `--profile=` or `extends` gives it.
+         */
+        static void ReadShipped(Plan& into, std::string& loaded, const std::string& name);
+
     private:                      // State
         Window* window = nullptr; ///< Host window; null until attached.
 
         Extract    extract;    ///< The source around the finding.
         Deviations deviations; ///< The project's own records.
         Plan       plan;       ///< The project's own re-categorization plan.
+        Plan       judged;     ///< The shipped plan the run was judged against, if one was.
+        Plan       inherited;  ///< The shipped plan an inherited record came from.
+
+        std::string judged_name;    ///< What `judged` was read for.
+        std::string inherited_name; ///< What `inherited` was read for.
 
         std::string extending;     ///< What a plan created here should extend.
         bool        wrote = false; ///< Something reached disk; the caller consumes it.
 
         std::string root;               ///< The project root, as UTF-8.
         std::string notice;             ///< What just happened, said in the window.
+        std::string notice_path;        ///< The full path the notice names relative.
         bool        notice_bad = false; ///< Whether that was a refusal.
 
         uint32_t chosen  = kNoFinding; ///< Which finding, or none.
@@ -400,5 +465,6 @@ namespace mind_the_ast::ui
         size_t head_byte   = 0U;    ///< …
         bool   dragging    = false; ///< The button is still down.
         bool   copied      = false; ///< The last copy notice was about the extract.
+        bool   rewind      = false; ///< A finding was just shown; the body starts at its top.
     };
 } // namespace mind_the_ast::ui

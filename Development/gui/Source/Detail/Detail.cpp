@@ -15,6 +15,7 @@
 * 25.09.2026    Zaikin I.            A record anchors its file relative to the project
 * 25.09.2026    Zaikin I.            An edited record keeps its guideline's spelling
 * 25.09.2026    Zaikin I.            A record with no relative form says it holds only here
+* 29.11.2026    Zaikin I.            The covering record shown; paths relative; Copy sized
 * ****************************************************************************
 */
 
@@ -152,6 +153,42 @@ namespace mind_the_ast::ui
         }
 
         /**
+         * @brief Whether a record's guideline names the one a finding reports.
+         *
+         * The rule `Deviations.cpp` applies to its own records, restated for
+         * the records a plan carries: the identifier, or the number a
+         * compliance document uses, matched on a component boundary so that
+         * "Rule 11.4" never matches "Rule 111.4".
+         *
+         * @param written   What the record says.
+         * @param guideline The rule identifier.
+         * @param reference The guideline in full.
+         * @return true when they name the same guideline.
+         */
+        bool names_guideline(const std::string& written, const std::string& guideline,
+                             const std::string& reference)
+        {
+            if (written.empty())
+            {
+                return false;
+            }
+
+            if (written == guideline)
+            {
+                return true;
+            }
+
+            if ((reference.size() <= written.size()) ||
+                (reference.compare(reference.size() - written.size(), written.size(),
+                                   written) != 0))
+            {
+                return false;
+            }
+
+            return reference[reference.size() - written.size() - 1U] == ' ';
+        }
+
+        /**
          * @brief Whether a string holds anything but whitespace.
          * @param text The string.
          * @return true when it does.
@@ -233,6 +270,35 @@ namespace mind_the_ast::ui
     void Detail::Extending(const std::string& plan_name)
     {
         extending = plan_name;
+
+        /* The same name is the plan the run was judged against, when that is
+           one this installation ships, and the records it carries are what a
+           finding the run covered "from the plan" was covered by. Read here,
+           once per run, rather than when a finding is opened. */
+        ReadShipped(judged, judged_name, plan_name);
+    }
+
+    void Detail::ReadShipped(Plan& into, std::string& loaded, const std::string& name)
+    {
+        if (name == loaded)
+        {
+            return;
+        }
+
+        loaded = name;
+
+        if (name.empty())
+        {
+            into.Clear();
+
+            return;
+        }
+
+        /* Resolved exactly as the plan editor resolves a `--profile=` value:
+           beside the analyser first, which is where the analyser itself looks.
+           A path it cannot produce leaves the plan empty, and the pane says the
+           record could not be read rather than inventing one. */
+        into.OpenElsewhere(Plan::Resolve(Platform::FindAnalyser().path.parent_path(), name));
     }
 
     void Detail::Open(const std::string& project_root)
@@ -250,6 +316,7 @@ namespace mind_the_ast::ui
         extract.Clear();
 
         notice.clear();
+        notice_path.clear();
         rationale.clear();
         precautions.clear();
         approver.clear();
@@ -282,8 +349,17 @@ namespace mind_the_ast::ui
         head_byte   = 0U;
         dragging    = false;
         copied      = false;
+        rewind      = true;
 
         notice.clear();
+        notice_path.clear();
+
+        /* A record the project's plan inherited is in the shipped plan it
+           extends, which nothing else here has read. */
+        if (entry.record_source == "inherited")
+        {
+            ReadShipped(inherited, inherited_name, entry.record_plan);
+        }
 
         /* The report's path is usually absolute and occasionally is not: the
            analyser writes the file exactly as the compilation database named it,
@@ -400,6 +476,104 @@ namespace mind_the_ast::ui
                                entry.path, entry.line);
     }
 
+    Detail::Applied Detail::Covering(const Report& report) const
+    {
+        Applied found;
+
+        if (!Active() || (chosen >= report.Findings().size()))
+        {
+            return found;
+        }
+
+        const Finding&    entry     = report.Findings()[chosen];
+        const Guideline*  guideline = report.GuidelineFor(entry);
+        const std::string reference =
+            (guideline != nullptr) ? guideline->reference : std::string();
+
+        /* The document the analyser says the record was written in. A report
+           that does not say is read as the project's own records file, which is
+           the one document this window writes records into. */
+        const std::vector<Record>* held = &deviations.Held();
+
+        if (entry.record_source == "plan")
+        {
+            /* The plan the run was judged against: a shipped one by the name it
+               was given, or else the project's own, which is the plan this
+               window passes by path. */
+            const Plan& source = judged_name.empty() ? plan : judged;
+
+            held           = &source.Carried();
+            found.document = source.Path();
+            found.named    = judged_name.empty() ? Relative(source.Path())
+                                                 : ("the shipped plan '" + judged_name + "'");
+        }
+        else if (entry.record_source == "inherited")
+        {
+            held           = &inherited.Carried();
+            found.document = inherited.Path();
+            found.named    = "the shipped plan '" + entry.record_plan +
+                             "', which the project's plan extends";
+        }
+        else
+        {
+            found.document = deviations.Path();
+            found.named    = Relative(deviations.Path());
+        }
+
+        /* The analyser's own number first, believed only when the record there
+           is about this finding: the same guideline, and anchored to this line
+           or not anchored at all. */
+        const std::string file = Document::Resolved(root, entry.path);
+        const size_t      at   = static_cast<size_t>(entry.record_index);
+
+        if (!entry.record_source.empty() && (at < held->size()))
+        {
+            const Record& candidate = (*held)[at];
+
+            if (names_guideline(candidate.guideline, entry.rule_id, reference) &&
+                (candidate.file.empty() ||
+                 ((candidate.line == entry.line) &&
+                  (Document::Resolved(root, candidate.file) == file))))
+            {
+                found.record = &candidate;
+                found.number = at + 1U;
+
+                return found;
+            }
+        }
+
+        /* The records file was edited after the run and its records moved, or
+           the report did not number them: the record anchored to this line. */
+        if (entry.record_source.empty() || (entry.record_source == "deviations"))
+        {
+            const Record* anchored = Existing(report);
+
+            if (anchored != nullptr)
+            {
+                found.record = anchored;
+                found.number = static_cast<size_t>(anchored - deviations.Held().data()) + 1U;
+
+                return found;
+            }
+        }
+
+        if (found.named.empty())
+        {
+            found.missing = "The plan this run took the record from is not where this "
+                            "installation keeps its plans, so who approved it and when cannot "
+                            "be read here.";
+        }
+        else
+        {
+            found.missing = "No record for this finding is where the run found it in " +
+                            found.named +
+                            ": the document has changed since this run, so who approved it and "
+                            "when cannot be read here.";
+        }
+
+        return found;
+    }
+
     void Detail::DrawLabel(const char* text)
     {
         if (window != nullptr)
@@ -448,6 +622,17 @@ namespace mind_the_ast::ui
             const float footer = ActionsHeight(report, wrap);
 
             ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+
+            /* A finding opens at its top. The body is one child whichever
+               finding it shows, so it kept the last one's scroll, and the next
+               finding opened part-way down -- past what its guideline requires,
+               to the record of the one before. */
+            if (rewind)
+            {
+                ImGui::SetNextWindowScroll(ImVec2(0.0f, 0.0f));
+
+                rewind = false;
+            }
 
             const bool body = ImGui::BeginChild("##body", ImVec2(0.0f, -footer));
 
@@ -687,21 +872,38 @@ namespace mind_the_ast::ui
            half-clipped; here it costs no height at all and sits where a reader
            looking at the extract is already looking. */
         const float label_left = ImGui::GetCursorPosX();
+        const bool  copyable   = extract.Ready() && (window != nullptr);
+
+        /* The label sits on the button's baseline. A button is taller than a
+           line of text by its frame padding, and a label placed beside one
+           without being told so reads that much higher than the button's own. */
+        if (copyable)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+            ImGui::AlignTextToFramePadding();
+            ImGui::PopFont();
+        }
 
         DrawLabel("WHERE");
 
-        if (extract.Ready() && (window != nullptr))
+        if (copyable)
         {
             static const char* const kHint = "drag to select";
+            static const char* const kCopy = "Copy";
 
             ImGui::PushFont(window->FontBody(), Window::kSmallSize);
 
             /* The button as well as the shortcut, and not only for the reader
                who does not know the shortcut: a keystroke is routed through the
                toolkit and can be claimed out from under this screen, where a
-               button cannot. One of the two always works. */
-            const float room = ImGui::CalcTextSize(kHint).x + ImGui::CalcTextSize("Copy").x +
-                               (ImGui::GetStyle().FramePadding.x * 2.0f) + 14.0f;
+               button cannot. One of the two always works.
+
+               An ordinary button with the style's own padding, sized to its
+               label. The small one this was carries no vertical padding and
+               only the horizontal, and its word sat against both ends. */
+            const float button =
+                ImGui::CalcTextSize(kCopy).x + (ImGui::GetStyle().FramePadding.x * 2.0f);
+            const float room = ImGui::CalcTextSize(kHint).x + 10.0f + button;
 
             ImGui::SameLine();
 
@@ -712,7 +914,7 @@ namespace mind_the_ast::ui
                 ImGui::TextDisabled("%s", kHint);
                 ImGui::SameLine(0.0f, 10.0f);
 
-                if (ImGui::SmallButton("Copy"))
+                if (ImGui::Button(kCopy))
                 {
                     Copy(true);
                 }
@@ -731,6 +933,8 @@ namespace mind_the_ast::ui
         ImGui::PopTextWrapPos();
 
         DrawSource(report, dark);
+
+        DrawRecord(report, dark);
 
         ImGui::Unindent(kPad);
         ImGui::Dummy(ImVec2(0.0f, 10.0f));
@@ -870,6 +1074,8 @@ namespace mind_the_ast::ui
                                    : "The extract is on the clipboard.";
         notice_bad = false;
         copied     = true;
+
+        notice_path.clear();
     }
 
     void Detail::DrawSelection(ImDrawList* draw, size_t row, const ImVec2& origin,
@@ -1207,7 +1413,7 @@ namespace mind_the_ast::ui
            text that has finished. */
         float total = ImGui::GetFrameHeightWithSpacing() + (kSectionGap * 2.0f) + 10.0f;
 
-        const std::string state = CoverageLine(report);
+        const std::string state = CoverageLine(report, nullptr);
 
         if (window != nullptr)
         {
@@ -1239,10 +1445,15 @@ namespace mind_the_ast::ui
         return total;
     }
 
-    std::string Detail::CoverageLine(const Report& report) const
+    std::string Detail::CoverageLine(const Report& report, std::string* full) const
     {
         const Finding& entry = report.Findings()[chosen];
         const Moved*   gone  = Withdrawn(report);
+
+        if (full != nullptr)
+        {
+            full->clear();
+        }
 
         /* A withdrawn guideline is not a suppressed finding: the run reported
            this one, so the plan the run used did not carry the entry. Saying
@@ -1257,22 +1468,24 @@ namespace mind_the_ast::ui
 
         const Record* held = Existing(report);
 
-        if (entry.covered == Coverage::Approved)
+        /* A finding a record covered is said about in the record's own card in
+           the body, with the record beside it; saying it here as well spent a
+           line of the footer, which is a line the body is read in. */
+        if (entry.covered != Coverage::None)
         {
-            return "The run read an approved deviation covering this finding. It is still "
-                   "reported and still counted; only the verdict lets it pass.";
-        }
-
-        if (entry.covered == Coverage::Proposed)
-        {
-            return "A deviation record names this finding, and nobody has approved it. An "
-                   "unapproved record is a proposal: the run counted this finding against the "
-                   "plan exactly as if there were none.";
+            return std::string();
         }
 
         if (held != nullptr)
         {
-            return "Recorded in " + deviations.Path() +
+            /* Named relative to the project, as every file on this pane is; the
+               whole path is the line's tooltip. */
+            if (full != nullptr)
+            {
+                *full = deviations.Path();
+            }
+
+            return "Recorded in " + Relative(deviations.Path()) +
                    ", after this run. The next run reads it.";
         }
 
@@ -1383,8 +1596,9 @@ namespace mind_the_ast::ui
             CopyDefectReport(report);
         }
 
-        ImGui::SetItemTooltip("Puts a complete report on the clipboard. mind-the-ast reaches no "
-                              "network, so nothing is sent from here.");
+        ImGui::SetItemTooltip(
+            "Puts a complete report on the clipboard. mind-the-ast reaches no "
+            "network, so nothing is sent from here.");
 
         ImGui::SameLine(0.0f, 10.0f);
 
@@ -1411,14 +1625,15 @@ namespace mind_the_ast::ui
             ImGui::PushFont(window->FontBody(), Window::kSmallSize);
         }
 
-        const std::string state = CoverageLine(report);
+        std::string       state_path;
+        const std::string state = CoverageLine(report, &state_path);
 
         if (!state.empty())
         {
-            accented(Palette::Color((entry.covered == Coverage::Approved) ? Accent::Ok
+            PathLine(Palette::Color((entry.covered == Coverage::Approved) ? Accent::Ok
                                                                           : Accent::Required,
                                     dark),
-                     state.c_str());
+                     state, state_path);
         }
 
         if (NoteBelowActions(report))
@@ -1428,8 +1643,8 @@ namespace mind_the_ast::ui
 
         if (!notice.empty())
         {
-            accented(Palette::Color(notice_bad ? Accent::Mandatory : Accent::Ok, dark),
-                     notice.c_str());
+            PathLine(Palette::Color(notice_bad ? Accent::Mandatory : Accent::Ok, dark), notice,
+                     notice_path);
         }
 
         if (window != nullptr)
@@ -1439,6 +1654,243 @@ namespace mind_the_ast::ui
 
         ImGui::PopTextWrapPos();
         ImGui::Unindent(kPad);
+    }
+
+    void Detail::DrawRecord(const Report& report, bool dark)
+    {
+        const Finding& entry = report.Findings()[chosen];
+
+        if (entry.covered == Coverage::None)
+        {
+            return;
+        }
+
+        const Applied found      = Covering(report);
+        const Record* record     = found.record;
+        const bool    approved   = (entry.covered == Coverage::Approved);
+        const bool    signed_now = (record != nullptr) && has_words(record->approver);
+        const Accent  state      = approved ? Accent::Ok : Accent::Required;
+
+        /* Approved or proposed is the run's answer, from the report, and the
+           chip says it. Who agreed it and when are only in the record, read
+           now — so where the two disagree the record has changed since the run,
+           and that is said rather than shown as if the run had read it. */
+        std::string who;
+        std::string changed;
+        std::string dated;
+
+        if ((record != nullptr) && has_words(record->agreed_on))
+        {
+            dated = Document::DayFirst(record->agreed_on);
+        }
+
+        if (record == nullptr)
+        {
+            who = approved ? "as this run read it" : "nobody has approved it";
+        }
+        else if (approved && signed_now)
+        {
+            who = "by " + record->approver +
+                  (dated.empty() ? ", with no date" : (" on " + dated));
+        }
+        else if (!approved && !signed_now)
+        {
+            who = "nobody has approved it" +
+                  (dated.empty() ? std::string() : (", dated " + dated));
+        }
+        else if (signed_now)
+        {
+            who     = "nobody had approved it when this run read it";
+            changed = "Approved since, by " + record->approver +
+                      (dated.empty() ? std::string() : (" on " + dated)) +
+                      ". The next run reads it as approved.";
+        }
+        else
+        {
+            who = "as this run read it";
+            changed =
+                "The record names no approver now, so the next run counts this finding as "
+                "a proposal.";
+        }
+
+        if ((record != nullptr) && !entry.rationale.empty() &&
+            (record->rationale != entry.rationale))
+        {
+            changed += changed.empty() ? std::string() : std::string(" ");
+            changed +=
+                "Its rationale has been edited since this run; below is the record as it "
+                "stands.";
+        }
+
+        /* What the run did with the finding, which the record does not say. */
+        const char* const consequence =
+            approved
+                ? "The run read it as approved. The finding is still reported and still "
+                  "counted; only the verdict lets it pass."
+                : "An unapproved record is a proposal: the run counted this finding against "
+                  "the plan exactly as if there were none.";
+
+        std::string where;
+
+        if (record != nullptr)
+        {
+            where = found.named + ", record " + std::to_string(found.number);
+
+            if (!record->file.empty())
+            {
+                where += " — anchored to this line";
+            }
+            else if (!record->scope.empty())
+            {
+                where += " — covers " + record->scope;
+            }
+            else
+            {
+                where += " — covers this guideline in every file";
+            }
+        }
+
+        ImGui::Dummy(ImVec2(0.0f, kSectionGap));
+
+        DrawLabel("THE DEVIATION RECORD");
+
+        /* The card's edges, taken before anything is placed in it. */
+        const float  region = ImGui::GetContentRegionAvail().x - kPad;
+        const float  left   = ImGui::GetCursorPosX();
+        const ImVec2 top    = ImGui::GetCursorScreenPos();
+
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+
+        /* The text into the upper channel, and the ground into the lower one
+           once the text has said how tall it is: measuring the card first would
+           be laying it out twice, and the two layouts would drift. */
+        draw->ChannelsSplit(2);
+        draw->ChannelsSetCurrent(1);
+
+        ImGui::SetCursorPosY(ImGui::GetCursorPosY() + kCodePad);
+        ImGui::Indent(kCodePad);
+        ImGui::PushTextWrapPos(left + region - kCodePad);
+
+        const float row_y = ImGui::GetCursorPosY();
+
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+        }
+
+        /* The chip's own padding, as category_chip lays it out. */
+        const float chip = ImGui::GetTextLineHeight() + 8.0f;
+
+        category_chip(approved ? "Approved" : "Proposed", Palette::Color(state, dark),
+                      Palette::Tint(state, dark, kChipAlpha));
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+
+        ImGui::SameLine(0.0f, 10.0f);
+        ImGui::SetCursorPosY(row_y + ((chip - ImGui::GetTextLineHeight()) * 0.5f));
+        ImGui::TextUnformatted(who.c_str());
+
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+        }
+
+        if (record != nullptr)
+        {
+            PathLine(ImGui::GetColorU32(ImGuiCol_TextDisabled), where, found.document);
+        }
+        else
+        {
+            accented(Palette::Color(Accent::Required, dark), found.missing.c_str());
+        }
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+
+        ImGui::Dummy(ImVec2(0.0f, 2.0f));
+
+        /* The record's own words where it was found, and the report's — the
+           justification the run printed — where it was not. */
+        const std::string& why = (record != nullptr) ? record->rationale : entry.rationale;
+
+        DrawLabel("RATIONALE");
+
+        if (has_words(why))
+        {
+            ImGui::TextUnformatted(why.c_str());
+        }
+        else
+        {
+            ImGui::TextDisabled("None is recorded.");
+        }
+
+        if ((record != nullptr) && has_words(record->precautions))
+        {
+            ImGui::Dummy(ImVec2(0.0f, 2.0f));
+
+            DrawLabel("PRECAUTIONS");
+            ImGui::TextUnformatted(record->precautions.c_str());
+        }
+
+        ImGui::Dummy(ImVec2(0.0f, 2.0f));
+
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+        }
+
+        accented(Palette::Color(state, dark), consequence);
+
+        if (!changed.empty())
+        {
+            accented(Palette::Color(Accent::Required, dark), changed.c_str());
+        }
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+
+        ImGui::PopTextWrapPos();
+        ImGui::Unindent(kCodePad);
+
+        const float bottom = ImGui::GetItemRectMax().y + kCodePad;
+
+        draw->ChannelsSetCurrent(0);
+        draw->AddRectFilled(top, ImVec2(top.x + region, bottom),
+                            ImGui::GetColorU32(ImGuiCol_WindowBg), 8.0f);
+        draw->ChannelsMerge();
+
+        /* The ground was painted, not submitted, so the card claims its last
+           strip of padding with an item: a child's extent grows from what is
+           submitted into it, and a scroll range short of the card's bottom
+           would never show it. */
+        ImGui::SetCursorScreenPos(ImVec2(top.x, bottom));
+        ImGui::Dummy(ImVec2(region, 0.0f));
+    }
+
+    void Detail::PathLine(unsigned int colour, const std::string& text, const std::string& full)
+    {
+        accented(colour, text.c_str());
+
+        if (full.empty())
+        {
+            return;
+        }
+
+        /* Forward-slashed, as the relative spelling beside it is: a path put
+           together from a build-time directory and a file name otherwise
+           reads with both separators in it. */
+        std::string whole = full;
+
+        std::replace(whole.begin(), whole.end(), '\\', '/');
+
+        ImGui::SetItemTooltip("%s", whole.c_str());
     }
 
     void Detail::CopyDefectReport(const Report& report)
@@ -1489,6 +1941,8 @@ namespace mind_the_ast::ui
 
         notice     = "A complete report is on the clipboard. Paste it into a bug report.";
         notice_bad = false;
+
+        notice_path.clear();
     }
 
     void Detail::OpenDialog(const Report& report, Decision what)
@@ -1675,11 +2129,12 @@ namespace mind_the_ast::ui
                                   (described != nullptr) ? described->reference : std::string(),
                                   rationale, extending, failure))
                 {
-                    notice     = "Written to " + plan.Path() +
-                                 ". It takes effect on the next run judged against that plan.";
-                    notice_bad = false;
-                    wrote      = true;
-                    dialog     = Decision::None;
+                    notice      = "Written to " + Relative(plan.Path()) +
+                                  ". It takes effect on the next run judged against that plan.";
+                    notice_path = plan.Path();
+                    notice_bad  = false;
+                    wrote       = true;
+                    dialog      = Decision::None;
 
                     ImGui::CloseCurrentPopup();
                 }
@@ -1721,12 +2176,13 @@ namespace mind_the_ast::ui
                 if (deviations.Write(record, reference, failure))
                 {
                     notice =
-                        "Recorded in " + deviations.Path() +
+                        "Recorded in " + Relative(deviations.Path()) +
                         ". It takes effect on the next run — re-analyse to see the verdict "
                         "change.";
-                    notice_bad = false;
-                    wrote      = true;
-                    dialog     = Decision::None;
+                    notice_path = deviations.Path();
+                    notice_bad  = false;
+                    wrote       = true;
+                    dialog      = Decision::None;
 
                     ImGui::CloseCurrentPopup();
                 }
@@ -1764,13 +2220,15 @@ namespace mind_the_ast::ui
 
                 if (gone)
                 {
-                    notice     = withdrawing ? ("The guideline is back in " + plan.Path() +
-                                                ". The next run reports it again.")
-                                             : ("The record is gone from " + deviations.Path() +
-                                                ". The next run counts this finding again.");
-                    notice_bad = false;
-                    wrote      = true;
-                    dialog     = Decision::None;
+                    notice = withdrawing
+                                 ? ("The guideline is back in " + Relative(plan.Path()) +
+                                    ". The next run reports it again.")
+                                 : ("The record is gone from " + Relative(deviations.Path()) +
+                                    ". The next run counts this finding again.");
+                    notice_path = withdrawing ? plan.Path() : deviations.Path();
+                    notice_bad  = false;
+                    wrote       = true;
+                    dialog      = Decision::None;
 
                     ImGui::CloseCurrentPopup();
                 }
