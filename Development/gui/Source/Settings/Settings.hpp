@@ -11,12 +11,14 @@
 * Date        | Author             | Change
 * 12.09.2026    Zaikin I.            Draft
 * 26.09.2026    Zaikin I.            The evidence report: asked for here, and stated
+* 29.11.2026    Zaikin I.            Info: the viewer's build, and the analyser's from --version
 * ****************************************************************************
 */
 
 #pragma once
 
 #include <Analysis.hpp>
+#include <Platform.hpp>
 #include <Window.hpp>
 
 #include <string>
@@ -146,6 +148,26 @@ namespace mind_the_ast::ui
         void DrawExitCodes(bool dark, float wrap);
 
         /**
+         * @brief Info: what each of the two programs says about its own build.
+         *
+         * Two blocks, kept apart because the two executables are built
+         * separately and may differ. The viewer's are the values its own build
+         * generated; the analyser's are read from `mind-the-ast --version`
+         * and never worked out here.
+         *
+         * @param dark Whether the dark theme is active.
+         * @param wrap How wide the section is.
+         */
+        void DrawInfo(bool dark, float wrap);
+
+        /**
+         * @brief The title of one block of Info, and a remark beside it.
+         * @param title Which program.
+         * @param note  Where its facts come from.
+         */
+        void DrawBlockTitle(const char* title, const char* note);
+
+        /**
          * @brief A button carrying the copy glyph and the word.
          *
          * Drawn rather than typed, for the reason the caption buttons and the
@@ -206,6 +228,39 @@ namespace mind_the_ast::ui
         /** @brief Put text on the clipboard and say so. */
         void Copy(const std::string& text, const char* what);
 
+    private: // The analyser's build
+        /*
+         *   What `mind-the-ast --version` says about the build it belongs to.
+         *
+         *   Each field is the rest of the line its prefix opens, exactly as the
+         *   analyser printed it -- the format its global help states. Empty where
+         *   the analyser printed no such line, which an older one does not.
+         */
+        struct AnalyserBuild
+        {
+            std::string version;  ///< "mind-the-ast <version>".
+            std::string clang;    ///< "Clang/LLVM <version>".
+            std::string built;    ///< "Built: <date>", in UTC.
+            std::string commit;   ///< "Commit: <hash>[ (modified)]", or "unknown".
+            std::string platform; ///< "Platform: <system> <architecture>".
+            std::string compiler; ///< "Compiler: <compiler> <version>".
+        };
+
+        /**
+         * @brief Ask the analyser about its build, and collect the answer.
+         *
+         * Called once a frame while the page is drawn. The first call starts
+         * `mind-the-ast --version` with its two streams apart; the rest take
+         * what it wrote until it has exited, and then read it once.
+         */
+        void PumpInfo();
+
+        /** @brief Read the finished `--version`'s standard output into info_build. */
+        void ReadInfo();
+
+        /** @brief Stop a `--version` in flight and forget its answer, to ask again. */
+        void ResetInfo();
+
     private:                      // State
         Window* window = nullptr; ///< Host window; null until attached.
 
@@ -216,5 +271,13 @@ namespace mind_the_ast::ui
         std::string notice; ///< What just happened, said on the page.
 
         bool evidence = false; ///< The evidence report was asked for.
+
+        Process       info_child;         ///< `mind-the-ast --version`, while it runs.
+        Analyser      info_analyser;      ///< The analyser it was asked of.
+        bool          info_asked = false; ///< Whether it was started.
+        bool          info_done  = false; ///< Whether the answer is in.
+        std::string   info_output;        ///< Its standard output, accumulated.
+        std::string   info_problem;       ///< Why it could not be read; empty when it was.
+        AnalyserBuild info_build;         ///< What it said.
     };
 } // namespace mind_the_ast::ui

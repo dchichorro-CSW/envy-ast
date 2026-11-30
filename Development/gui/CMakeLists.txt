@@ -163,6 +163,47 @@ configure_file("${CMAKE_SOURCE_DIR}/Source/Platform/Version.hpp.in"
                "${MIND_THE_AST_UI_GENERATED_DIR}/Version.hpp" @ONLY)
 
 # -----------------------------------------------------------------------------
+# The viewer's own build date and commit, stamped by every build.
+#
+# Its own, and not the analyser's: the two executables are built separately and
+# may differ, and the settings page shows each one's facts apart. A configure-time
+# value would go on naming the day of the last configure through every
+# incremental build after it, so Source/Platform/BuildStamp.cmake runs once here,
+# for the header to exist before anything compiles, and again as a step the
+# executable waits for. It rewrites the header only when the day or the commit
+# has changed, and only Platform_win32.cpp includes it, so that is all it ever
+# recompiles. No git, or no repository, is "unknown", never an error.
+# -----------------------------------------------------------------------------
+find_package(Git QUIET)
+
+set(MIND_THE_AST_UI_STAMP_HEADER "${MIND_THE_AST_UI_GENERATED_DIR}/BuildStamp.hpp")
+set(MIND_THE_AST_UI_STAMP_GIT    "${GIT_EXECUTABLE}")
+set(MIND_THE_AST_UI_STAMP_REPO   "${MIND_THE_AST_REPO_ROOT}")
+include("${CMAKE_SOURCE_DIR}/Source/Platform/BuildStamp.cmake")
+
+add_custom_target(mind_the_ast_ui_build_stamp
+    COMMAND "${CMAKE_COMMAND}"
+            "-DMIND_THE_AST_UI_STAMP_HEADER=${MIND_THE_AST_UI_STAMP_HEADER}"
+            "-DMIND_THE_AST_UI_STAMP_GIT=${MIND_THE_AST_UI_STAMP_GIT}"
+            "-DMIND_THE_AST_UI_STAMP_REPO=${MIND_THE_AST_UI_STAMP_REPO}"
+            -P "${CMAKE_SOURCE_DIR}/Source/Platform/BuildStamp.cmake"
+    BYPRODUCTS "${MIND_THE_AST_UI_STAMP_HEADER}"
+    COMMENT "Stamping mind-the-ast-ui's build date and commit"
+    VERBATIM)
+
+# -----------------------------------------------------------------------------
+# The version resource, which is what Windows shows in the file's properties:
+# description, product, versions, copyright and licence. Generated from
+# Platform/Platform_win32.rc.in with the version read above from the analyser's
+# project() line, so it is never typed a second time, and compiled in on Windows
+# only.
+# -----------------------------------------------------------------------------
+if(WIN32)
+    configure_file("${CMAKE_SOURCE_DIR}/Source/Platform/Platform_win32.rc.in"
+                   "${MIND_THE_AST_UI_GENERATED_DIR}/Platform_win32.rc" @ONLY)
+endif()
+
+# -----------------------------------------------------------------------------
 # GLFW 3.4, vendored and built from source.
 #
 # Four things about this subdirectory, in the order they bite:
@@ -269,9 +310,12 @@ set(MIND_THE_AST_UI_SOURCES
     Source/Detail/Detail.cpp
     Source/Evidence/Evidence.cpp
     Source/Palette/Palette.cpp
-    $<$<PLATFORM_ID:Windows>:Source/Platform/Platform_win32.cpp>)
+    $<$<PLATFORM_ID:Windows>:Source/Platform/Platform_win32.cpp>
+    $<$<PLATFORM_ID:Windows>:${MIND_THE_AST_UI_GENERATED_DIR}/Platform_win32.rc>)
 
 add_executable(mind-the-ast-ui ${MIND_THE_AST_UI_SOURCES} ${MIND_THE_AST_UI_THIRD_PARTY_SOURCES})
+
+add_dependencies(mind-the-ast-ui mind_the_ast_ui_build_stamp)
 
 # Each module directory is on the include path, so headers are referenced by
 # short unqualified names (#include <Window.hpp>) and a file in its own module

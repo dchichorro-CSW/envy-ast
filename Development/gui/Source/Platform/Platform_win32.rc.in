@@ -1,0 +1,54 @@
+/*
+******************************************************************************
+* © Iaroslav Zaikin, 2026
+*
+* Name: Platform_win32.rc.in
+* Description: Template for mind-the-ast-ui.exe's version resource, which
+*              Windows shows in the file's properties.
+*
+* Comment:
+*   This file is not compiled as it stands. CMake fills the version from the
+*   analyser's project() line, the one place it is written, and compiles the
+*   result into the executable on Windows only.
+*
+* ----------------------------------------------------------------------------
+* Change history:
+* Date        | Author             | Change
+* 29.11.2026    Zaikin I.            Draft
+* ****************************************************************************
+*/
+
+/* The values are UTF-8, and rc reads a file in the machine's code page unless told. */
+#pragma code_page(65001)
+
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION    @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+    PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+    FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+    FILEFLAGS      0x0L
+    FILEOS         VOS_NT_WINDOWS32
+    FILETYPE       VFT_APP
+    FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        /* U.S. English, Unicode: the block the Translation below names. */
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "Comments",         "Licensed under the Apache License, Version 2.0 (Apache-2.0)."
+            VALUE "FileDescription",  "mind-the-ast viewer"
+            VALUE "FileVersion",      "@PROJECT_VERSION@"
+            VALUE "InternalName",     "mind-the-ast-ui"
+            VALUE "LegalCopyright",   "© Iaroslav Zaikin, 2026"
+            VALUE "OriginalFilename", "mind-the-ast-ui.exe"
+            VALUE "ProductName",      "mind-the-ast"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

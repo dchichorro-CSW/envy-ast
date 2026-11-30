@@ -11,10 +11,14 @@
 * 07.09.2026    Zaikin I.            Draft
 * 25.09.2026    Zaikin I.            Whether two path components name one entry
 * 26.09.2026    Zaikin I.            A document handed to the system's own viewer
+* 29.11.2026    Zaikin I.            The build's date and commit, from the stamp
 * ****************************************************************************
 */
 
 #include "Platform.hpp"
+
+/* Rewritten by a step of every build; this is the one file that includes it. */
+#include <BuildStamp.hpp>
 
 #include <array>
 #include <atomic>
@@ -154,6 +158,16 @@ namespace mind_the_ast::ui
             return found && !error;
         }
     } // namespace
+
+    const char* build::Date()
+    {
+        return MIND_THE_AST_UI_BUILD_DATE;
+    }
+
+    const char* build::Commit()
+    {
+        return MIND_THE_AST_UI_BUILD_COMMIT;
+    }
 
     std::filesystem::path Platform::ExeDir()
     {

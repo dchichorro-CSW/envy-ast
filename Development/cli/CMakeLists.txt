@@ -297,6 +297,27 @@ set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/pdf/pdf.cpp"
     PROPERTIES INCLUDE_DIRECTORIES "${MIND_THE_AST_PDF_GENERATED_DIR}")
 
 # -----------------------------------------------------------------------------
+# The platform this build targets: a directory name for the ship location below,
+# and a name and an architecture for what `--version` says.
+# -----------------------------------------------------------------------------
+if(WIN32)
+    set(MIND_THE_AST_PLATFORM      "windows")
+    set(MIND_THE_AST_PLATFORM_NAME "Windows")
+elseif(APPLE)
+    set(MIND_THE_AST_PLATFORM      "macos")
+    set(MIND_THE_AST_PLATFORM_NAME "macOS")
+else()
+    set(MIND_THE_AST_PLATFORM      "linux")
+    set(MIND_THE_AST_PLATFORM_NAME "Linux")
+endif()
+
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set(MIND_THE_AST_ARCH_NAME "x64")
+else()
+    set(MIND_THE_AST_ARCH_NAME "x86")
+endif()
+
+# -----------------------------------------------------------------------------
 # The version, stated once.
 #
 # The project() line above is the only place mind-the-ast's version is written, and
@@ -305,7 +326,8 @@ set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/pdf/pdf.cpp"
 # tree that only version.cpp can see: changing the version then rebuilds one
 # translation unit, and nothing else has any business knowing the values except
 # through mind_the_ast::version. The product NAME is the
-# one value the build does not know; it is written once, in version.hpp.in.
+# one value the build does not know; it is written once, in version.hpp.in. The
+# platform and the compiler go into the same header, as CMake detected them.
 # -----------------------------------------------------------------------------
 set(MIND_THE_AST_VERSION_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/version")
 configure_file("${CMAKE_SOURCE_DIR}/Source/version/version.hpp.in"
@@ -313,6 +335,35 @@ configure_file("${CMAKE_SOURCE_DIR}/Source/version/version.hpp.in"
 set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/version/version.cpp"
     PROPERTIES INCLUDE_DIRECTORIES "${MIND_THE_AST_VERSION_GENERATED_DIR}")
 message(STATUS "mind-the-ast: version ${PROJECT_VERSION}, Clang/LLVM ${LLVM_PACKAGE_VERSION}")
+
+# -----------------------------------------------------------------------------
+# The build's date and commit, stamped by every build rather than by the configure.
+#
+# A configure-time value would go on naming the day of the last configure through
+# every incremental build after it. So Source/version/build_stamp.cmake runs once
+# here, for the header to exist before anything compiles, and again as a step that
+# mind_the_ast_core waits for. It rewrites the header only when the day or the
+# commit has changed, so most builds recompile nothing for it; when one has,
+# version.cpp alone recompiles. No git, or no repository, is "unknown", never an
+# error.
+# -----------------------------------------------------------------------------
+find_package(Git QUIET)
+
+set(MIND_THE_AST_STAMP_HEADER "${MIND_THE_AST_VERSION_GENERATED_DIR}/build_stamp.hpp")
+set(MIND_THE_AST_STAMP_GIT    "${GIT_EXECUTABLE}")
+set(MIND_THE_AST_STAMP_REPO   "${MIND_THE_AST_REPO_ROOT}")
+include("${CMAKE_SOURCE_DIR}/Source/version/build_stamp.cmake")
+
+add_custom_target(mind_the_ast_build_stamp
+    COMMAND "${CMAKE_COMMAND}"
+            "-DMIND_THE_AST_STAMP_HEADER=${MIND_THE_AST_STAMP_HEADER}"
+            "-DMIND_THE_AST_STAMP_GIT=${MIND_THE_AST_STAMP_GIT}"
+            "-DMIND_THE_AST_STAMP_REPO=${MIND_THE_AST_STAMP_REPO}"
+            -P "${CMAKE_SOURCE_DIR}/Source/version/build_stamp.cmake"
+    BYPRODUCTS "${MIND_THE_AST_STAMP_HEADER}"
+    COMMENT "Stamping mind-the-ast's build date and commit"
+    VERBATIM)
+add_dependencies(mind_the_ast_core mind_the_ast_build_stamp)
 
 target_compile_options(mind_the_ast_core PRIVATE
     ${MIND_THE_AST_LLVM_DEFINITIONS}
@@ -411,10 +462,23 @@ target_link_libraries(mind_the_ast_core PUBLIC
 # it generates itself. It belongs to the EXECUTABLE, not to mind_the_ast_core: a
 # manifest is a property of a process, and mind_the_ast_core's narrow paths are UTF-8
 # only inside a process that declares it.
+#
+# It also carries a version resource, which is what Windows shows in the file's
+# properties: description, product, versions, copyright and licence. Generated
+# from platform/platform_win32.rc.in, so the version comes from the project() line
+# and is never typed a second time. The resource holds no manifest, so the one
+# above is still the linker's to merge.
 # -----------------------------------------------------------------------------
+set(MIND_THE_AST_PLATFORM_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/platform")
+if(WIN32)
+    configure_file("${CMAKE_SOURCE_DIR}/Source/platform/platform_win32.rc.in"
+                   "${MIND_THE_AST_PLATFORM_GENERATED_DIR}/platform_win32.rc" @ONLY)
+endif()
+
 add_executable(mind-the-ast
     Source/main.cpp
-    $<$<PLATFORM_ID:Windows>:Source/platform/platform_win32.manifest>)
+    $<$<PLATFORM_ID:Windows>:Source/platform/platform_win32.manifest>
+    $<$<PLATFORM_ID:Windows>:${MIND_THE_AST_PLATFORM_GENERATED_DIR}/platform_win32.rc>)
 
 target_link_libraries(mind-the-ast PRIVATE mind_the_ast_core)
 
@@ -422,16 +486,9 @@ target_link_libraries(mind-the-ast PRIVATE mind_the_ast_core)
 # Ship location: the final binary lands in build/<platform>/mind-the-ast.exe, so that
 # `build/` holds the deliverable and nothing else — the CMake tree itself is
 # generated elsewhere (configure with `-B out`). Only mind-the-ast.exe is placed there;
-# the test binary and any .pdb stay in the build tree.
+# the test binary and any .pdb stay in the build tree. MIND_THE_AST_PLATFORM is set
+# above, beside the version.
 # -----------------------------------------------------------------------------
-if(WIN32)
-    set(MIND_THE_AST_PLATFORM "windows")
-elseif(APPLE)
-    set(MIND_THE_AST_PLATFORM "macos")
-else()
-    set(MIND_THE_AST_PLATFORM "linux")
-endif()
-
 set(MIND_THE_AST_SHIP_DIR "${CMAKE_SOURCE_DIR}/build/${MIND_THE_AST_PLATFORM}")
 set_target_properties(mind-the-ast PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY                 "${MIND_THE_AST_SHIP_DIR}"

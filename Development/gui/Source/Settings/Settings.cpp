@@ -13,6 +13,7 @@
 * 25.09.2026    Zaikin I.            The CI step names the database as the run does
 * 26.09.2026    Zaikin I.            The evidence report: asked for here, and stated
 * 18.10.2026    Zaikin I.            The project's name, among what the document was told
+* 29.11.2026    Zaikin I.            Info: the viewer's build, and the analyser's from --version
 * ****************************************************************************
 */
 
@@ -26,6 +27,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <string>
 #include <system_error>
 #include <utility>
 
@@ -185,6 +188,68 @@ namespace mind_the_ast::ui
         {
             return std::vector<std::string>(1U, text);
         }
+
+        /**
+         * @brief One value, or none when there is nothing to say.
+         * @param text What it says; empty draws the row's absent text instead.
+         * @return A list of one, or an empty one.
+         */
+        std::vector<std::string> one_or_none(const std::string& text)
+        {
+            return text.empty() ? std::vector<std::string>() : one(text);
+        }
+
+        /**
+         * @brief Whether a line opens with a prefix, and the rest of it if it does.
+         * @param line   The line.
+         * @param prefix What it must open with.
+         * @param rest   Set to what follows the prefix; untouched otherwise.
+         * @return true when it does.
+         */
+        bool opens_with(const std::string& line, const std::string& prefix, std::string& rest)
+        {
+            if (line.compare(0U, prefix.size(), prefix) != 0)
+            {
+                return false;
+            }
+
+            rest = line.substr(prefix.size());
+
+            return true;
+        }
+
+        /**
+         * @brief Text without the line ends and spaces at its end.
+         * @param text What a child wrote.
+         * @return The same, trimmed at the end.
+         */
+        std::string trimmed(const std::string& text)
+        {
+            const size_t last = text.find_last_not_of(" \t\r\n");
+
+            return (last == std::string::npos) ? std::string() : text.substr(0U, last + 1U);
+        }
+
+        /**
+         * @brief What a commit's value means, where that is not plain from it.
+         * @param commit The value, as a build stamped it.
+         * @return A sentence, or null when the hash says it all.
+         */
+        const char* commit_note(const std::string& commit)
+        {
+            if (commit == "unknown")
+            {
+                return "Built without git, or from outside a repository, so no commit was "
+                       "recorded.";
+            }
+
+            if (commit.find("(modified)") != std::string::npos)
+            {
+                return "Built from this commit with uncommitted changes to tracked files.";
+            }
+
+            return nullptr;
+        }
     } // namespace
 
     void Settings::AttachWindow(Window* host)
@@ -203,6 +268,10 @@ namespace mind_the_ast::ui
         pipeline = Pipeline();
 
         notice.clear();
+
+        /* Asked again the next time the page is drawn: the analyser may have been
+           rebuilt since, and the page states the one this run used. */
+        ResetInfo();
     }
 
     void Settings::Clear()
@@ -214,6 +283,8 @@ namespace mind_the_ast::ui
         notice.clear();
 
         evidence = false;
+
+        ResetInfo();
     }
 
     bool Settings::TakeEvidenceRequest()
@@ -233,6 +304,8 @@ namespace mind_the_ast::ui
         /* The navigation column is the project page's, not this page's: three
            pages share it now, and a column each of them drew for itself would be
            three answers to one question. */
+        PumpInfo();
+
         DrawPage(dark, width, height);
     }
 
@@ -262,6 +335,12 @@ namespace mind_the_ast::ui
             {
                 ImGui::TextDisabled("No run has been read.");
 
+                /* What the two programs are does not depend on a run. */
+                ImGui::Dummy(ImVec2(0.0f, kBlockGap));
+
+                DrawInfo(dark, wrap);
+
+                ImGui::Dummy(ImVec2(0.0f, kPageTop));
                 ImGui::Unindent(kPagePad);
                 ImGui::EndChild();
 
@@ -323,6 +402,10 @@ namespace mind_the_ast::ui
 
             DrawHeading("WHAT THE STEP WILL EXIT WITH", nullptr, wrap, nullptr);
             DrawExitCodes(dark, wrap);
+
+            ImGui::Dummy(ImVec2(0.0f, kBlockGap));
+
+            DrawInfo(dark, wrap);
 
             ImGui::Dummy(ImVec2(0.0f, kPageTop));
             ImGui::Unindent(kPagePad);
@@ -834,6 +917,243 @@ namespace mind_the_ast::ui
         }
 
         ImGui::EndTable();
+    }
+
+    void Settings::DrawInfo(bool dark, float wrap)
+    {
+        DrawHeading(
+            "INFO",
+            "each program states its own build — the two are built apart and may differ", wrap,
+            nullptr);
+
+        /* The viewer: the values its own build generated (Platform/Version.hpp.in,
+           Platform/BuildStamp.cmake), and nothing asked of the analyser. */
+        DrawBlockTitle("Viewer", "mind-the-ast-ui.exe, as its own build recorded it");
+
+        const std::string commit = build::Commit();
+
+        DrawRow(dark, "Version", one(build::version), "", nullptr, wrap);
+        DrawRow(dark, "Build date (UTC)", one(build::Date()), "", nullptr, wrap);
+        DrawRow(dark, "Commit", one(commit), "", commit_note(commit), wrap);
+        DrawRow(dark, "Platform", one(std::string(build::platform) + " " + build::arch), "",
+                nullptr, wrap);
+        DrawRow(dark, "Compiler",
+                one(std::string(build::compiler) + " " + build::compiler_version), "", nullptr,
+                wrap);
+
+        ImGui::Dummy(ImVec2(0.0f, kBlockGap));
+
+        /* The analyser: only what it says of itself. This window links none of it
+           and works none of it out; a line it did not print is said to be missing
+           rather than filled in from the viewer's own, which may differ. */
+        DrawBlockTitle("Analyser", "mind-the-ast.exe, as its own --version reports it");
+
+        std::string where = Platform::ToUtf8(info_analyser.path);
+
+        std::replace(where.begin(), where.end(), '\\', '/');
+
+        const char* origin = nullptr;
+
+        if (info_analyser.origin == AnalyserOrigin::Installed)
+        {
+            origin = "Beside this viewer, where a package puts it.";
+        }
+        else if (info_analyser.origin == AnalyserOrigin::BuildTree)
+        {
+            origin = "Not beside this viewer: the path its build recorded, which only a "
+                     "development tree has.";
+        }
+
+        DrawRow(dark, "Executable", one_or_none(where), "not found", origin, wrap);
+
+        if (!info_done)
+        {
+            DrawRow(dark, "Build", std::vector<std::string>(), "reading…", nullptr, wrap);
+
+            return;
+        }
+
+        if (!info_problem.empty())
+        {
+            DrawRow(dark, "Build", one("could not be read"), "", info_problem.c_str(), wrap);
+
+            return;
+        }
+
+        const char* absent = "not reported by this analyser";
+
+        DrawRow(dark, "Version", one_or_none(info_build.version), absent, nullptr, wrap);
+        DrawRow(dark, "Clang/LLVM", one_or_none(info_build.clang), absent, nullptr, wrap);
+        DrawRow(dark, "Build date (UTC)", one_or_none(info_build.built), absent, nullptr, wrap);
+        DrawRow(dark, "Commit", one_or_none(info_build.commit), absent,
+                commit_note(info_build.commit), wrap);
+        DrawRow(dark, "Platform", one_or_none(info_build.platform), absent, nullptr, wrap);
+        DrawRow(dark, "Compiler", one_or_none(info_build.compiler), absent, nullptr, wrap);
+    }
+
+    void Settings::DrawBlockTitle(const char* title, const char* note)
+    {
+        ImGui::Dummy(ImVec2(0.0f, kRowAir));
+
+        /* One face at one size for the title and its remark: two sizes on one line
+           sit on two baselines (DrawExitCodes). */
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kBodySize);
+        }
+
+        ImGui::TextUnformatted(title);
+
+        if (note != nullptr)
+        {
+            ImGui::SameLine(0.0f, 12.0f);
+            ImGui::TextDisabled("%s", note);
+        }
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+    }
+
+    void Settings::PumpInfo()
+    {
+        std::string problem;
+
+        if (!info_asked)
+        {
+            info_asked    = true;
+            info_analyser = Platform::FindAnalyser();
+
+            if (info_analyser.origin == AnalyserOrigin::Missing)
+            {
+                info_problem = "No mind-the-ast.exe was found, beside this viewer or where its "
+                               "build recorded one, so there is nothing to ask.";
+                info_done    = true;
+
+                return;
+            }
+
+            /* Separate: its standard output is what is read, and a warning the
+               analyser writes to standard error -- an incomplete installation, a
+               path it would rather not meet -- must not be read as a line of it. */
+            if (!info_child.Start(info_analyser.path, { "--version" }, std::filesystem::path(),
+                                  problem, Process::Streams::Separate))
+            {
+                info_problem = "mind-the-ast --version could not be started: " + problem;
+                info_done    = true;
+            }
+
+            return;
+        }
+
+        if (info_done)
+        {
+            return;
+        }
+
+        info_output += info_child.TakeOutput();
+
+        if (info_child.Running())
+        {
+            return;
+        }
+
+        /* Once more after it stopped, for what was still in the pipe when the
+           reader saw the end (Survey::Pump). */
+        info_output += info_child.TakeOutput();
+        info_done = true;
+
+        const int32_t code = info_child.ExitCode();
+
+        if (code != 0)
+        {
+            const std::string said = trimmed(info_child.TakeDiagnostics());
+
+            info_problem = "mind-the-ast --version exited with code " + std::to_string(code) +
+                           (said.empty() ? std::string(".") : (": " + said));
+
+            return;
+        }
+
+        ReadInfo();
+    }
+
+    void Settings::ReadInfo()
+    {
+        /* The format the analyser's global help states: its first line names the
+           product and its version, one fact a line follows, and the first empty
+           line ends them. Read by prefix and not by position, so a fact the
+           analyser adds later is passed over rather than misread. */
+        const std::string product = std::string(build::analyser) + " ";
+
+        std::string line;
+        std::string rest;
+        size_t      at  = 0U;
+        size_t      end = 0U;
+
+        while (at < info_output.size())
+        {
+            end  = info_output.find('\n', at);
+            line = info_output.substr(at, (end == std::string::npos) ? std::string::npos
+                                                                     : (end - at));
+            at   = (end == std::string::npos) ? info_output.size() : (end + 1U);
+
+            if (!line.empty() && (line.back() == '\r'))
+            {
+                line.pop_back();
+            }
+
+            if (line.empty())
+            {
+                break;
+            }
+
+            if (opens_with(line, product, rest))
+            {
+                info_build.version = rest;
+            }
+            else if (opens_with(line, "Clang/LLVM ", rest))
+            {
+                info_build.clang = rest;
+            }
+            else if (opens_with(line, "Built: ", rest))
+            {
+                info_build.built = rest;
+            }
+            else if (opens_with(line, "Commit: ", rest))
+            {
+                info_build.commit = rest;
+            }
+            else if (opens_with(line, "Platform: ", rest))
+            {
+                info_build.platform = rest;
+            }
+            else if (opens_with(line, "Compiler: ", rest))
+            {
+                info_build.compiler = rest;
+            }
+        }
+
+        if (info_build.version.empty())
+        {
+            info_problem = "What mind-the-ast --version printed does not open with \"" +
+                           product + "<version>\", so none of it was taken for this build's.";
+            info_build   = AnalyserBuild();
+        }
+    }
+
+    void Settings::ResetInfo()
+    {
+        info_child.Stop();
+
+        info_analyser = Analyser();
+        info_asked    = false;
+        info_done     = false;
+        info_build    = AnalyserBuild();
+
+        info_output.clear();
+        info_problem.clear();
     }
 
     std::string Settings::Where(const std::filesystem::path& path) const

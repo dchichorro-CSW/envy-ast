@@ -3,8 +3,8 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: version.hpp
-* Description: The product name, its version and the Clang/LLVM version, each
-*              stated once.
+* Description: The product name, its version, the Clang/LLVM version and what
+*              this build is, each stated once.
 *
 * Comment: Every output that names a version -- `--version`, the SARIF driver,
 *          the HTML footer and the evidence -- asks here, and here answers from
@@ -37,5 +37,31 @@ namespace mind_the_ast
          * @return The package version find_package(Clang) reported.
          */
         std::string clang();
+
+        /**
+         * @brief  The day this build was made.
+         * @return The date in UTC as YYYY-MM-DD, stamped by a step of every build.
+         */
+        std::string built();
+
+        /**
+         * @brief  The commit this build was made from.
+         * @return Its abbreviated hash, followed by " (modified)" when a tracked
+         *         file differed from it; "unknown" when the build had no git or no
+         *         repository.
+         */
+        std::string commit();
+
+        /**
+         * @brief  The system and architecture this build runs on.
+         * @return For example "Windows x64".
+         */
+        std::string platform();
+
+        /**
+         * @brief  The compiler this build was made with.
+         * @return Its CMake identifier and version, for example "MSVC 19.44.35217.0".
+         */
+        std::string compiler();
     } // namespace version
 } // namespace mind_the_ast
