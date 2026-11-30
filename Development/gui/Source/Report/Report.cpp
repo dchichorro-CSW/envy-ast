@@ -13,6 +13,7 @@
 * Date        | Author             | Change
 * 08.09.2026    Zaikin I.            Draft
 * 10.09.2026    Zaikin I.            A proposed deviation told apart from an approved one
+* 29.11.2026    Zaikin I.            Which record a suppression is, read from its properties
 * ****************************************************************************
 */
 
@@ -101,11 +102,19 @@ namespace mind_the_ast::ui
             PhysicalLocation physicalLocation;
         };
 
+        struct SuppressionProperties
+        {
+            std::string source;
+            uint32_t    index = 0U;
+            std::string plan;
+        };
+
         struct Suppression
         {
-            std::string kind;
-            std::string status;
-            std::string justification;
+            std::string           kind;
+            std::string           status;
+            std::string           justification;
+            SuppressionProperties properties;
         };
 
         struct Result
@@ -347,6 +356,14 @@ namespace mind_the_ast::ui
                 finding.covered =
                     (record.status == "accepted") ? Coverage::Approved : Coverage::Proposed;
                 finding.rationale = record.justification;
+
+                /* Which record it was, as the analyser numbered it: the
+                   document it was written in and its place there. Absent from a
+                   report written before the analyser said so, which leaves the
+                   source empty and the record to be looked for by its anchor. */
+                finding.record_source = record.properties.source;
+                finding.record_index  = record.properties.index;
+                finding.record_plan   = record.properties.plan;
             }
 
             if (!result.locations.empty())

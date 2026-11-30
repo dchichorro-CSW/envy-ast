@@ -12,6 +12,7 @@
 * 26.09.2026    Zaikin I.            Draft
 * 26.09.2026    Zaikin I.            No run while the last document cannot be deleted
 * 18.10.2026    Zaikin I.            The project's name, asked for like the rest
+* 29.11.2026    Zaikin I.            The answer redrawn: its state, what the run wrote, actions
 * ****************************************************************************
 */
 
@@ -21,6 +22,7 @@
 #include <Palette.hpp>
 #include <Window.hpp>
 
+#include <cstdint>
 #include <filesystem>
 #include <string>
 
@@ -107,6 +109,56 @@ namespace mind_the_ast::ui
          */
         bool OpenDocument();
 
+        /**
+         * @brief Hand a file or a folder to the system, and say how that went.
+         * @param path   What to open.
+         * @param what   What it is, for the sentence if it fails.
+         * @return true when the system took it.
+         */
+        bool OpenPath(const std::filesystem::path& path, const char* what);
+
+        /**
+         * @brief Read what the evidence document says about itself.
+         *
+         * Its identity, whether the run completed, the verdict and how many
+         * deviation records it read — each a field the analyser wrote, read
+         * and never worked out here. Anything that cannot be read is left out
+         * of the answer rather than guessed at.
+         *
+         * @param file The evidence JSON.
+         */
+        void ReadSummary(const std::filesystem::path& file);
+
+        /**
+         * @brief A file as the answer names it: relative to the project.
+         * @param path The file.
+         * @return The relative spelling, or the whole path where the file is
+         *         not under the project.
+         */
+        std::string Near(const std::filesystem::path& path) const;
+
+        /**
+         * @brief The answer's heading: a mark in the state's colour, and the headline.
+         * @param dark   Whether the dark theme is active.
+         * @param window Host window, for the faces and the scale; may be null.
+         * @param wrap   Where its prose wraps.
+         */
+        void DrawHeading(bool dark, Window* window, float wrap);
+
+        /**
+         * @brief What the run wrote, one labelled line each.
+         * @param window Host window, for the faces; may be null.
+         * @param wrap   Where a value wraps.
+         */
+        void DrawFacts(Window* window, float wrap);
+
+        /**
+         * @brief The row of actions under the answer.
+         * @param dark   Whether the dark theme is active.
+         * @param window Host window, for the scale; may be null.
+         */
+        void DrawActions(bool dark, Window* window);
+
     private:                  // The question
         bool asking  = false; ///< The dialog that asks is open.
         bool imports = false; ///< The run was taken in as a .sln or .vcxproj.
@@ -122,12 +174,24 @@ namespace mind_the_ast::ui
         bool exists  = false; ///< A document was written.
 
         Accent      accent = Accent::Idle; ///< How the headline is coloured.
-        std::string headline;              ///< What happened, in one sentence.
-        std::string detail;                ///< What the reader can do about it.
+        std::string headline;              ///< What happened, in a few words.
+        std::string detail;                ///< What it means, and what the reader can do.
         std::string opened;                ///< Whether the viewer took it, said.
+        bool        opened_bad = false;    ///< Whether that was a refusal.
 
+        std::string           root;     ///< The project root, as UTF-8, for naming files.
         std::filesystem::path document; ///< Where the PDF is, when it is.
+        std::filesystem::path data;     ///< Where its JSON twin is, when it is.
         std::filesystem::path log;      ///< Where the analyser's own words are.
         std::filesystem::path blocking; ///< The earlier document nobody could delete.
+
+        EvidenceIssue issued;               ///< What the run was told to state.
+        bool          summary_read = false; ///< Whether the evidence JSON was read.
+        std::string   document_id;          ///< The identity the document carries.
+        bool          complete  = false;    ///< Whether it says the run completed.
+        bool          satisfies = false;    ///< Whether it says the plan is satisfied.
+        uint32_t      records   = 0U;       ///< Deviation records the run read.
+        uint32_t      approved  = 0U;       ///< Of those, how many are approved.
+        uint32_t      proposed  = 0U;       ///< And how many are proposals.
     };
 } // namespace mind_the_ast::ui

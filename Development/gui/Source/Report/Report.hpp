@@ -10,6 +10,7 @@
 * Date        | Author             | Change
 * 08.09.2026    Zaikin I.            Draft
 * 10.09.2026    Zaikin I.            A proposed deviation told apart from an approved one
+* 29.11.2026    Zaikin I.            Which record a suppression is, read from its properties
 * ****************************************************************************
 */
 
@@ -85,6 +86,13 @@ namespace mind_the_ast::ui
         Category    category = Category::Unknown; ///< Copied from the descriptor, for sorting.
         Coverage    covered  = Coverage::None;    ///< How far a deviation record has got.
         std::string rationale; ///< The record's justification, when it carries one.
+
+        /* Which record covered it, as the analyser numbered it: "deviations",
+           "plan" or "inherited", and the record's 0-based place in that
+           document. Empty when the report does not say. */
+        std::string record_source;     ///< The document the record was written in.
+        uint32_t    record_index = 0U; ///< Its place there.
+        std::string record_plan;       ///< The shipped plan an inherited record came from.
 
         /** @brief No descriptor was found for this finding's rule. */
         static constexpr uint32_t kNoGuideline = 0xFFFFFFFFU;

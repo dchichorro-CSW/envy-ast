@@ -11,6 +11,7 @@
 * 26.09.2026    Zaikin I.            Draft
 * 26.09.2026    Zaikin I.            No run while the last document cannot be deleted
 * 18.10.2026    Zaikin I.            The project's name, asked for like the rest
+* 29.11.2026    Zaikin I.            The answer redrawn: its state, what the run wrote, actions
 * ****************************************************************************
 */
 
@@ -18,28 +19,81 @@
 #include <Document.hpp>
 #include <Platform.hpp>
 
+#include <glaze/glaze.hpp>
 #include <imgui.h>
 #include <misc/cpp/imgui_stdlib.h>
 
 #include <algorithm>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <system_error>
+#include <vector>
 
 namespace mind_the_ast::ui
 {
+    /*
+     *   The few fields of `mind-the-ast-evidence.json` the answer states, as they
+     *   are on the wire; everything else in the document is skipped.
+     *
+     *   NOT inside an anonymous namespace, for the reason `Report.cpp` gives
+     *   for its own: glaze reflects a structure's field names through a
+     *   variable template, and a type with internal linkage cannot name one.
+     */
+    namespace evidence_wire
+    {
+        struct Verdict
+        {
+            bool    satisfies_plan = false;
+            int32_t exit_code      = 0;
+        };
+
+        struct Counts
+        {
+            uint32_t approved = 0U;
+            uint32_t proposed = 0U;
+            uint32_t total    = 0U;
+        };
+
+        struct RecordsStatement
+        {
+            Counts total;
+        };
+
+        struct Summary
+        {
+            std::string      document_id;
+            bool             complete = false;
+            Verdict          verdict;
+            RecordsStatement records_statement;
+        };
+    } // namespace evidence_wire
+
     namespace
     {
+        /** @brief Ignore every key the answer does not state. */
+        constexpr glz::opts kLenient{ .error_on_unknown_keys = false };
+
+        /*
+         *   One line of the answer: what it is, what it says, and the whole path
+         *   behind a file it names relative.
+         */
+        struct Fact
+        {
+            const char* label = "";   ///< What the line is, in capitals.
+            std::string value;        ///< What it says.
+            std::string full;         ///< The whole path, for the tooltip; may be empty.
+            bool        mono = false; ///< Drawn in the fixed-width face.
+        };
+
         /** @brief Width of the asking dialog, in unscaled pixels. */
         constexpr float kAskWidth = 720.0f;
 
         /** @brief Tallest it is drawn, in unscaled pixels. */
         constexpr float kAskHeight = 600.0f;
 
-        /** @brief Width of the answering dialog. */
+        /** @brief Width of the answering dialog, in unscaled pixels; its height fits it. */
         constexpr float kAnswerWidth = 600.0f;
-
-        /** @brief Tallest it is drawn. */
-        constexpr float kAnswerHeight = 330.0f;
 
         /** @brief Width of a short field: the date and the issue number. */
         constexpr float kShortField = 160.0f;
@@ -212,6 +266,7 @@ namespace mind_the_ast::ui
         showing = false;
         imports = (run.input == Input::Solution) || (run.input == Input::VcxProject);
         subject = Platform::ToUtf8(run.subject.filename());
+        root    = Platform::ToUtf8(run.root);
     }
 
     bool Evidence::DrawAsk(bool dark, Window* window, const Analysis& run, EvidenceIssue& issue)
@@ -239,7 +294,8 @@ namespace mind_the_ast::ui
             "The analyser runs this project again, configured as the run on screen was and "
             "reading the deviation records the project holds now, and writes the compliance "
             "evidence beside its reports: mind-the-ast-evidence.pdf, the "
-            "document for signature, and mind-the-ast-evidence.json. It is a new run, not an export "
+            "document for signature, and mind-the-ast-evidence.json. It is a new run, not an "
+            "export "
             "of this one — the page is reloaded from what it writes, so the figures on "
             "screen are the ones the document states.");
         ImGui::PopTextWrapPos();
@@ -354,7 +410,8 @@ namespace mind_the_ast::ui
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Required, dark));
             ImGui::TextWrapped(
                 "%s was taken in as a Visual Studio file, so the compilation database this "
-                "document identifies is one this window generated, in .mind-the-ast/ui/. A pipeline "
+                "document identifies is one this window generated, in .mind-the-ast/ui/. A "
+                "pipeline "
                 "reproduces the document only from a compilation database written by "
                 "'mind-the-ast import' and committed with the project.",
                 subject.c_str());
@@ -435,87 +492,169 @@ namespace mind_the_ast::ui
         return accepted;
     }
 
-    bool Evidence::OpenDocument()
+    bool Evidence::OpenPath(const std::filesystem::path& path, const char* what)
     {
         std::string problem;
 
-        if (Platform::OpenWithSystem(document, problem))
+        if (Platform::OpenWithSystem(path, problem))
         {
-            opened = "It has been handed to this computer's PDF viewer.";
-
             return true;
         }
 
-        opened = "It could not be opened from here: " + problem + ". It is at the path below.";
+        opened     = std::string(what) + " could not be opened from here: " + problem + ".";
+        opened_bad = true;
 
         return false;
     }
 
+    bool Evidence::OpenDocument()
+    {
+        if (OpenPath(document, "It"))
+        {
+            opened     = "Handed to this computer's PDF viewer.";
+            opened_bad = false;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    std::string Evidence::Near(const std::filesystem::path& path) const
+    {
+        const std::string whole = shown(path);
+        const std::string near  = Document::Relative(root, whole);
+
+        /* Relative where the file is under the project, which is where a run
+           writes it; a report directory that had to fall back to somewhere
+           else is named whole, since a chain of `..` names nothing a reader
+           recognises. */
+        if (near.empty() || (near.rfind("..", 0U) == 0U))
+        {
+            return whole;
+        }
+
+        return near;
+    }
+
+    void Evidence::ReadSummary(const std::filesystem::path& file)
+    {
+        summary_read = false;
+        document_id.clear();
+
+        std::ifstream stream(file, std::ios::binary);
+
+        if (!stream.is_open())
+        {
+            return;
+        }
+
+        const std::string buffer((std::istreambuf_iterator<char>(stream)),
+                                 std::istreambuf_iterator<char>());
+
+        evidence_wire::Summary summary;
+
+        if (glz::read<kLenient>(summary, buffer))
+        {
+            return;
+        }
+
+        summary_read = true;
+        document_id  = summary.document_id;
+        complete     = summary.complete;
+        satisfies    = summary.verdict.satisfies_plan;
+        records      = summary.records_statement.total.total;
+        approved     = summary.records_statement.total.approved;
+        proposed     = summary.records_statement.total.proposed;
+    }
+
     void Evidence::Finished(const Analysis& run)
     {
-        asking  = false;
-        showing = true;
-        exists  = false;
+        asking     = false;
+        showing    = true;
+        exists     = false;
+        opened_bad = false;
 
         headline.clear();
         detail.clear();
         opened.clear();
 
         document.clear();
+        data.clear();
         log.clear();
         blocking.clear();
 
+        root         = Platform::ToUtf8(run.ProjectRoot());
+        issued       = run.Configured().issue;
+        summary_read = false;
+
+        std::error_code error;
+
         if (!run.ReportDir().empty())
         {
-            std::error_code error;
-
             document = run.ReportDir() / Analysis::kEvidencePdfName;
+            data     = run.ReportDir() / Analysis::kEvidenceJsonName;
             log      = run.ReportDir() / "last-run.log";
             exists   = std::filesystem::is_regular_file(document, error) && !error;
+
+            if (!std::filesystem::is_regular_file(log, error) || error)
+            {
+                log.clear();
+            }
         }
 
         if (run.State() == RunState::Failed)
         {
             accent   = Accent::Mandatory;
-            headline = "The analyser could not be started, so no document exists.";
-            detail   = run.Problem();
-            exists   = false;
+            headline = "No evidence report";
+            detail =
+                "The analyser could not be started, so no document exists. " + run.Problem();
+            exists = false;
 
             return;
         }
 
         const int32_t code = run.ExitCode();
 
-        if (((code == 0) || (code == 1)) && exists)
+        if (((code == 0) || (code == 1) || (code == 3)) && exists)
         {
-            /* The verdict is not restated here: it is the project bar's, in its
-               own colour, and the document states it in its own words. */
-            accent   = Accent::Ok;
-            headline = "The evidence document is written, and the page behind this is the run "
-                       "it states.";
+            if (std::filesystem::is_regular_file(data, error) && !error)
+            {
+                ReadSummary(data);
+            }
+            else
+            {
+                data.clear();
+            }
+
+            if (code == 3)
+            {
+                /* The analyser writes an incomplete run's evidence on purpose
+                   (decision 4 of the plan), marked as having no verdict. */
+                accent   = Accent::Required;
+                headline = "Written for a run that did not complete";
+                detail   = "The document says so and carries no verdict. Some of the project "
+                           "was not analysed; the page behind this says how much, in the "
+                           "analyser's own words.";
+            }
+            else
+            {
+                accent   = Accent::Ok;
+                headline = "The evidence report is written";
+                detail   = "The page behind this is the run the document states: it was "
+                           "re-read from what this run wrote.";
+            }
 
             OpenDocument();
 
             return;
         }
 
-        if ((code == 3) && exists)
-        {
-            /* The analyser writes an incomplete run's evidence on purpose
-               (decision 4 of the plan), marked as having no verdict. */
-            accent   = Accent::Required;
-            headline = "The run did not complete. The document it wrote says so, and carries "
-                       "no verdict.";
-            detail   = "Some of the project was not analysed. The page behind this says how "
-                       "much, in the analyser's own words.";
+        accent   = Accent::Mandatory;
+        headline = "No evidence report";
+        exists   = false;
 
-            OpenDocument();
-
-            return;
-        }
-
-        accent = Accent::Mandatory;
-        exists = false;
+        data.clear();
 
         switch (code)
         {
@@ -523,46 +662,366 @@ namespace mind_the_ast::ui
         case 1:
             /* Not expected: the analyser writes both evidence files or neither
                and exits 3 when it cannot. Said as it stands rather than guessed at. */
-            headline = "The run finished, but wrote no evidence document.";
+            detail = "The run finished, but wrote no evidence document.";
             break;
 
         case 2:
-            headline = "The analyser refused the command as a usage error, and no document "
-                       "exists.";
+            detail = "The analyser refused the command as a usage error, and no document "
+                     "exists.";
             break;
 
         case 3:
-            headline = "The run did not complete — it failed, or it was stopped — and no "
-                       "document exists.";
+            detail = "The run did not complete — it failed, or it was stopped — and no "
+                     "document exists.";
             break;
 
         default:
-            headline = "The analyser did not return one of its own exit codes (it exited " +
-                       std::to_string(static_cast<int>(code)) + "), and no document exists.";
+            detail = "The analyser did not return one of its own exit codes (it exited " +
+                     std::to_string(static_cast<int>(code)) + "), and no document exists.";
             break;
         }
 
-        detail = "What the analyser said is in last-run.log, at the path below.";
+        if (!log.empty())
+        {
+            detail += " What the analyser said is in its log.";
+        }
     }
 
     void Evidence::Refused(const std::filesystem::path& survivor)
     {
-        asking  = false;
-        showing = true;
-        exists  = false;
+        asking     = false;
+        showing    = true;
+        exists     = false;
+        opened_bad = false;
 
-        accent   = Accent::Mandatory;
-        headline = "No run was started: the last evidence document could not be deleted.";
-        detail   = "It is most likely open in another program — a PDF viewer holds the file "
-                   "while it shows it. Close it there and produce the report again. A run "
-                   "started beside it could not replace it, and would leave the earlier "
-                   "issue where this one's belongs. The page behind this is unchanged.";
+        accent   = Accent::Required;
+        headline = "No run was started";
+        detail   = "The last evidence document could not be deleted. It is most likely open in "
+                   "another program — a PDF viewer holds the file while it shows it. Close it "
+                   "there and produce the report again: a run started beside it could not "
+                   "replace it, and would leave the earlier issue where this one's belongs. "
+                   "The page behind this is unchanged.";
 
         opened.clear();
         document.clear();
+        data.clear();
         log.clear();
 
-        blocking = survivor;
+        summary_read = false;
+        blocking     = survivor;
+    }
+
+    void Evidence::DrawHeading(bool dark, Window* window, float wrap)
+    {
+        const float scale  = (window != nullptr) ? window->Scale() : 1.0f;
+        const float radius = 17.0f * scale;
+        const float gap    = 14.0f * scale;
+
+        const unsigned int ink = Palette::Color(accent, dark);
+
+        const ImVec2 corner = ImGui::GetCursorScreenPos();
+        const float  head_y = ImGui::GetCursorPosY();
+        const ImVec2 middle(corner.x + radius, corner.y + radius);
+
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+
+        /* The state is the mark's shape as well as its colour: a tick, an
+           exclamation, a cross. Drawn rather than taken from the icon face,
+           which is not on every machine, and in the palette's own words for
+           done, warned and failed. */
+        draw->AddCircleFilled(middle, radius, Palette::Tint(accent, dark, 0.16f));
+
+        const float stroke = 2.2f * scale;
+        const float u      = radius / 17.0f;
+
+        if (accent == Accent::Ok)
+        {
+            const ImVec2 tick[3] = { ImVec2(middle.x - (7.0f * u), middle.y + (0.5f * u)),
+                                     ImVec2(middle.x - (2.0f * u), middle.y + (5.5f * u)),
+                                     ImVec2(middle.x + (7.5f * u), middle.y - (5.0f * u)) };
+
+            draw->AddPolyline(tick, 3, ink, ImDrawFlags_None, stroke);
+        }
+        else if (accent == Accent::Required)
+        {
+            draw->AddLine(ImVec2(middle.x, middle.y - (8.0f * u)),
+                          ImVec2(middle.x, middle.y + (2.5f * u)), ink, stroke);
+            draw->AddCircleFilled(ImVec2(middle.x, middle.y + (7.0f * u)), 1.6f * scale, ink);
+        }
+        else
+        {
+            draw->AddLine(ImVec2(middle.x - (6.0f * u), middle.y - (6.0f * u)),
+                          ImVec2(middle.x + (6.0f * u), middle.y + (6.0f * u)), ink, stroke);
+            draw->AddLine(ImVec2(middle.x - (6.0f * u), middle.y + (6.0f * u)),
+                          ImVec2(middle.x + (6.0f * u), middle.y - (6.0f * u)), ink, stroke);
+        }
+
+        const float indent = (radius * 2.0f) + gap;
+
+        ImGui::Indent(indent);
+
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontHead(), Window::kBodySize + 4.0f);
+        }
+
+        /* The headline on the mark's middle when it is one line, which it is
+           whenever the detail under it is the part that runs long. */
+        const float line = ImGui::GetTextLineHeight();
+
+        ImGui::SetCursorPosY(head_y + std::max(0.0f, radius - (line * 0.5f) - (6.0f * scale)));
+        ImGui::PushTextWrapPos(wrap);
+        accented(ink, headline.c_str());
+        ImGui::PopTextWrapPos();
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+
+        if (!detail.empty())
+        {
+            ImGui::PushTextWrapPos(wrap);
+            ImGui::TextDisabled("%s", detail.c_str());
+            ImGui::PopTextWrapPos();
+        }
+
+        ImGui::Unindent(indent);
+
+        /* The mark was painted, not submitted, so its height is claimed for
+           it where the text beside it is shorter. */
+        const float under = head_y + (radius * 2.0f);
+
+        if (ImGui::GetCursorPosY() < under)
+        {
+            ImGui::Dummy(ImVec2(1.0f, under - ImGui::GetCursorPosY()));
+        }
+    }
+
+    void Evidence::DrawFacts(Window* window, float wrap)
+    {
+        /* Each line says something the run wrote or was told, and nothing
+           this window worked out: the files by their names, the four
+           statements as they were passed, and the document's own answers. */
+        std::vector<Fact> facts;
+
+        if (exists)
+        {
+            facts.push_back({ "DOCUMENT", Near(document), shown(document), true });
+
+            if (!data.empty())
+            {
+                facts.push_back({ "DATA", Near(data), shown(data), true });
+            }
+
+            if (summary_read && !document_id.empty())
+            {
+                facts.push_back({ "IDENTITY", document_id, std::string(), true });
+            }
+
+            facts.push_back(
+                { "ISSUE",
+                  issued.date + ", issue " +
+                      (issued.number.empty() ? std::string("not stated") : issued.number),
+                  std::string(), false });
+
+            facts.push_back(
+                { "PROJECT",
+                  (issued.project.empty() ? std::string("not stated") : issued.project) +
+                      ", revision " +
+                      (issued.revision.empty() ? std::string("not stated") : issued.revision),
+                  std::string(), false });
+
+            if (summary_read)
+            {
+                facts.push_back({ "VERDICT",
+                                  !complete   ? "none — the run did not complete"
+                                  : satisfies ? "satisfies the plan"
+                                              : "does not satisfy the plan",
+                                  std::string(), false });
+
+                facts.push_back({ "RECORDS",
+                                  (records == 0U) ? std::string("none read")
+                                                  : (std::to_string(records) + " read — " +
+                                                     std::to_string(approved) + " approved, " +
+                                                     std::to_string(proposed) + " proposed"),
+                                  std::string(), false });
+            }
+        }
+        else if (!blocking.empty())
+        {
+            facts.push_back({ "HELD OPEN", Near(blocking), shown(blocking), true });
+        }
+        else if (!log.empty())
+        {
+            facts.push_back({ "LOG", Near(log), shown(log), true });
+        }
+
+        if (facts.empty())
+        {
+            return;
+        }
+
+        if (window != nullptr)
+        {
+            ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+        }
+
+        /* The label column as wide as its widest label, measured in the face
+           the labels are drawn in, before any of them is placed. */
+        float column = 0.0f;
+
+        for (const Fact& fact : facts)
+        {
+            column = std::max(column, ImGui::CalcTextSize(fact.label).x);
+        }
+
+        const float small = ImGui::GetTextLineHeight();
+
+        if (window != nullptr)
+        {
+            ImGui::PopFont();
+        }
+
+        column += ImGui::GetStyle().ItemSpacing.x * 2.0f;
+
+        const float left = ImGui::GetCursorPosX();
+        const float body = ImGui::GetTextLineHeight();
+
+        float row_y = 0.0f;
+        float value = 0.0f;
+
+        for (const Fact& fact : facts)
+        {
+            row_y = ImGui::GetCursorPosY();
+
+            /* Three faces on one line, each set on the body's baseline rather
+               than its top, so the small label and the fixed-width value read
+               as one line with the words beside them. */
+            if (window != nullptr)
+            {
+                ImGui::PushFont(window->FontBody(), Window::kSmallSize);
+            }
+
+            ImGui::SetCursorPosY(row_y + ((body - small) * 0.78f));
+            ImGui::TextDisabled("%s", fact.label);
+
+            if (window != nullptr)
+            {
+                ImGui::PopFont();
+            }
+
+            ImGui::SameLine();
+
+            if (fact.mono && (window != nullptr))
+            {
+                ImGui::PushFont(window->FontMono(), Window::kMonoSize);
+            }
+
+            value = ImGui::GetTextLineHeight();
+
+            ImGui::SetCursorPos(ImVec2(left + column, row_y + ((body - value) * 0.78f)));
+            ImGui::PushTextWrapPos(wrap);
+            ImGui::TextUnformatted(fact.value.c_str());
+            ImGui::PopTextWrapPos();
+
+            if (!fact.full.empty())
+            {
+                ImGui::SetItemTooltip("%s", fact.full.c_str());
+            }
+
+            if (fact.mono && (window != nullptr))
+            {
+                ImGui::PopFont();
+            }
+        }
+    }
+
+    void Evidence::DrawActions(bool dark, Window* window)
+    {
+        const float scale = (window != nullptr) ? window->Scale() : 1.0f;
+
+        /* The row's right edge, taken before anything is placed on it. */
+        const float right = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+
+        const std::filesystem::path& where = exists              ? document
+                                             : !blocking.empty() ? blocking
+                                                                 : log;
+
+        bool any = false;
+
+        if (exists)
+        {
+            if (ImGui::Button("Open it again"))
+            {
+                OpenDocument();
+            }
+
+            any = true;
+        }
+        else if (!log.empty() && blocking.empty())
+        {
+            if (ImGui::Button("Open the log"))
+            {
+                if (OpenPath(log, "The log"))
+                {
+                    opened.clear();
+                }
+            }
+
+            ImGui::SetItemTooltip("%s", shown(log).c_str());
+
+            any = true;
+        }
+
+        if (!where.empty())
+        {
+            if (any)
+            {
+                ImGui::SameLine(0.0f, 10.0f);
+            }
+
+            /* The folder, opened as the system opens one. Selecting the file in
+               it would be a call this window does not have. */
+            if (ImGui::Button("Show in folder"))
+            {
+                if (OpenPath(where.parent_path(), "The folder"))
+                {
+                    opened_bad = false;
+                }
+            }
+
+            ImGui::SetItemTooltip("%s", shown(where.parent_path()).c_str());
+
+            any = true;
+        }
+
+        const char* const kClose = "Close";
+
+        const float close =
+            std::max(96.0f * scale,
+                     ImGui::CalcTextSize(kClose).x + (ImGui::GetStyle().FramePadding.x * 2.0f));
+
+        if (any)
+        {
+            ImGui::SameLine();
+        }
+
+        ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), right - close));
+
+        ImGui::PushStyleColor(ImGuiCol_Button, Palette::Color(Accent::Active, dark));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Palette::Color(Accent::Active, dark));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, Palette::Color(Accent::Active, dark));
+        ImGui::PushStyleColor(ImGuiCol_Text, Palette::OnActive(dark));
+
+        if (ImGui::Button(kClose, ImVec2(close, 0.0f)))
+        {
+            showing = false;
+
+            ImGui::CloseCurrentPopup();
+        }
+
+        ImGui::PopStyleColor(4);
     }
 
     void Evidence::DrawOutcome(bool dark, Window* window)
@@ -574,55 +1033,71 @@ namespace mind_the_ast::ui
 
         ImGui::OpenPopup(kAnswerTitle);
 
-        centre_dialog(kAnswerWidth, kAnswerHeight);
+        const float          scale    = (window != nullptr) ? window->Scale() : 1.0f;
+        const ImGuiViewport* viewport = ImGui::GetMainViewport();
+        const float width = std::min(kAnswerWidth * scale, viewport->WorkSize.x - 60.0f);
 
-        if (!ImGui::BeginPopupModal(kAnswerTitle, nullptr,
-                                    ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-                                        ImGuiWindowFlags_NoSavedSettings))
+        ImGui::SetNextWindowPos(ImVec2(viewport->WorkPos.x + (viewport->WorkSize.x * 0.5f),
+                                       viewport->WorkPos.y + (viewport->WorkSize.y * 0.5f)),
+                                ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+
+        /* As tall as what it says, and no taller: the answer is a few lines,
+           and a fixed box left a third of itself empty under them. The width
+           is held, so the prose wraps where it was laid out to. */
+        ImGui::SetNextWindowSizeConstraints(ImVec2(width, 0.0f),
+                                            ImVec2(width, viewport->WorkSize.y - 60.0f));
+
+        /* Read by the popup at its Begin, and popped straight after it. */
+        const ImVec2 padding = ImGui::GetStyle().WindowPadding;
+
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,
+                            ImVec2(padding.x * 1.6f, padding.y * 1.7f));
+
+        const bool open = ImGui::BeginPopupModal(
+            kAnswerTitle, nullptr,
+            ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
+
+        ImGui::PopStyleVar();
+
+        if (!open)
         {
             return;
         }
 
-        const float footer = footer_height();
+        /* The prose's right edge, from the width the dialog was given rather
+           than from the content region, which an auto-sizing window is still
+           working out on its first frame. */
+        const float wrap = ImGui::GetCursorPosX() + width - (padding.x * 1.6f * 2.0f);
 
-        ImGui::BeginChild("##evidenceanswer", ImVec2(0.0f, -footer));
+        DrawHeading(dark, window, wrap);
 
-        const float wrap = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+        ImGui::Dummy(ImVec2(1.0f, 6.0f * scale));
+        ImGui::Separator();
+        ImGui::Dummy(ImVec2(1.0f, 6.0f * scale));
 
-        ImGui::PushTextWrapPos(wrap);
-        ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(accent, dark));
-        ImGui::TextWrapped("%s", headline.c_str());
-        ImGui::PopStyleColor();
-
-        if (!detail.empty())
-        {
-            ImGui::Dummy(ImVec2(1.0f, 6.0f));
-            ImGui::TextDisabled("%s", detail.c_str());
-        }
+        DrawFacts(window, wrap);
 
         if (!opened.empty())
         {
-            ImGui::Dummy(ImVec2(1.0f, 6.0f));
-            ImGui::TextDisabled("%s", opened.c_str());
-        }
-
-        ImGui::PopTextWrapPos();
-
-        const std::filesystem::path& where = exists              ? document
-                                             : !blocking.empty() ? blocking
-                                                                 : log;
-
-        if (!where.empty())
-        {
-            ImGui::Dummy(ImVec2(1.0f, 10.0f));
+            ImGui::Dummy(ImVec2(1.0f, 4.0f * scale));
 
             if (window != nullptr)
             {
-                ImGui::PushFont(window->FontMono(), Window::kMonoSize);
+                ImGui::PushFont(window->FontBody(), Window::kSmallSize);
             }
 
             ImGui::PushTextWrapPos(wrap);
-            ImGui::TextUnformatted(shown(where).c_str());
+
+            if (opened_bad)
+            {
+                accented(Palette::Color(Accent::Required, dark), opened.c_str());
+            }
+            else
+            {
+                ImGui::TextDisabled("%s", opened.c_str());
+            }
+
             ImGui::PopTextWrapPos();
 
             if (window != nullptr)
@@ -631,27 +1106,11 @@ namespace mind_the_ast::ui
             }
         }
 
-        ImGui::EndChild();
-
+        ImGui::Dummy(ImVec2(1.0f, 6.0f * scale));
         ImGui::Separator();
-        ImGui::Dummy(ImVec2(1.0f, 4.0f));
+        ImGui::Dummy(ImVec2(1.0f, 4.0f * scale));
 
-        if (exists)
-        {
-            if (ImGui::Button("Open it again"))
-            {
-                OpenDocument();
-            }
-
-            ImGui::SameLine();
-        }
-
-        if (ImGui::Button("Close", ImVec2(110.0f, 0.0f)))
-        {
-            showing = false;
-
-            ImGui::CloseCurrentPopup();
-        }
+        DrawActions(dark, window);
 
         ImGui::EndPopup();
     }
