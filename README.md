@@ -186,7 +186,7 @@ Every capability is reachable from the command line, because the command line is
 ```yaml
 - uses: ragjarik/mind-the-ast@v1
   with:
-    version: 1.0.0
+    version: 1.0.1
     compile-db: build/compile_commands.json
     format: sarif,metrics
     out: reports
@@ -332,11 +332,11 @@ powershell -ExecutionPolicy Bypass -File Release/Build-WindowsRelease.ps1
 The script configures and builds both executables in `Release`, runs the full corpus, verifies the CLI's reported version, and assembles both programs, the rule catalogs, profiles, PDF fonts, Clang resource headers, licences and notices. It writes these files under `Release/windows/`:
 
 ```text
-mind-the-ast-1.0.0-windows-x64.zip
-mind-the-ast-1.0.0-windows-x64.zip.sha256
+mind-the-ast-1.0.1-windows-x64.zip
+mind-the-ast-1.0.1-windows-x64.zip.sha256
 ```
 
-Publish both as assets of the GitHub Release tagged `v1.0.0`. The consumer Action in the root `action.yml` downloads exactly that archive and checksum; no release workflow is required. `-SkipTests` is available for local packaging iterations, not for a release candidate.
+Publish both as assets of the GitHub Release tagged `v1.0.1`. The consumer Action in the root `action.yml` downloads exactly that archive and checksum; no release workflow is required. `-SkipTests` is available for local packaging iterations, not for a release candidate.
 
 <br>
 

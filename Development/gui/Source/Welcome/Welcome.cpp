@@ -24,6 +24,7 @@
 * 29.11.2026    Zaikin I.            The window as tall as the column; paths relative, in full
 *                                    on hover; the root row on one baseline; the next step
 *                                    beckons until pressed
+* 30.11.2026    Zaikin I.            The raw-source dialogs open in sequence, not together
 * ****************************************************************************
 */
 
@@ -581,7 +582,17 @@ namespace mind_the_ast::ui
 
     void Welcome::DrawModal(bool dark)
     {
-        if (options.Draw(dark, window))
+        /* Raw sources need both dialogs. Opening both popups in one frame leaves
+           neither usable, so the judgement is taken first and the compile flags
+           follow on a later frame, before any analysis starts. */
+        if (judged.IsOpen())
+        {
+            if (judged.Draw(dark, window))
+            {
+                analysis.JudgeAgainst(judged.Chosen().plan);
+            }
+        }
+        else if (options.Draw(dark, window))
         {
             analysis.StartRawSources(analyser, intake.root, options.Chosen());
         }
@@ -609,13 +620,6 @@ namespace mind_the_ast::ui
         }
 
         evidence.DrawOutcome(dark, window);
-
-        if (judged.Draw(dark, window))
-        {
-            /* Told to the run rather than kept here: the command line is the
-               analyser's and this window only decides what goes on it. */
-            analysis.JudgeAgainst(judged.Chosen().plan);
-        }
 
         /* The window is made as tall as this screen and the dialog over it ask
            for, where the screen allows: compact while nothing is chosen, grown
