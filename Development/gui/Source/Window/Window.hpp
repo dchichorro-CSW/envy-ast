@@ -14,11 +14,13 @@
 * Date        | Author             | Change
 * 07.09.2026    Zaikin I.            Draft
 * 28.11.2026    Zaikin I.            Zoom: the whole frame drawn larger, within limits
+* 29.11.2026    Zaikin I.            FitHeight: the window opens at its content's height
 * ****************************************************************************
 */
 
 #pragma once
 
+#include <cstdint>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -313,6 +315,23 @@ namespace mind_the_ast::ui
          */
         void Enlarge(int width, int height);
 
+        /**
+         * @brief Make the window as tall as a screen's content asks, where the screen allows.
+         *
+         * The intake screen measures what it drew and asks for that: compact
+         * while nothing is chosen, taller once a source and its rows are on
+         * it. Before the window is first shown it takes the height exactly, so
+         * it opens at its content's size; after that it only grows, so a line
+         * that comes and goes does not make the window jump. Never below the
+         * minimum size, never past the monitor's work area, never while
+         * maximized — and never again once the reader has sized the window
+         * themselves, which is detected as a size this class did not set.
+         *
+         * @param height Height the frame wants, in the interface's units (those
+         *               of io.DisplaySize, so the zoom is not in it).
+         */
+        void FitHeight(float height);
+
         /** @brief Ask the main loop to exit. */
         void RequestClose();
 
@@ -388,5 +407,16 @@ namespace mind_the_ast::ui
         ImFont*     font_mono      = nullptr; ///< Fixed-width font.
         ImFont*     font_icon      = nullptr; ///< System icon font, or null.
         std::vector<std::string> dropped;     ///< Paths awaiting TakeDropped().
+
+        /* Sizes in GLFW's own int, which is what its calls take and return. */
+        int     least_height = 0;     ///< The minimum height the window was given, screen px.
+        int     fitted_width = 0;     ///< The width this class last set, screen px.
+        int     fitted_tall  = 0;     ///< The height this class last set, screen px.
+        bool    fitting      = true;  ///< Whether FitHeight may still size the window.
+        int32_t frames_drawn = 0;     ///< Frames presented while the window was hidden.
+        bool    revealed     = false; ///< Whether the window has been shown.
+
+        /** @brief Frames drawn before the window is first shown. */
+        static constexpr int32_t kRevealFrames = 3;
     };
 } // namespace mind_the_ast::ui

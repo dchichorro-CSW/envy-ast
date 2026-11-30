@@ -11,6 +11,9 @@
 * 10.09.2026    Zaikin I.            Draft
 * 25.09.2026    Zaikin I.            The plans on offer read again when the project root moves
 * 29.11.2026    Zaikin I.            GOST R 71207-2024 no longer listed
+* 29.11.2026    Zaikin I.            Step digits on the heading's baseline; the project's own
+*                                    plan first, the shipped ones labelled Built-in; the
+*                                    dialog as tall as its columns
 * ****************************************************************************
 */
 
@@ -35,6 +38,9 @@ namespace mind_the_ast::ui
 
         /** @brief Width of the standards column, in pixels. */
         constexpr float kStandardsWidth = 376.0f;
+
+        /** @brief Room kept between the window's edges and the dialog's, in pixels. */
+        constexpr float kMargin = 60.0f;
 
         /** @brief Inset of a row from its column's edge, in pixels. */
         constexpr float kRowPad = 20.0f;
@@ -124,6 +130,16 @@ namespace mind_the_ast::ui
          */
         void describe(const PlanChoice& choice, char* into, size_t room)
         {
+            if (!choice.exists)
+            {
+                std::snprintf(into, room,
+                              "Not written yet: the run is judged against the standard as "
+                              "written until a decision recorded on the project page creates "
+                              "it here.");
+
+                return;
+            }
+
             if (!choice.readable)
             {
                 std::snprintf(into, room, "This file could not be read.");
@@ -148,7 +164,62 @@ namespace mind_the_ast::ui
                           static_cast<unsigned>(choice.deviations),
                           static_cast<unsigned>(choice.approved));
         }
+
+        /**
+         * @brief A small tinted label after the text just drawn, on that text's baseline.
+         *
+         * Drawn onto the draw list and claimed with a Dummy as tall as the line
+         * it follows, so it never makes its row taller than the name beside it.
+         *
+         * @param host     The window, for its fonts; may be null.
+         * @param dark     Whether the dark theme is active.
+         * @param text     What it says.
+         * @param baseline The ascent of the text it follows, in its own face.
+         * @param line     The height of the line it follows.
+         */
+        void tag(Window* host, bool dark, const char* text, float baseline, float line)
+        {
+            const float pad_x = 7.0f;
+            const float pad_y = 1.0f;
+
+            ImGui::SameLine(0.0f, 10.0f);
+
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+
+            if (host != nullptr)
+            {
+                ImGui::PushFont(host->FontBody(), 11.0f * Window::kUiEm);
+            }
+
+            const ImVec2 size   = ImGui::CalcTextSize(text);
+            const float  ascent = ImGui::GetFontBaked()->Ascent;
+            const ImVec2 letters(at.x + pad_x, at.y + baseline - ascent);
+
+            ImDrawList* draw = ImGui::GetWindowDrawList();
+
+            draw->AddRectFilled(ImVec2(letters.x - pad_x, letters.y - pad_y),
+                                ImVec2(letters.x + size.x + pad_x, letters.y + size.y + pad_y),
+                                Palette::Tint(Accent::Idle, dark, 0.18f), 4.0f);
+            draw->AddText(letters, Palette::Color(Accent::Idle, dark), text);
+
+            if (host != nullptr)
+            {
+                ImGui::PopFont();
+            }
+
+            ImGui::Dummy(ImVec2(size.x + (pad_x * 2.0f), line));
+        }
     } // namespace
+
+    float Standard::Wanted() const
+    {
+        if (!open || (natural <= 0.0f))
+        {
+            return 0.0f;
+        }
+
+        return natural + kMargin;
+    }
 
     const char* Standard::Editions()
     {
@@ -172,7 +243,7 @@ namespace mind_the_ast::ui
     {
         shipped = Plan::ShippedDirectory(analyser_dir);
         plans   = Plan::Offered(analyser_dir, project_root);
-        found   = !plans.empty();
+        found   = !shipped.empty();
     }
 
     void Standard::DrawMark(bool dark, bool on, bool reachable)
@@ -200,12 +271,39 @@ namespace mind_the_ast::ui
     void Standard::DrawStep(bool dark, Window* host, const char* number, const char* title,
                             const char* note)
     {
+        /* The digit and its heading are two faces at two sizes, and Dear ImGui
+           puts both at the line's top — which sat the digit above the heading's
+           baseline. The difference of the two ascents, asked of each face, puts
+           the digit on it. Drawn onto the draw list at that offset and claimed at
+           the line's top, so the line itself does not move and the heading after
+           it stays where it was. */
+        float lift = 0.0f;
+
         if (host != nullptr)
         {
+            ImGui::PushFont(host->FontBody(), Window::kSmallSize);
+
+            const float words = ImGui::GetFontBaked()->Ascent;
+
+            ImGui::PopFont();
             ImGui::PushFont(host->FontMono(), Window::kMonoSize);
+
+            lift = words - ImGui::GetFontBaked()->Ascent;
         }
 
-        accented(Palette::Color(Accent::Advisory, dark), number);
+        if (lift < 0.0f)
+        {
+            lift = 0.0f;
+        }
+
+        {
+            const ImVec2 at   = ImGui::GetCursorScreenPos();
+            const ImVec2 size = ImGui::CalcTextSize(number);
+
+            ImGui::GetWindowDrawList()->AddText(ImVec2(at.x, at.y + lift),
+                                                Palette::Color(Accent::Advisory, dark), number);
+            ImGui::Dummy(size);
+        }
 
         if (host != nullptr)
         {
@@ -358,6 +456,8 @@ namespace mind_the_ast::ui
         char summary[256];
         char id[64];
 
+        /* Said, and the list still drawn: the project's own plan is offered
+           whether or not this installation's could be found. */
         if (!found)
         {
             ImGui::Indent(kRowPad);
@@ -370,7 +470,26 @@ namespace mind_the_ast::ui
             ImGui::PopTextWrapPos();
             ImGui::Unindent(kRowPad);
 
-            return;
+            ImGui::Dummy(ImVec2(width, 8.0f));
+        }
+
+        /* Where the "Built-in" label sits: on the plan name's baseline, which is
+           the mono face's ascent below the row's top. Asked once, before the
+           rows. */
+        float name_ascent = 0.0f;
+        float name_line   = 0.0f;
+
+        if (host != nullptr)
+        {
+            ImGui::PushFont(host->FontMono(), Window::kMonoSize);
+        }
+
+        name_ascent = ImGui::GetFontBaked()->Ascent;
+        name_line   = ImGui::GetTextLineHeight();
+
+        if (host != nullptr)
+        {
+            ImGui::PopFont();
         }
 
         for (size_t i = 0U; i < plans.size(); ++i)
@@ -380,11 +499,18 @@ namespace mind_the_ast::ui
             /* A plan is named to the analyser the way the analyser resolves it:
                a shipped one by name, the project's own by path. Passing a path
                for a shipped plan would work and would put a machine-specific
-               absolute path into the command a reader copies into CI. */
-            const std::string wanted =
-                choice.project ? Platform::ToUtf8(choice.path) : choice.name;
+               absolute path into the command a reader copies into CI. The
+               project's own before it is written is named not at all: that is
+               what makes the analyser load it, and until then judge against the
+               standard as written. */
+            const std::string wanted = !choice.project ? choice.name
+                                       : choice.exists ? Platform::ToUtf8(choice.path)
+                                                       : std::string();
 
-            const bool on = (pending.plan == wanted);
+            /* No plan named is the project's own: it is what the analyser loads
+               then, so it is the row that answers for the run. */
+            const bool on =
+                (pending.plan == wanted) || (choice.project && pending.plan.empty());
 
             std::snprintf(id, sizeof(id), "##plan%zu", i);
 
@@ -407,6 +533,18 @@ namespace mind_the_ast::ui
             if (host != nullptr)
             {
                 ImGui::PopFont();
+            }
+
+            /* The ones this installation ships, said as such: they are shared by
+               every project on the machine and never written, where the
+               project's own is the reader's. */
+            if (!choice.project)
+            {
+                tag(host, dark, "Built-in", name_ascent, name_line);
+            }
+
+            if (host != nullptr)
+            {
                 ImGui::PushFont(host->FontBody(), Window::kSmallSize);
             }
 
@@ -482,8 +620,14 @@ namespace mind_the_ast::ui
                                        viewport->WorkPos.y + (viewport->WorkSize.y * 0.5f)),
                                 ImGuiCond_Always, ImVec2(0.5f, 0.5f));
 
-        const float width  = std::min(kWidth, viewport->WorkSize.x - 60.0f);
-        const float height = std::min(kHeight, viewport->WorkSize.y - 60.0f);
+        /* As tall as its two columns need, measured on the frame before, so every
+           row and both footnotes are on screen without a scrollbar where the
+           window allows; the design's height until it has been measured once.
+           No loop: the columns' widths are fixed before they are drawn, so their
+           height does not depend on the dialog's. */
+        const float width = std::min(kWidth, viewport->WorkSize.x - kMargin);
+        const float height =
+            std::min((natural > 0.0f) ? natural : kHeight, viewport->WorkSize.y - kMargin);
 
         ImGui::SetNextWindowSize(ImVec2(width, height), ImGuiCond_Always);
 
@@ -509,6 +653,12 @@ namespace mind_the_ast::ui
            region after the other has filled it. */
         const float footer   = ImGui::GetFrameHeightWithSpacing() + 22.0f;
         const float standard = std::min(kStandardsWidth, width * 0.46f);
+        const float top      = ImGui::GetCursorPosY();
+
+        /* How far down each column's content reaches, in the column's own
+           coordinates; the children are unbordered, so they have no padding. */
+        float left_need  = 0.0f;
+        float right_need = 0.0f;
 
         ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
 
@@ -519,6 +669,8 @@ namespace mind_the_ast::ui
         if (left)
         {
             DrawStandards(dark, host, standard);
+
+            left_need = ImGui::GetCursorPosY();
         }
 
         ImGui::EndChild();
@@ -545,9 +697,17 @@ namespace mind_the_ast::ui
         if (right)
         {
             DrawPlans(dark, host, ImGui::GetContentRegionAvail().x);
+
+            right_need = ImGui::GetCursorPosY();
         }
 
         ImGui::EndChild();
+
+        /* The height that holds the taller column whole: what is above the
+           columns, the column, the footer reserved below it, and the dialog's own
+           padding beneath that. */
+        natural =
+            top + std::max(left_need, right_need) + footer + ImGui::GetStyle().WindowPadding.y;
 
         ImGui::Separator();
 

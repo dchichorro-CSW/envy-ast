@@ -15,6 +15,7 @@
 * Date        | Author             | Change
 * 10.09.2026    Zaikin I.            Draft
 * 10.09.2026    Zaikin I.            The plans this installation ships
+* 29.11.2026    Zaikin I.            The project's own plan offered first, written or not
 * ****************************************************************************
 */
 
@@ -60,11 +61,12 @@ namespace mind_the_ast::ui
         std::string           name;                  ///< What the plan calls itself.
         std::filesystem::path path;                  ///< Where it is.
         bool                  project       = false; ///< The project's own, from its root.
-        bool                  readable      = true;  ///< Whether it could be read at all.
-        uint32_t              recategorized = 0U;    ///< Guidelines it moves.
-        uint32_t              disapplied    = 0U;    ///< Of those, how many it withdraws.
-        uint32_t              deviations    = 0U;    ///< Records it carries.
-        uint32_t              approved      = 0U;    ///< Of those, how many are agreed.
+        bool                  exists        = true; ///< False for the project's own, unwritten.
+        bool                  readable      = true; ///< Whether it could be read at all.
+        uint32_t              recategorized = 0U;   ///< Guidelines it moves.
+        uint32_t              disapplied    = 0U;   ///< Of those, how many it withdraws.
+        uint32_t              deviations    = 0U;   ///< Records it carries.
+        uint32_t              approved      = 0U;   ///< Of those, how many are agreed.
     };
 
     /*
@@ -284,18 +286,21 @@ namespace mind_the_ast::ui
 
     public: // What this installation offers
         /**
-         * @brief Every plan a reader may choose, shipped ones first.
+         * @brief Every plan a reader may choose: the project's own, then the shipped ones.
          *
-         * Discovered rather than listed: the shipped plans are whatever is in
-         * the `profiles` directory this installation carries, so a fourth one
-         * appears here the day it ships and this window needs no edit. Where
-         * that directory cannot be found the answer is short rather than
-         * invented, and the caller says so.
+         * The project's own is offered whenever there is a root to look in,
+         * written or not: it is what the analyser loads with no plan named, so
+         * choosing it is choosing to name none — and before it exists that is
+         * the standard as written. The shipped plans are discovered rather
+         * than listed: whatever is in the `profiles` directory this
+         * installation carries, so a fourth one appears here the day it ships
+         * and this window needs no edit. Where that directory cannot be found
+         * none are offered rather than invented, and the caller says so.
          *
          * @param analyser_dir Where `mind-the-ast.exe` is; its `profiles` directory is
          *                     tried first, exactly as the analyser tries it.
-         * @param project_root The project root, whose own plan is offered last.
-         * @return The plans, or an empty list when none could be found.
+         * @param project_root The project root, whose own plan is offered first.
+         * @return The plans; empty only with no root and no shipped plans.
          */
         static std::vector<PlanChoice> Offered(const std::filesystem::path& analyser_dir,
                                                const std::string&           project_root);

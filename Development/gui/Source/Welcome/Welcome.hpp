@@ -16,6 +16,8 @@
 * 25.09.2026    Zaikin I.            An unconfigured project is offered its checkout
 * 26.09.2026    Zaikin I.            The evidence report, asked for and answered
 * 18.10.2026    Zaikin I.            A path holding a space or a non-ASCII character, said
+* 29.11.2026    Zaikin I.            The column's height asked of the window; the next step
+* beckons
 * ****************************************************************************
 */
 
@@ -363,5 +365,15 @@ namespace mind_the_ast::ui
            a window listing the plan beside a directory the run will not be
            started in would offer a plan the analyser never loads. */
         std::filesystem::path judged_root;
+
+        /* The height the window needs to show the whole column, in the
+           interface's units, measured by Draw and asked for by DrawModal; and
+           whether Draw ran this frame, since on the project page it does not. */
+        float intake_need = 0.0f;
+        bool  drawn       = false;
+
+        /* Whether one of the buttons that start an analysis has been pressed for
+           this source. Until one is, the first of them beckons. */
+        bool acted = false;
     };
 } // namespace mind_the_ast::ui

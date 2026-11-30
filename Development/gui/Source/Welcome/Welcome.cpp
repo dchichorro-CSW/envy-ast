@@ -21,6 +21,9 @@
 * 25.09.2026    Zaikin I.            An unconfigured project is offered its checkout
 * 26.09.2026    Zaikin I.            The evidence report, asked for and answered
 * 18.10.2026    Zaikin I.            A path holding a space or a non-ASCII character, said
+* 29.11.2026    Zaikin I.            The window as tall as the column; paths relative, in full
+*                                    on hover; the root row on one baseline; the next step
+*                                    beckons until pressed
 * ****************************************************************************
 */
 
@@ -32,6 +35,7 @@
 
 #include <imgui.h>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <utility>
@@ -43,6 +47,9 @@ namespace mind_the_ast::ui
     {
         /** @brief Widest the intake column is drawn, in pixels. */
         constexpr float kColumnWidth = 760.0f;
+
+        /** @brief Ground above the column's heading, and below its last row, in pixels. */
+        constexpr float kColumnHead = 22.0f;
 
         /* Tall enough that the button inside it has as much room below it as
            the glyph has above: the zone holds a glyph, two lines and a button,
@@ -329,6 +336,121 @@ namespace mind_the_ast::ui
             return shared;
         }
 
+        /**
+         * @brief A path as UTF-8 with forward slashes, the way this screen prints paths.
+         * @param path The path.
+         * @return Its text.
+         */
+        std::string slashed(const std::filesystem::path& path)
+        {
+            std::string text = Platform::ToUtf8(path);
+
+            std::replace(text.begin(), text.end(), '\\', '/');
+
+            return text;
+        }
+
+        /**
+         * @brief One path written relative to another, lexically.
+         *
+         * Components are compared as the platform compares names, for the reason
+         * common_directory() gives: the analyser and the reader can spell one
+         * directory two ways. Paths on two drives have nothing to be relative to
+         * and are written in full; the anchor itself is "./".
+         *
+         * @param target The path to write.
+         * @param anchor The directory it is written from.
+         * @return The relative text, with forward slashes.
+         */
+        std::string relative_text(const std::filesystem::path& target,
+                                  const std::filesystem::path& anchor)
+        {
+            if (anchor.empty() || !Platform::SameName(target.root_name(), anchor.root_name()) ||
+                !target.has_root_directory() || !anchor.has_root_directory())
+            {
+                return slashed(target);
+            }
+
+            const std::filesystem::path mine = target.lexically_normal().relative_path();
+            const std::filesystem::path base = anchor.lexically_normal().relative_path();
+
+            auto a = mine.begin();
+            auto b = base.begin();
+
+            while ((a != mine.end()) && (b != base.end()) && !a->empty() && !b->empty() &&
+                   Platform::SameName(*a, *b))
+            {
+                ++a;
+                ++b;
+            }
+
+            std::string text;
+
+            for (; b != base.end(); ++b)
+            {
+                if (!b->empty())
+                {
+                    text += "../";
+                }
+            }
+
+            for (; a != mine.end(); ++a)
+            {
+                if (!a->empty())
+                {
+                    text += Platform::ToUtf8(*a);
+                    text += '/';
+                }
+            }
+
+            if (text.empty())
+            {
+                return "./";
+            }
+
+            text.pop_back();
+
+            return text;
+        }
+
+        /**
+         * @brief How wide a button must be to hold its label, and never narrower than asked.
+         *
+         * The widths below are the design's at 100 %; the label grows with the
+         * monitor's scale and the width written beside it does not, which cut
+         * "compile_commands.json" short at 125 %.
+         *
+         * @param label The button's label.
+         * @param least The design's width for it.
+         * @return The width to give it.
+         */
+        float fitting(const char* label, float least)
+        {
+            const float needed =
+                ImGui::CalcTextSize(label).x + (ImGui::GetStyle().FramePadding.x * 2.0f);
+
+            return (needed > least) ? needed : least;
+        }
+
+        /**
+         * @brief Colour the next button as the step to take, beating slowly.
+         *
+         * The project bar's Run, reused (Results.cpp): the Active accent rather
+         * than a category's, because it says where the eye should go and says
+         * nothing about compliance. Pops with ImGui::PopStyleColor(2).
+         *
+         * @param dark Whether the dark theme is active.
+         */
+        void push_beckon(bool dark)
+        {
+            const float beat =
+                0.5f + (0.5f * static_cast<float>(std::sin(ImGui::GetTime() * 2.2)));
+
+            ImGui::PushStyleColor(ImGuiCol_Button,
+                                  Palette::Tint(Accent::Active, dark, 0.22f + (0.30f * beat)));
+            ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Active, dark));
+        }
+
     } // namespace
 
     Welcome::Welcome()
@@ -373,6 +495,10 @@ namespace mind_the_ast::ui
         intake      = Project::Classify(utf8_path);
         flash       = kFlashSeconds;
         run_waiting = false;
+
+        /* A new source has a next step of its own, and the button that takes it
+           beckons until it is pressed — unless `--run` is about to press it. */
+        acted = analyse;
 
         /* Asked at once, and answered while the reader is still looking at the
            drop zone. Nothing waits on it: the screen draws what it has, and the
@@ -490,6 +616,19 @@ namespace mind_the_ast::ui
                analyser's and this window only decides what goes on it. */
             analysis.JudgeAgainst(judged.Chosen().plan);
         }
+
+        /* The window is made as tall as this screen and the dialog over it ask
+           for, where the screen allows: compact while nothing is chosen, grown
+           once a source and its rows are on it, and tall enough for the
+           standard-and-plan window to show every row without a scrollbar. Asked
+           here rather than in Draw because the dialog is measured here, and on
+           the project page too, where Draw is not called. */
+        if (window != nullptr)
+        {
+            window->FitHeight(std::max(drawn ? intake_need : 0.0f, judged.Wanted()));
+        }
+
+        drawn = false;
     }
 
     void Welcome::Draw(float dt, bool dark)
@@ -552,7 +691,7 @@ namespace mind_the_ast::ui
         ImGui::BeginGroup();
         ImGui::PushItemWidth(width);
 
-        ImGui::Dummy(ImVec2(width, 22.0f));
+        ImGui::Dummy(ImVec2(width, kColumnHead));
 
         if (window != nullptr)
         {
@@ -606,6 +745,21 @@ namespace mind_the_ast::ui
 
         ImGui::PopItemWidth();
         ImGui::EndGroup();
+
+        /* What the window would need to show the whole column: the frame's
+           height, less the pane's, plus how far down the pane the column reaches
+           with the pane's top padding below it as well. The column's width is
+           fixed before it is drawn, so its height does not depend on the
+           window's, and asking for it converges in one step rather than feeding
+           back on itself. */
+        {
+            const float reach = (ImGui::GetItemRectMax().y - ImGui::GetWindowPos().y) +
+                                ImGui::GetScrollY() + ImGui::GetCursorStartPos().y +
+                                kColumnHead;
+
+            intake_need = ImGui::GetIO().DisplaySize.y - ImGui::GetWindowHeight() + reach;
+            drawn       = true;
+        }
     }
 
     void Welcome::DrawDropZone(bool dark, float width)
@@ -668,9 +822,25 @@ namespace mind_the_ast::ui
                 ImGui::PushFont(window->FontMono(), Window::kMonoSize);
             }
 
+            /* A database is written relative to the project root it will be run
+               from, once that root is decided — the way every record names a
+               file — and in full in the tooltip. Anything else, and a database
+               still waiting on its root, is the path as it was given. */
+            std::string written = intake.display;
+
+            if (intake.kind == IntakeKind::CompileDatabase)
+            {
+                const RootOffer offer = OfferedRoot();
+
+                if (!offer.path.empty())
+                {
+                    written = relative_text(intake.root, offer.path);
+                }
+            }
+
             /* Elided while the mono font is pushed, so the measurement is taken
                in the face the text is actually drawn in. */
-            const std::string shown = elide_middle(intake.display, width - 32.0f);
+            const std::string shown = elide_middle(written, width - 32.0f);
 
             centre_next(width, shown.c_str());
             ImGui::TextUnformatted(shown.c_str());
@@ -811,12 +981,15 @@ namespace mind_the_ast::ui
                 ImGui::PushFont(window->FontMono(), Window::kMonoSize);
             }
 
+            /* Written relative to the folder that was chosen; in full on hover. */
             ImGui::TextUnformatted(found[i].display.c_str());
 
             if (window != nullptr)
             {
                 ImGui::PopFont();
             }
+
+            ImGui::SetItemTooltip("%s", slashed(found[i].path).c_str());
         }
 
         if (shown < found.size())
@@ -1184,15 +1357,39 @@ namespace mind_the_ast::ui
                               ImGui::GetStyle().ItemSpacing.x - ImGui::CalcTextSize(change).x -
                               (padding * 2.0f) - 14.0f;
 
-        std::string shown = Platform::ToUtf8(offer.path);
+        const std::string shown = slashed(offer.path);
 
-        for (char& letter : shown)
+        /* Written relative to what was chosen — the folder, or the folder the
+           database is in — so the row says where the root sits from there, and
+           in full in the tooltip. */
+        const std::filesystem::path chosen =
+            (intake.kind == IntakeKind::Folder) ? intake.root : database.parent_path();
+
+        /* One baseline for the label, the path and the button's word.
+           AlignTextToFramePadding lifts the label by the frame padding in force,
+           so the button's own padding is pushed first and the two agree; the
+           path is a mono figure beside interface prose, and Dear ImGui aligns
+           the two by their tops, so it is lowered by the difference of the two
+           faces' ascents, asked of each face. */
+        float lift = 0.0f;
+
+        if (window != nullptr)
         {
-            if (letter == '\\')
-            {
-                letter = '/';
-            }
+            const float prose = ImGui::GetFontBaked()->Ascent;
+
+            ImGui::PushFont(window->FontMono(), Window::kMonoSize);
+
+            lift = prose - ImGui::GetFontBaked()->Ascent;
+
+            ImGui::PopFont();
         }
+
+        if (lift < 0.0f)
+        {
+            lift = 0.0f;
+        }
+
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(padding, 4.0f));
 
         ImGui::AlignTextToFramePadding();
         ImGui::TextDisabled("%s", label);
@@ -1211,8 +1408,9 @@ namespace mind_the_ast::ui
 
             /* Elided while the mono face is pushed, so it is measured in the face
                it is drawn in. */
-            const std::string fitted = elide_middle(shown, room);
+            const std::string fitted = elide_middle(relative_text(offer.path, chosen), room);
 
+            ImGui::SetCursorPosY(ImGui::GetCursorPosY() + lift);
             ImGui::TextUnformatted(fitted.c_str());
 
             if (window != nullptr)
@@ -1225,7 +1423,6 @@ namespace mind_the_ast::ui
 
         ImGui::SameLine(0.0f, 14.0f);
 
-        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(padding, 4.0f));
         ImGui::BeginDisabled(busy || (offer.reason == RootReason::Waiting));
 
         /* Its own id: the plan row below carries a button with the same label,
@@ -1292,7 +1489,8 @@ namespace mind_the_ast::ui
             note = "The directory holding every source the database names, as the analyser "
                    "reports it — not the one the database sits in, which a build usually owns "
                    "and a clean build removes. The analyser is started here: "
-                   "mind-the-ast-deviations.json is kept here, every record names its file relative "
+                   "mind-the-ast-deviations.json is kept here, every record names its file "
+                   "relative "
                    "to it, and this window's reports go to .mind-the-ast/ui/ beneath it.";
             break;
 
@@ -1310,13 +1508,15 @@ namespace mind_the_ast::ui
                    offer.holds +
                    " — a project's records belong with its version control, not inside its "
                    "sources or in a directory a build owns. The analyser is started here: "
-                   "mind-the-ast-deviations.json is kept here, every record names its file relative "
+                   "mind-the-ast-deviations.json is kept here, every record names its file "
+                   "relative "
                    "to it, and this window's reports go to .mind-the-ast/ui/ beneath it.";
             break;
 
         case RootReason::Meeting:
             note = "The deepest directory holding both every source the database names and the "
-                   "database itself. The analyser is started here: mind-the-ast-deviations.json is "
+                   "database itself. The analyser is started here: "
+                   "mind-the-ast-deviations.json is "
                    "kept here, every record names its file relative to it, and this window's "
                    "reports go to .mind-the-ast/ui/ beneath it.";
             break;
@@ -1398,9 +1598,10 @@ namespace mind_the_ast::ui
             return;
         }
 
-        const std::string line = where + " holds " + what +
-                                 ". mind-the-ast reads such a name correctly; another tool in your "
-                                 "build may not.";
+        const std::string line =
+            where + " holds " + what +
+            ". mind-the-ast reads such a name correctly; another tool in your "
+            "build may not.";
 
         ImGui::Dummy(ImVec2(width, 6.0f));
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
@@ -1419,7 +1620,10 @@ namespace mind_the_ast::ui
 
         /* The row carries a framed control, so its text is lifted onto that
            frame's centre line. Without this the words sit at the top of the row
-           and the button hangs below them. */
+           and the button hangs below them. Lifted by the button's own padding,
+           pushed here for the whole row, or the words and the button's word land
+           a padding's difference apart. */
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(12.0f, 4.0f));
         ImGui::AlignTextToFramePadding();
 
         ImGui::TextDisabled("Judged against");
@@ -1448,8 +1652,6 @@ namespace mind_the_ast::ui
            bottom of its own frame — the control read as though the text had not
            fitted. The padding here is smaller than the style's so it still sits
            inside a line of prose rather than beside it. */
-        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(12.0f, 4.0f));
-
         const bool change = ImGui::Button("Change…");
 
         ImGui::PopStyleVar();
@@ -1483,6 +1685,12 @@ namespace mind_the_ast::ui
 
         ImGui::BeginDisabled(busy);
 
+        /* The first button in the row is the step to take, and it beckons — the
+           user's instruction of 2026-11-29 — until one of them is pressed for
+           this source. Never while it cannot be pressed: a disabled control that
+           pulses asks for a click it will refuse. */
+        bool beckon = !acted && !busy;
+
         /* The database first and named first, because where one exists it is the
            better answer and the interface should say so by its ordering rather
            than by a paragraph. */
@@ -1490,11 +1698,30 @@ namespace mind_the_ast::ui
         {
             /* Not until the root is decided: the root is where the run is
                started, and so where its records and reports go. */
-            ImGui::BeginDisabled(OfferedRoot().reason == RootReason::Waiting);
+            const bool waiting = (OfferedRoot().reason == RootReason::Waiting);
+            const bool lead    = beckon && !waiting;
 
-            if (ImGui::Button("Analyse using compile_commands.json", ImVec2(300.0f, 0.0f)))
+            beckon = false;
+
+            ImGui::BeginDisabled(waiting);
+
+            if (lead)
             {
+                push_beckon(dark);
+            }
+
+            if (ImGui::Button(
+                    "Analyse using compile_commands.json",
+                    ImVec2(fitting("Analyse using compile_commands.json", 300.0f), 0.0f)))
+            {
+                acted = true;
+
                 static_cast<void>(StartDatabaseRun());
+            }
+
+            if (lead)
+            {
+                ImGui::PopStyleColor(2);
             }
 
             ImGui::EndDisabled();
@@ -1529,9 +1756,26 @@ namespace mind_the_ast::ui
                 ImGui::SameLine();
             }
 
-            if (ImGui::Button("Import and analyse", ImVec2(190.0f, 0.0f)))
+            const bool lead = beckon;
+
+            beckon = false;
+
+            if (lead)
             {
+                push_beckon(dark);
+            }
+
+            if (ImGui::Button("Import and analyse",
+                              ImVec2(fitting("Import and analyse", 190.0f), 0.0f)))
+            {
+                acted = true;
+
                 analysis.StartProject(analyser, project);
+            }
+
+            if (lead)
+            {
+                ImGui::PopStyleColor(2);
             }
         }
 
@@ -1542,9 +1786,24 @@ namespace mind_the_ast::ui
                 ImGui::SameLine();
             }
 
-            if (ImGui::Button("Analyse raw sources...", ImVec2(200.0f, 0.0f)))
+            const bool lead = beckon;
+
+            if (lead)
             {
+                push_beckon(dark);
+            }
+
+            if (ImGui::Button("Analyse raw sources...",
+                              ImVec2(fitting("Analyse raw sources...", 200.0f), 0.0f)))
+            {
+                acted = true;
+
                 options.Open(intake.root);
+            }
+
+            if (lead)
+            {
+                ImGui::PopStyleColor(2);
             }
         }
 
@@ -1556,7 +1815,8 @@ namespace mind_the_ast::ui
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Idle, dark));
             ImGui::TextWrapped(
-                "'mind-the-ast import' reads %s and writes a compilation database, which is then "
+                "'mind-the-ast import' reads %s and writes a compilation database, which is "
+                "then "
                 "analysed. It is a reader of MSBuild rather than an evaluator: whatever it "
                 "could not follow is named in its output below, and that list is the "
                 "difference between a database that describes your build and one that merely "
@@ -1788,7 +2048,8 @@ namespace mind_the_ast::ui
         switch (analyser.origin)
         {
         case AnalyserOrigin::Installed:
-            accented(Palette::Color(Accent::Ok, dark), "mind-the-ast.exe is beside this window.");
+            accented(Palette::Color(Accent::Ok, dark),
+                     "mind-the-ast.exe is beside this window.");
             break;
 
         case AnalyserOrigin::BuildTree:
@@ -1817,7 +2078,8 @@ namespace mind_the_ast::ui
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Mandatory, dark));
             ImGui::TextWrapped(
-                "mind-the-ast.exe was not found beside this window. Nothing can be analysed until "
+                "mind-the-ast.exe was not found beside this window. Nothing can be analysed "
+                "until "
                 "it is there: this interface runs the analyser as a separate process and "
                 "links none of it.");
             ImGui::PopStyleColor();
