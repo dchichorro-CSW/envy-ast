@@ -730,7 +730,16 @@ namespace mind_the_ast
                          "  help       Show help for a command.\n\n"
                          "Global flags:\n"
                          "  -h, --help     Show this help.\n"
-                         "  -v, --version  Show version information.\n\n"
+                         "  -v, --version  Show what this build is, then where the parts of\n"
+                         "                 its installation were found. The build comes\n"
+                         "                 first, one fact a line, ended by an empty line:\n"
+                         "                   mind-the-ast <version>\n"
+                         "                   Clang/LLVM <version>\n"
+                         "                   Built: <YYYY-MM-DD, in UTC>\n"
+                         "                   Commit: <git commit>[ (modified)], or unknown\n"
+                         "                   Platform: <system> <architecture>\n"
+                         "                   Compiler: <compiler> <version>\n"
+                         "                 (modified): a tracked file differed from it.\n\n"
                          "Run 'mind-the-ast help <command>' for details.\n";
         }
 
@@ -3927,11 +3936,17 @@ namespace mind_the_ast
 
             if (first == "-v" || first == "--version")
             {
-                // Both from the build. The release step reads the first line to name the
-                // package, so its shape -- "mind-the-ast <version>" -- is a contract with
-                // it, not only with a reader.
+                // All from the build, and a contract rather than prose: the release step
+                // reads the first line, "mind-the-ast <version>", to name the package, and
+                // the viewer reads every line before the empty one to show this build
+                // on its settings page -- by its prefix, so a line added later breaks
+                // neither. The global help states the format; change both or neither.
                 std::cout << version::product() << " " << version::tool() << "\n"
-                          << "Clang/LLVM " << version::clang() << "\n";
+                          << "Clang/LLVM " << version::clang() << "\n"
+                          << "Built: " << version::built() << "\n"
+                          << "Commit: " << version::commit() << "\n"
+                          << "Platform: " << version::platform() << "\n"
+                          << "Compiler: " << version::compiler() << "\n";
 
                 /*
                  *   Where each shipped component was found, and it earns its place

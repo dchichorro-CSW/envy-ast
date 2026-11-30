@@ -11,6 +11,7 @@
 * 07.09.2026    Zaikin I.            Draft
 * 25.09.2026    Zaikin I.            Whether two path components name one entry
 * 26.09.2026    Zaikin I.            A document handed to the system's own viewer
+* 29.11.2026    Zaikin I.            The build's date, commit and compiler version
 * ****************************************************************************
 */
 
@@ -48,6 +49,31 @@ namespace mind_the_ast::ui
         inline constexpr int version_patch = MIND_THE_AST_UI_VERSION_PATCH; ///< Patch version.
 
         inline constexpr const char* version = MIND_THE_AST_UI_VERSION_STRING; ///< Printable "0.1.0".
+
+        /** @brief The building compiler's version, as CMake detected it. */
+        inline constexpr const char* compiler_version = MIND_THE_AST_UI_COMPILER_VERSION;
+
+        /*
+         *   The two facts a step of every build stamps rather than the configure:
+         *   functions and not constants, because a constant here would recompile
+         *   every file that includes this header each time the day or the commit
+         *   changed. The platform file is the one that includes the stamp
+         *   (Platform/BuildStamp.cmake), so each platform's defines these.
+         */
+
+        /**
+         * @brief The day this executable was built.
+         * @return The date in UTC, as YYYY-MM-DD.
+         */
+        const char* Date();
+
+        /**
+         * @brief The commit this executable was built from.
+         * @return Its abbreviated hash, followed by " (modified)" when a tracked
+         *         file differed from it; "unknown" when the build had no git or
+         *         no repository.
+         */
+        const char* Commit();
     } // namespace build
 
     /*
