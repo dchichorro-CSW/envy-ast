@@ -34,9 +34,15 @@
 
 #include <clang/AST/ASTConsumer.h>
 #include <clang/AST/ASTContext.h>
+#include <clang/Basic/Diagnostic.h>
+#include <clang/Basic/DiagnosticIDs.h>
+#include <clang/Basic/DiagnosticOptions.h>
+#include <clang/Driver/ToolChain.h>
 #include <clang/Driver/Types.h>
 #include <clang/Frontend/CompilerInstance.h>
+#include <clang/Frontend/CompilerInvocation.h>
 #include <clang/Frontend/FrontendAction.h>
+#include <clang/Frontend/TextDiagnosticPrinter.h>
 #include <clang/Lex/PPCallbacks.h>
 #include <clang/Lex/Preprocessor.h>
 #include <clang/Tooling/ArgumentsAdjusters.h>
@@ -44,8 +50,11 @@
 #include <clang/Tooling/JSONCompilationDatabase.h>
 #include <clang/Tooling/Tooling.h>
 #include <llvm/ADT/IntrusiveRefCntPtr.h>
+#include <llvm/ADT/SmallString.h>
 #include <llvm/ADT/StringRef.h>
 #include <llvm/Support/VirtualFileSystem.h>
+#include <llvm/Support/raw_ostream.h>
+#include <llvm/TargetParser/Triple.h>
 
 #include <cache/cache.hpp>
 #include <config/config.hpp>
@@ -475,6 +484,113 @@ namespace mind_the_ast
             }
         };
 
+        /*
+         *   What the compiler driver said about a unit's command line, before any of the
+         *   unit was read.
+         *
+         *   **libTooling parses a unit whatever its driver said.** ToolInvocation::run
+         *   builds the driver's compilation, takes the cc1 job out of it and runs the
+         *   frontend on that job, and nothing on the way asks whether the driver reported
+         *   an error -- the clang executable asks Compilation::containsError() before it
+         *   runs a job; the tooling layer never does. So a Cortex-M unit parsed for the
+         *   host drew "unsupported option '-mcpu=' for target 'x86_64-pc-windows-msvc'",
+         *   had the option dropped from its cc1 job, and was analysed as x86 code: its
+         *   findings were about a machine nothing in the build targets, and the one unit
+         *   whose inline assembly x86 rejects was the only sign of it. The cc1 options are
+         *   parsed on the same diagnostics engine (CompilerInvocation::CreateFromArgs), and
+         *   their errors are ignored the same way: '-std=c++17' on a .c is reported, and the
+         *   unit then parsed at C's default.
+         *
+         *   Installed as the tool's diagnostic consumer, which ToolInvocation hands the
+         *   driver's engine, this sees every one of those diagnostics and keeps the errors;
+         *   RuleActionFactory::runInvocation then refuses the unit before its frontend
+         *   starts, and the worker names it with what was said. Warnings and notes are
+         *   printed as they always were, by a printer of the driver's kind.
+         *
+         *   **A warning the build made an error is not an error of the command line.** A
+         *   firmware build that compiles with -Werror and states '--specs=nano.specs' in
+         *   its compile flags has the driver call that option unused -- a warning -- and
+         *   -Werror promotes it: refusing every unit of such a build for what gcc accepts
+         *   without a word would be refusing the build, not a contradiction in it. So a
+         *   diagnostic that is a warning by nature, and an error only by the build's
+         *   mapping, is printed as the warning it is, as Clang tells the two apart for its
+         *   own "[-Werror,...]" tag.
+         *
+         *   Only the driver's engine reaches this: runInvocation hands the frontend no
+         *   consumer, so the compiler instance prints the parse's diagnostics with the
+         *   printer it always made for itself, from the unit's own options.
+         */
+        class DriverDiagnostics : public clang::DiagnosticConsumer
+        {
+        public:
+            DriverDiagnostics() : printer(llvm::errs(), options)
+            {
+                // As the driver's own options have it unless told otherwise, so that a
+                // warning still names its flag: "[-Wunused-command-line-argument]".
+                options.ShowOptionNames = true;
+            }
+
+        public:
+            void HandleDiagnostic(clang::DiagnosticsEngine::Level level,
+                                  const clang::Diagnostic&        info) override
+            {
+                clang::DiagnosticConsumer::HandleDiagnostic(level, info);
+
+                llvm::SmallString<256> text;
+                info.FormatDiagnostic(text);
+
+                // A note belongs to the diagnostic before it, which is where it is kept.
+                if (level == clang::DiagnosticsEngine::Note)
+                {
+                    if (after_kept_error)
+                    {
+                        errors.back() += "; " + text.str().str();
+                        return;
+                    }
+
+                    printer.HandleDiagnostic(level, info);
+                    return;
+                }
+
+                after_kept_error = false;
+
+                if (level >= clang::DiagnosticsEngine::Error)
+                {
+                    const clang::DiagnosticIDs& ids = *info.getDiags()->getDiagnosticIDs();
+
+                    if ((level == clang::DiagnosticsEngine::Error) &&
+                        ids.isWarningOrExtension(info.getID()) &&
+                        !ids.isDefaultMappingAsError(info.getID()))
+                    {
+                        printer.HandleDiagnostic(clang::DiagnosticsEngine::Warning, info);
+                        return;
+                    }
+
+                    errors.emplace_back(text.str());
+                    after_kept_error = true;
+                    return;
+                }
+
+                printer.HandleDiagnostic(level, info);
+            }
+
+            // Whether the driver reported an error of the command line, so that the unit
+            // must not be parsed.
+            bool refused() const
+            {
+                return !errors.empty();
+            }
+
+        public:
+            // Each error as the driver worded it, a note it attached following it.
+            std::vector<std::string> errors;
+
+        private:
+            clang::DiagnosticOptions     options;
+            clang::TextDiagnosticPrinter printer;
+            bool                         after_kept_error = false;
+        };
+
         class RuleActionFactory : public clang::tooling::FrontendActionFactory
         {
         public:
@@ -486,12 +602,13 @@ namespace mind_the_ast
                               HeaderMacroFacts*         header_macros = nullptr,
                               MainMacroCandidates*      main_macros   = nullptr,
                               bool* recovered = nullptr, bool* partial = nullptr,
-                              uint32_t* trees_read = nullptr)
+                              uint32_t*                trees_read = nullptr,
+                              const DriverDiagnostics* driver     = nullptr)
                 : out(out), facts(facts), usage(usage), tu_id(tu_id), catalog(catalog),
                   metrics(metrics), headers(headers), expected(expected),
                   contradiction(contradiction), header_macros(header_macros),
                   main_macros(main_macros), recovered(recovered), lifetime_partial(partial),
-                  trees_read(trees_read)
+                  trees_read(trees_read), driver(driver)
             {
             }
 
@@ -502,6 +619,34 @@ namespace mind_the_ast
                                                     metrics, expected, contradiction,
                                                     header_macros, main_macros, recovered,
                                                     lifetime_partial, trees_read);
+            }
+
+            /*
+             *   Reached once per command, after the driver has built the cc1 job and before
+             *   the frontend reads a line: the one point a driver's error can stop the unit.
+             *   Returning false is a failed command to ClangTool, and the worker sees the
+             *   unit end with no tree read and the driver's errors in hand. Every later
+             *   command of a unit already refused is refused with it, without being read:
+             *   such a unit contributes nothing whatever its other commands would have said.
+             */
+            bool runInvocation(std::shared_ptr<clang::CompilerInvocation>     invocation,
+                               clang::FileManager*                            files,
+                               std::shared_ptr<clang::PCHContainerOperations> pch,
+                               clang::DiagnosticConsumer*                     consumer) override
+            {
+                if (driver == nullptr)
+                {
+                    return clang::tooling::FrontendActionFactory::runInvocation(
+                        std::move(invocation), files, std::move(pch), consumer);
+                }
+
+                if (driver->refused())
+                {
+                    return false;
+                }
+
+                return clang::tooling::FrontendActionFactory::runInvocation(
+                    std::move(invocation), files, std::move(pch), nullptr);
             }
 
         private:
@@ -519,6 +664,10 @@ namespace mind_the_ast
             bool*                     recovered;
             bool*                     lifetime_partial;
             uint32_t*                 trees_read;
+
+            // The driver's diagnostics of the unit's commands, or null when the caller
+            // installs none -- the corpus, whose command lines are its own.
+            const DriverDiagnostics* driver;
         };
 
         /*
@@ -599,6 +748,146 @@ namespace mind_the_ast
             }
 
             return false;
+        }
+
+        /*
+         *   The target a compiler's name states, as Clang's own driver reads a name:
+         *   'arm-none-eabi' from arm-none-eabi-gcc, or from its full Windows path ending
+         *   arm-none-eabi-gcc.exe; nothing from gcc, cc, clang or cl. Empty when the name
+         *   states none.
+         *
+         *   The clang executable puts this target on its own command line, and the tooling
+         *   layer does not: its Driver is built for the host and given argv[0] only to find
+         *   the driver MODE in. So a firmware build's database, whose every command begins
+         *   with the cross compiler that builds it, had each unit parsed for the machine
+         *   mind-the-ast happened to run on.
+         *
+         *   Clang's own helper for this, inferTargetAndDriverMode, adds the target only
+         *   when LLVM's target registry knows it. Nothing registers a target in a tool
+         *   that never generates code, so the registry here is empty; registered, it would
+         *   know seven architectures at most, those the prebuilt LLVM was built with, and
+         *   an avr-gcc or msp430-elf-gcc unit would still be read for the host. Parsing
+         *   needs no back end: what the frontend knows of a target is Clang's own, so the
+         *   question asked here is whether the prefix names an architecture at all.
+         *   Measured: arm-none-eabi, avr, msp430-elf, riscv64-unknown-elf and
+         *   aarch64-none-elf units each parse for their own machine. A name whose prefix
+         *   names none ('my-wrapper-gcc') states no target, as Clang reads it.
+         */
+        std::string target_stated_by_name(const std::string& compiler)
+        {
+            const clang::driver::ParsedClangName parsed =
+                clang::driver::ToolChain::getTargetAndModeFromProgramName(compiler);
+
+            if (parsed.TargetPrefix.empty() ||
+                (llvm::Triple(parsed.TargetPrefix).getArch() == llvm::Triple::UnknownArch))
+            {
+                return std::string();
+            }
+
+            return parsed.TargetPrefix;
+        }
+
+        // Whether a command line states its target itself, in either spelling the driver
+        // accepts. It then wins over the compiler's name, as it does for the driver.
+        bool states_target(const std::vector<std::string>& command_line)
+        {
+            for (std::size_t index = 1U; index < command_line.size(); ++index)
+            {
+                const std::string& argument = command_line[index];
+
+                if ((argument.rfind("--target=", 0U) == 0U) || (argument == "-target") ||
+                    (argument == "--target"))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /*
+         *   A compilation database whose commands carry the target their compiler's name
+         *   states, written as '--target=' right after the compiler.
+         *
+         *   A database rather than an arguments adjuster, because a unit's cache key is
+         *   its command as the database returns it, and the key is meant to cover the
+         *   command the unit is parsed with: an adjuster runs inside ClangTool::run, after
+         *   the key was taken, so the target would decide the result without being in what
+         *   the key says it was decided by. Every reader of the database -- the run, its
+         *   cache and `describe` -- sees the same command.
+         */
+        class StatedTargetDatabase : public clang::tooling::CompilationDatabase
+        {
+        public:
+            explicit StatedTargetDatabase(
+                std::unique_ptr<clang::tooling::CompilationDatabase> base)
+                : base(std::move(base))
+            {
+            }
+
+        public:
+            std::vector<clang::tooling::CompileCommand>
+            getCompileCommands(llvm::StringRef file) const override
+            {
+                return with_stated_target(base->getCompileCommands(file));
+            }
+
+            std::vector<std::string> getAllFiles() const override
+            {
+                return base->getAllFiles();
+            }
+
+            std::vector<clang::tooling::CompileCommand> getAllCompileCommands() const override
+            {
+                return with_stated_target(base->getAllCompileCommands());
+            }
+
+        private:
+            static std::vector<clang::tooling::CompileCommand>
+            with_stated_target(std::vector<clang::tooling::CompileCommand> commands)
+            {
+                for (clang::tooling::CompileCommand& command : commands)
+                {
+                    if (command.CommandLine.empty() || states_target(command.CommandLine))
+                    {
+                        continue;
+                    }
+
+                    const std::string target =
+                        target_stated_by_name(command.CommandLine.front());
+
+                    if (!target.empty())
+                    {
+                        command.CommandLine.insert(command.CommandLine.begin() + 1,
+                                                   "--target=" + target);
+                    }
+                }
+
+                return commands;
+            }
+
+        private:
+            std::unique_ptr<clang::tooling::CompilationDatabase> base;
+        };
+
+        /*
+         *   A compile_commands.json, read the one way every caller reads it: Clang's own
+         *   reader, and the target each compiler's name states. Null, with Clang's reason,
+         *   when the reader refuses the file.
+         */
+        std::unique_ptr<clang::tooling::CompilationDatabase>
+        load_compilation_database(const std::string& path, std::string& error_message)
+        {
+            std::unique_ptr<clang::tooling::CompilationDatabase> database =
+                clang::tooling::JSONCompilationDatabase::loadFromFile(
+                    path, error_message, clang::tooling::JSONCommandLineSyntax::AutoDetect);
+
+            if (database == nullptr)
+            {
+                return nullptr;
+            }
+
+            return std::make_unique<StatedTargetDatabase>(std::move(database));
         }
 
         bool is_excluded(const std::string& path, const std::vector<std::string>& globs)
@@ -1348,6 +1637,7 @@ namespace mind_the_ast
             uint32_t                     parse_failures = 0U;
             std::vector<FaultedUnit>     faulted;
             std::vector<UnenterableUnit> unenterable;
+            std::vector<RefusedUnit>     refused;
             uint32_t                     cache_hits   = 0U;
             uint32_t                     cache_misses = 0U;
 
@@ -1655,6 +1945,11 @@ namespace mind_the_ast
                 bool     lifetime_partial = false;
                 uint32_t trees_read       = 0U;
 
+                // What the driver says of the unit's commands; a unit it reports an error
+                // for is refused before it is read (DriverDiagnostics).
+                DriverDiagnostics driver;
+                tool->setDiagnosticConsumer(&driver);
+
                 // A file the database compiles more than once answers Rule 2.5 for
                 // its main file once, over every command (report_unused_main_macros).
                 RuleActionFactory factory(
@@ -1662,7 +1957,7 @@ namespace mind_the_ast
                     catalog, unit_metrics, key.empty() ? nullptr : &unit_headers, unit_language,
                     &contradiction, unused_header_macros ? &unit_header_macros : nullptr,
                     (commands.size() > 1U) ? &unit_main_macros : nullptr, &recovered,
-                    &lifetime_partial, &trees_read);
+                    &lifetime_partial, &trees_read, &driver);
 
                 /*
                  *   **A fault in one unit must not take the run with it.**
@@ -1708,6 +2003,17 @@ namespace mind_the_ast
                 // set. Every command of the unit is counted, so a unit compiled twice and
                 // read once is one of these too.
                 const bool analysed = trees_read >= std::max<size_t>(commands.size(), 1U);
+
+                // A unit whose command line the driver reported an error for is named
+                // with what the driver said, since that -- an option the target does not
+                // have, and the target -- is what the user has to fix. The command it was
+                // said of was not read, so the unit is counted below with every other
+                // unit not analysed.
+                if (driver.refused())
+                {
+                    partials[worker_id].refused.push_back(
+                        RefusedUnit{ targets[index], driver.errors });
+                }
 
                 // A refused unit counts as a failure, and that is the point of
                 // refusing it. ClangTool::run returns 0 for a file the frontend
@@ -1890,6 +2196,8 @@ namespace mind_the_ast
             result.unenterable_units.insert(result.unenterable_units.end(),
                                             partial.unenterable.begin(),
                                             partial.unenterable.end());
+            result.refused_units.insert(result.refused_units.end(), partial.refused.begin(),
+                                        partial.refused.end());
             result.violations.insert(result.violations.end(),
                                      std::make_move_iterator(partial.violations.begin()),
                                      std::make_move_iterator(partial.violations.end()));
@@ -1918,6 +2226,11 @@ namespace mind_the_ast
             result.unenterable_units.begin(), result.unenterable_units.end(),
             [](const UnenterableUnit& lhs, const UnenterableUnit& rhs)
             { return std::tie(lhs.directory, lhs.file) < std::tie(rhs.directory, rhs.file); });
+
+        // By file, for the same reason.
+        std::sort(result.refused_units.begin(), result.refused_units.end(),
+                  [](const RefusedUnit& lhs, const RefusedUnit& rhs)
+                  { return lhs.file < rhs.file; });
 
         // One written function is one entry however many units saw it, and a
         // file's totals are recomputed from what survives rather than summed —
@@ -2242,11 +2555,11 @@ namespace mind_the_ast
             return result;
         }
 
+        // Each command with the target its compiler's name states (StatedTargetDatabase),
+        // so that a cross compiler's unit is parsed for the machine it is built for.
         std::string                                          error_message;
         std::unique_ptr<clang::tooling::CompilationDatabase> database =
-            clang::tooling::JSONCompilationDatabase::loadFromFile(
-                compile_commands_path, error_message,
-                clang::tooling::JSONCommandLineSyntax::AutoDetect);
+            load_compilation_database(compile_commands_path, error_message);
 
         if (database == nullptr)
         {
@@ -2297,9 +2610,7 @@ namespace mind_the_ast
 
         std::string                                          error_message;
         std::unique_ptr<clang::tooling::CompilationDatabase> database =
-            clang::tooling::JSONCompilationDatabase::loadFromFile(
-                compile_commands_path, error_message,
-                clang::tooling::JSONCommandLineSyntax::AutoDetect);
+            load_compilation_database(compile_commands_path, error_message);
 
         // The same reader `analyse` uses, deliberately: "is this valid JSON" and "does
         // Clang's compilation-database reader accept this" are different questions, and

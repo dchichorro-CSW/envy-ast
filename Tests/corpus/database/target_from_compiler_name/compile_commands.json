@@ -1,0 +1,30 @@
+[
+  {
+    "directory": "@CASE_DIR@",
+    "file": "cortex_m4f.c",
+    "arguments": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfloat-abi=hard",
+      "-mfpu=fpv4-sp-d16",
+      "-std=c11",
+      "-c",
+      "cortex_m4f.c",
+      "-o",
+      "cortex_m4f.o"
+    ]
+  },
+  {
+    "directory": "@CASE_DIR@",
+    "file": "arm_default.c",
+    "arguments": [
+      "C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin/arm-none-eabi-gcc.exe",
+      "-std=c11",
+      "-c",
+      "arm_default.c",
+      "-o",
+      "arm_default.o"
+    ]
+  }
+]

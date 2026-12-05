@@ -98,6 +98,21 @@ namespace mind_the_ast
         std::string reason;    // why it cannot be entered, as the system says
     };
 
+    /*
+     *   A translation unit not parsed because the compiler driver reported an error of
+     *   one of its command lines -- an option the target does not have, a value an
+     *   option does not take. Clang's tooling layer would parse it anyway, dropping
+     *   what the driver rejected: a Cortex-M unit parsed for the host loses its '-mcpu='
+     *   and is analysed as code for a machine the build does not target. So the unit is
+     *   refused before it is read, counted as one that failed to parse, and named with
+     *   what the driver said: the run does not complete, exit 3.
+     */
+    struct RefusedUnit
+    {
+        std::string              file;   // the source, as the run names it
+        std::vector<std::string> errors; // each error as the driver worded it
+    };
+
     struct AnalysisResult
     {
         Violations violations;
@@ -122,8 +137,8 @@ namespace mind_the_ast
         // holding one the rules that conclude from a reference nowhere to be seen stand
         // down for what it may name (not_analysed_rules(), mark_lost_uses), and the
         // evidence says so. Faulted units are counted here as well as in faulted_units,
-        // refused ones as well as in unenterable_units. The units a run READ are
-        // translation_units less these, per language.
+        // refused ones as well as in unenterable_units or refused_units. The units a run
+        // READ are translation_units less these, per language.
         uint32_t not_analysed_c_units   = 0U;
         uint32_t not_analysed_cpp_units = 0U;
 
@@ -180,6 +195,10 @@ namespace mind_the_ast
         // Units not handed to Clang because a directory their commands name cannot be
         // entered, in the order of their files. Each is counted in parse_failures too.
         std::vector<UnenterableUnit> unenterable_units;
+
+        // Units not parsed because the compiler driver reported an error of their command
+        // line, in the order of their files. Each is counted in parse_failures too.
+        std::vector<RefusedUnit> refused_units;
 
         // How many units were served from the result cache and how many were parsed.
         // Both zero on a run that is not caching, which is every run without

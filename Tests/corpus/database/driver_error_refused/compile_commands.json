@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "@CASE_DIR@",
+    "file": "analysed.c",
+    "arguments": [
+      "clang",
+      "--target=arm-none-eabi",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-std=c11",
+      "-c",
+      "analysed.c"
+    ]
+  },
+  {
+    "directory": "@CASE_DIR@",
+    "file": "refused.c",
+    "arguments": [
+      "clang",
+      "--target=x86_64-pc-windows-msvc",
+      "-mcpu=cortex-m4",
+      "-std=c11",
+      "-c",
+      "refused.c"
+    ]
+  }
+]

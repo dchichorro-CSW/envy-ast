@@ -6,7 +6,8 @@
 * Description: Data-driven corpus test runner for mind-the-ast rules.
 *
 * Comment: For each corpus .c or .cpp, the expected violations are declared
-*          inline with '//@ R###' markers on the offending line.
+*          inline with '//@ R###' markers on the offending line. A database case
+*          also marks a source it expects refused with '//@refused <text>'.
 ********************************************************************************
 */
 
@@ -17,6 +18,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <set>
 #include <sstream>
 #include <string>
@@ -256,16 +258,98 @@ namespace
     // ambiguous once more than one file is involved.
     using SysExpected = std::tuple<std::string, uint32_t, std::string>;
 
-    bool is_under_system(const fs::path& path)
+    bool is_under(const fs::path& path, const char* folder)
     {
         for (const fs::path& part : path)
         {
-            if (part == "system")
+            if (part == folder)
             {
                 return true;
             }
         }
         return false;
+    }
+
+    bool is_under_system(const fs::path& path)
+    {
+        return is_under(path, "system");
+    }
+
+    // A compilation-database case lives under corpus/database/<case>/: its own
+    // compile_commands.json and the sources it lists. It is the one kind of case that
+    // reaches the product's database entry point -- the compiler's name, the target it
+    // states, what the driver says of a command -- which a fixture handed straight to
+    // the parser with '-std=' never does.
+    bool is_under_database(const fs::path& path)
+    {
+        return is_under(path, "database");
+    }
+
+    // A source the case expects the run to refuse says so with '//@refused <text>':
+    // the unit must be refused, not analysed, and one of the driver's errors for it must
+    // contain <text>. Empty for a source the case expects to be read.
+    std::string parse_refusal(const fs::path& file)
+    {
+        std::ifstream stream(file);
+        std::string   line;
+
+        while (std::getline(stream, line))
+        {
+            const std::size_t marker = line.find("//@refused");
+            if (marker == std::string::npos)
+            {
+                continue;
+            }
+
+            std::string text = line.substr(marker + 10U);
+
+            text.erase(0U, text.find_first_not_of(" \t"));
+            text.erase(text.find_last_not_of(" \t\r") + 1U);
+            return text;
+        }
+        return std::string();
+    }
+
+    /*
+     *   The case's compile_commands.json, written where the analyser can read it.
+     *
+     *   A database names absolute directories and the corpus is wherever it was checked
+     *   out, so the case's own file writes '@CASE_DIR@' for its directory and this writes
+     *   a copy with the real one in, '/'-separated so that nothing in it needs escaping
+     *   as JSON. The copy goes to the system's temporary directory, in a folder of the
+     *   case's own name, so that cases run side by side do not share one. Empty when it
+     *   could not be written.
+     */
+    fs::path write_case_database(const fs::path& case_dir)
+    {
+        std::ifstream      in(case_dir / "compile_commands.json", std::ios::binary);
+        std::ostringstream text;
+
+        text << in.rdbuf();
+
+        std::string       database = text.str();
+        const std::string marker   = "@CASE_DIR@";
+        const std::string absolute = fs::absolute(case_dir).lexically_normal().generic_string();
+
+        for (std::size_t at = database.find(marker); at != std::string::npos;
+             at             = database.find(marker, at + absolute.size()))
+        {
+            database.replace(at, marker.size(), absolute);
+        }
+
+        std::error_code ec;
+        const fs::path  folder = fs::temp_directory_path(ec) /
+                                 ("mind_the_ast_tests-" + case_dir.filename().string());
+
+        fs::create_directories(folder, ec);
+
+        const fs::path written = folder / "compile_commands.json";
+        std::ofstream  out(written, std::ios::binary | std::ios::trunc);
+
+        out << database;
+        out.close();
+
+        return out.fail() ? fs::path() : written;
     }
 
     void print_sys_set(const std::vector<SysExpected>& items)
@@ -292,46 +376,63 @@ int main(int argc, char** argv)
 
     std::vector<fs::path> files;
     std::vector<fs::path> system_groups; // each subdir of a 'system/' folder is one program
+    std::vector<fs::path> database_cases; // each subdir of a 'database/' folder is one run
+
+    // Every subdirectory of a 'system' or 'database' folder, into its list.
+    const auto add_subdirectories = [](const fs::path& folder, std::vector<fs::path>& out)
+    {
+        for (const fs::directory_entry& entry : fs::directory_iterator(folder))
+        {
+            if (entry.is_directory())
+            {
+                out.push_back(entry.path());
+            }
+        }
+    };
+
     for (int i = 1; i < argc; ++i)
     {
         const fs::path path = argv[i];
         if (fs::is_directory(path) && path.filename() == "system")
         {
             // The 'system' folder itself: every subdirectory is one program.
-            for (const fs::directory_entry& entry : fs::directory_iterator(path))
-            {
-                if (entry.is_directory())
-                {
-                    system_groups.push_back(entry.path());
-                }
-            }
+            add_subdirectories(path, system_groups);
+        }
+        else if (fs::is_directory(path) && path.filename() == "database")
+        {
+            // The 'database' folder itself: every subdirectory is one database run.
+            add_subdirectories(path, database_cases);
         }
         else if (fs::is_directory(path) && is_under_system(path))
         {
             // A single whole-program case, named directly (as CTest does).
             system_groups.push_back(path);
         }
+        else if (fs::is_directory(path) && is_under_database(path))
+        {
+            // A single database case, named directly (as CTest does).
+            database_cases.push_back(path);
+        }
         else if (fs::is_directory(path))
         {
             for (const fs::directory_entry& entry : fs::recursive_directory_iterator(path))
             {
                 if (entry.is_regular_file() && !is_under_system(entry.path()) &&
+                    !is_under_database(entry.path()) &&
                     ((entry.path().extension() == ".c") || is_cpp_fixture(entry.path())))
                 {
                     files.push_back(entry.path());
                 }
             }
 
-            const fs::path system_root = path / "system";
-            if (fs::is_directory(system_root))
+            if (fs::is_directory(path / "system"))
             {
-                for (const fs::directory_entry& entry : fs::directory_iterator(system_root))
-                {
-                    if (entry.is_directory())
-                    {
-                        system_groups.push_back(entry.path());
-                    }
-                }
+                add_subdirectories(path / "system", system_groups);
+            }
+
+            if (fs::is_directory(path / "database"))
+            {
+                add_subdirectories(path / "database", database_cases);
             }
         }
         else
@@ -341,6 +442,7 @@ int main(int argc, char** argv)
     }
     std::sort(files.begin(), files.end());
     std::sort(system_groups.begin(), system_groups.end());
+    std::sort(database_cases.begin(), database_cases.end());
 
     mind_the_ast::Catalog catalog;
     if (!catalog.load_from_file(mind_the_ast::default_catalog_path()))
@@ -532,6 +634,167 @@ int main(int argc, char** argv)
             if (!bad_metadata.empty())
             {
                 std::cout << "  metadata defect: " << bad_metadata << "\n";
+            }
+        }
+    }
+
+    /*
+     *   Compilation-database cases: the case's compile_commands.json is run through the
+     *   product's own entry point, as 'analyse --compile-db' runs it, so that what a
+     *   database states -- the compiler's name, the target that name states, a command the
+     *   driver rejects -- reaches the parser the way it does for a user. Findings are
+     *   compared as a system group's are, by file, line and rule.
+     *
+     *   And the run must account for every unit, which the findings alone cannot show: a
+     *   source marked '//@refused <text>' refused, with <text> in what the driver said of
+     *   it, and every other unit read whole -- no parse failure, no tree the compiler had to
+     *   recover. A unit parsed for the wrong machine is what a case catches with an error
+     *   only the right machine avoids, so a recovered tree is a failure of the case, not a
+     *   detail of it.
+     */
+    for (const fs::path& case_dir : database_cases)
+    {
+        std::vector<fs::path> case_files;
+        for (const fs::directory_entry& entry : fs::recursive_directory_iterator(case_dir))
+        {
+            if (entry.is_regular_file())
+            {
+                case_files.push_back(entry.path());
+            }
+        }
+        std::sort(case_files.begin(), case_files.end());
+
+        std::vector<std::string>     problems;
+        mind_the_ast::AnalysisResult result;
+
+        const fs::path database = write_case_database(case_dir);
+        if (database.empty())
+        {
+            problems.emplace_back("its compile_commands.json could not be written out");
+        }
+        else
+        {
+            result = mind_the_ast::analyze_compilation_database(database.string(), catalog,
+                                                                std::vector<std::string>(),
+                                                                std::vector<std::string>());
+
+            std::error_code ec;
+            fs::remove_all(database.parent_path(), ec);
+
+            if (result.database_error)
+            {
+                problems.emplace_back("the database could not be read: " +
+                                      result.database_problem);
+            }
+        }
+
+        std::vector<SysExpected>           expected;
+        std::map<std::string, std::string> expected_refusals; // file name -> what is said
+        for (const fs::path& file : case_files)
+        {
+            const std::string base = file.filename().string();
+            for (const Expected& marker : parse_expectations(file))
+            {
+                expected.emplace_back(base, marker.first, marker.second);
+            }
+
+            const std::string refusal = parse_refusal(file);
+            if (!refusal.empty())
+            {
+                expected_refusals[base] = refusal;
+            }
+        }
+
+        std::vector<SysExpected> got;
+        for (const mind_the_ast::Violation& v : result.violations)
+        {
+            got.emplace_back(fs::path(v.file).filename().string(), v.line, v.rule_id);
+        }
+        std::sort(expected.begin(), expected.end());
+        std::sort(got.begin(), got.end());
+
+        std::set<std::string> refused_seen;
+        for (const mind_the_ast::RefusedUnit& unit : result.refused_units)
+        {
+            const std::string base = fs::path(unit.file).filename().string();
+            std::string       said;
+
+            for (const std::string& error : unit.errors)
+            {
+                said += (said.empty() ? "" : "; ") + error;
+            }
+
+            refused_seen.insert(base);
+
+            const auto wanted = expected_refusals.find(base);
+            if (wanted == expected_refusals.end())
+            {
+                problems.emplace_back(base +
+                                      " was refused, and no //@refused expects it: " + said);
+            }
+            else if (said.find(wanted->second) == std::string::npos)
+            {
+                problems.emplace_back(base + " was refused, but not for \"" + wanted->second +
+                                      "\": " + said);
+            }
+        }
+
+        for (const auto& [base, text] : expected_refusals)
+        {
+            if (refused_seen.count(base) == 0U)
+            {
+                problems.emplace_back(base + " was not refused, though //@refused expects it");
+            }
+        }
+
+        if (result.parse_failures != result.refused_units.size())
+        {
+            problems.emplace_back(std::to_string(result.parse_failures) +
+                                  " parse failure(s) for " +
+                                  std::to_string(result.refused_units.size()) +
+                                  " refused unit(s): a unit was not read whole");
+        }
+
+        if ((result.recovered_c_units + result.recovered_cpp_units) != 0U)
+        {
+            problems.emplace_back(
+                std::to_string(result.recovered_c_units + result.recovered_cpp_units) +
+                " unit(s) parsed with an error the compiler recovered from");
+        }
+
+        if (!result.faulted_units.empty() || !result.unenterable_units.empty())
+        {
+            problems.emplace_back("a unit faulted or its directory could not be entered");
+        }
+
+        const std::string bad_metadata = metadata_defect(result.violations);
+
+        if (expected == got && bad_metadata.empty() && problems.empty())
+        {
+            ++passed;
+            std::cout << "PASS [database] " << case_dir.filename().string() << " ("
+                      << got.size() << " violation(s), " << result.refused_units.size()
+                      << " refused)\n";
+        }
+        else
+        {
+            ++failed;
+            std::cout << "FAIL [database] " << case_dir.filename().string() << "\n";
+            if (expected != got)
+            {
+                std::cout << "  expected:";
+                print_sys_set(expected);
+                std::cout << "\n  actual:  ";
+                print_sys_set(got);
+                std::cout << "\n";
+            }
+            if (!bad_metadata.empty())
+            {
+                std::cout << "  metadata defect: " << bad_metadata << "\n";
+            }
+            for (const std::string& problem : problems)
+            {
+                std::cout << "  " << problem << "\n";
             }
         }
     }

@@ -715,6 +715,43 @@ namespace mind_the_ast
             }
         }
 
+        /*
+         *   The units a run refused because the compiler driver reported an error of their
+         *   command line: one error naming how many, each unit with what the driver said of
+         *   it, and one note on where a unit's target comes from -- which is what "an option
+         *   unsupported for target 'x86_64-pc-windows-msvc'" on a firmware unit is about.
+         *   Printed once the run is over rather than as each worker meets it, so that no
+         *   two units' lines interleave.
+         */
+        void report_refused_units(const std::vector<RefusedUnit>& units)
+        {
+            if (units.empty())
+            {
+                return;
+            }
+
+            std::cerr << "error: the compiler driver rejected the command line of "
+                      << units.size()
+                      << " translation unit(s); not analysed, so the run did not complete:\n";
+
+            for (const RefusedUnit& unit : units)
+            {
+                std::cerr << "  " << unit.file << "\n";
+
+                for (const std::string& error : unit.errors)
+                {
+                    std::cerr << "    " << error << "\n";
+                }
+            }
+
+            std::cerr
+                << "note: a unit is parsed for the target its command states -- with "
+                   "'--target=', or by a compiler named for one, as arm-none-eabi-gcc is -- "
+                   "and for the machine mind-the-ast runs on when it states none. What the "
+                   "driver rejects it would drop, and the unit parsed without it is not the "
+                   "one the build compiles.\n";
+        }
+
         void print_global_help()
         {
             std::cout << version::product() << " " << version::tool()
@@ -767,7 +804,8 @@ namespace mind_the_ast
                 << "mind-the-ast analyse - parse translation units and evaluate rules.\n\n"
                    "Usage:\n"
                    "  mind-the-ast analyse --compile-db=<path> [options]\n"
-                   "  mind-the-ast analyse <path>... [-r] [--std=<std>]... [--target=<triple>]\n"
+                   "  mind-the-ast analyse <path>... [-r] [--std=<std>]... "
+                   "[--target=<triple>]\n"
                    "                 [-I <dir>] [-D <macro>] [-- <clang flag>...] [options]\n\n"
                    "  The first form is the one to prefer: a compilation database states\n"
                    "  the flags for every translation unit separately, which is what C\n"
@@ -784,6 +822,9 @@ namespace mind_the_ast
                    "Flags:\n"
                    "  --compile-db=<path>  Path to compile_commands.json. Cannot be\n"
                    "                       combined with source paths or compiler flags.\n"
+                   "                       Each unit is parsed for the target its command\n"
+                   "                       states: '--target=', or a compiler named for\n"
+                   "                       one, such as arm-none-eabi-gcc.\n"
                    "  -r, --recursive      Walk directories named on the command line for\n"
                    "                       .c/.cpp/.cc/.cxx/.c++ sources. Without it a\n"
                    "                       directory is an error rather than a guess.\n"
@@ -989,8 +1030,8 @@ namespace mind_the_ast
                    "     Advisory findings are reported but never fail the build.\n"
                    "  2  Usage error, or a plan naming a re-categorization MISRA does\n"
                    "     not permit.\n"
-                   "  3  Compilation database unreadable, a translation unit failed "
-                   "to parse,\n"
+                   "  3  Compilation database unreadable, a translation unit failed to\n"
+                   "     parse or had its command line rejected by the compiler driver,\n"
                    "     a report could not be written, or the evidence did not add up.\n"
                    "     A run that failed to parse a unit still writes the evidence it\n"
                    "     was asked for, marked \"complete\": false and carrying no verdict.\n"
@@ -2911,6 +2952,11 @@ namespace mind_the_ast
             // would have ended the whole run for it. Counted as a parse failure, so
             // the run exits 3, and named here, once per directory.
             report_unenterable_units(result.unenterable_units);
+
+            // And a unit whose command line the driver rejected was not parsed, rather
+            // than parsed with what the driver rejected dropped. Counted as a parse
+            // failure the same way, and named with what the driver said.
+            report_refused_units(result.refused_units);
 
             // **A run of one unit is not a program, and some rules can only be answered
             // by a program.** Those are withheld rather than reported (a symbol the rest

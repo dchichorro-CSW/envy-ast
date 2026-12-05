@@ -290,7 +290,7 @@ The document records the evidence; a compliance claim is still made by the proje
 
 ## The machine it runs on and the machine your code is for are different questions.
 
-The front end is Clang, a cross-compiler: firmware for a Cortex-M, Linux x86-64 and Windows code are all read from the same executable. The target is stated per unit by the compilation database, or once with `--target=`, and never guessed; a unit whose command line contradicts itself is refused rather than analysed.
+The front end is Clang, a cross-compiler: firmware for a Cortex-M, Linux x86-64 and Windows code are all read from the same executable. The target is stated per unit by the compilation database — with `--target=`, or by the compiler's own name, as `arm-none-eabi-gcc` states `arm-none-eabi` — or once with `--target=`, and never guessed; a unit whose command line contradicts itself, such as an option its target does not have, is refused rather than analysed.
 
 The executable itself is **Windows x64** today. The platform code is confined to one module per component, and the viewer's graphics stack — GLFW and Vulkan — was chosen to keep a Linux build open.
 
