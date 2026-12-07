@@ -125,7 +125,7 @@ set(ENVY_AST_GLAZE_INCLUDE "${ENVY_AST_REPO_ROOT}/Development/third_party/glaze/
 # diaguids.lib from the Visual Studio installation in use here — it ships with
 # every VS install under "DIA SDK/lib/amd64". Repo-relative discovery only.
 # -----------------------------------------------------------------------------
-if(TARGET LLVMDebugInfoPDB)
+if(WIN32 AND TARGET LLVMDebugInfoPDB)
     set(ENVY_AST_DIA_DIRS "")
     if(CMAKE_GENERATOR_INSTANCE)
         list(APPEND ENVY_AST_DIA_DIRS "${CMAKE_GENERATOR_INSTANCE}/DIA SDK/lib/amd64")
@@ -219,7 +219,7 @@ add_library(envy_ast_core STATIC
     # rule in CLAUDE.md is that conditional compilation on the OS lives only
     # inside Source/platform/, and the cleanest way to keep it there is to let
     # the build decide which file exists at all.
-    $<$<PLATFORM_ID:Windows>:Source/platform/platform_win32.cpp>
+    $<IF:$<PLATFORM_ID:Windows>,Source/platform/platform_win32.cpp,Source/platform/platform_posix.cpp>
     Source/rules/rules.cpp
     Source/rules/rules_ctrlexpr.cpp
     Source/rules/rules_reachability.cpp
@@ -370,6 +370,12 @@ target_compile_options(envy_ast_core PRIVATE
     # /bigobj: Clang's RecursiveASTVisitor and glaze both instantiate enough
     # template code to exceed the default COFF section limit in one object file.
     $<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
+
+# A class derived from a Clang one needs its base's typeinfo, which an LLVM built
+# without RTTI (the Linux release packages) does not export.
+if(NOT LLVM_ENABLE_RTTI AND NOT MSVC)
+    target_compile_options(envy_ast_core PUBLIC -fno-rtti)
+endif()
 
 # -----------------------------------------------------------------------------
 # Clang resource directory — the bundled builtin headers (stdarg.h, stddef.h, …).
